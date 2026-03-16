@@ -6,6 +6,7 @@ import {
 
 import { AppModule } from './app.module';
 import { IConfig } from './domain/ports/config';
+import { IAppContext } from '@eace-learning/lib.common/modules';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
@@ -13,6 +14,9 @@ async function bootstrap() {
     new FastifyAdapter(),
     { bufferLogs: true },
   );
+
+  const appContext = app.get<IAppContext>(IAppContext);
+  appContext.setApp(app);
 
   const config = app.get<IConfig>(IConfig);
 
