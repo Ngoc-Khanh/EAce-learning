@@ -1,0 +1,12 @@
+{
+  "common": {
+    "dictionary": {
+      "new": "New",
+      "copy": "Copy",
+      "copied": "Copied",
+      "now": "Now",
+      "none": "None",
+      "error": "Error"
+    }
+  }
+}
