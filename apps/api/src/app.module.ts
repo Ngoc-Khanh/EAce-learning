@@ -1,7 +1,7 @@
 import { Inject, Logger, Module, OnModuleInit } from '@nestjs/common'
-import { InfrastructureModule } from './infrastructure/infrastructure.module'
-import { IConfig } from './domain/ports/config'
 import { ApplicationModule } from './application/application.module'
+import { IConfig } from './domain/ports/config'
+import { InfrastructureModule } from './infrastructure/infrastructure.module'
 
 @Module({
   imports: [ApplicationModule, InfrastructureModule],

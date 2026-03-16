@@ -1,4 +1,4 @@
-export * from './models'
+export * from './consts'
 export * from './dto'
 export * from './entities'
-export * from './consts'
+export * from './models'

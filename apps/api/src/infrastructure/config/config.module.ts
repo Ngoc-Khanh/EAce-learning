@@ -1,6 +1,6 @@
 import { Global, Module } from '@nestjs/common'
-import { IConfig } from 'src/domain/ports/config'
 import { ConfigModule as ConfigModuleBase, ConfigService } from '@nestjs/config'
+import { IConfig } from 'src/domain/ports/config'
 import { loadConfig } from './config.loader'
 import { ConfigSchema } from './config.schema'
 

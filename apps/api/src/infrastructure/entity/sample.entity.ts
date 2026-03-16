@@ -2,8 +2,8 @@ import {
   PostgresBaseEntity,
   PostgresDistributedEntity,
 } from '@eace-learning/lib.common/entities'
+import { ISampleEntity } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
-import { ISampleEntity } from 'src/domain/ports/entities'
 import { Mixin } from 'ts-mixer'
 import { Column } from 'typeorm'
 

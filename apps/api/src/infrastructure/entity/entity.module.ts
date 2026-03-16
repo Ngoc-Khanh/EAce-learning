@@ -1,5 +1,5 @@
+import { ISampleEntity } from '@eace-learning/lib.types'
 import { Global, Module } from '@nestjs/common'
-import { ISampleEntity } from 'src/domain/ports/entities'
 import { SampleEntity } from './sample.entity'
 
 @Global()

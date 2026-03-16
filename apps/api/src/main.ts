@@ -4,9 +4,9 @@ import {
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
 
+import { IAppContext } from '@eace-learning/lib.common/modules'
 import { AppModule } from './app.module'
 import { IConfig } from './domain/ports/config'
-import { IAppContext } from '@eace-learning/lib.common/modules'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
