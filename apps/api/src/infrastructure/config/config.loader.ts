@@ -8,5 +8,14 @@ export function loadConfig(): IConfig {
     )
       ? (process.env.NODE_ENV as Env)
       : 'development',
+    database: {
+      default: process.env.DATABASE_URI!,
+    },
+    redis: {
+      default: process.env.REDIS_URI!,
+    },
+    objectStorage: {
+      documentStoreUri: new URL(process.env.OBJECT_STORAGE_URI!),
+    },
   }
 }
