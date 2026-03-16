@@ -1,7 +1,7 @@
 {
-  "name": "@ielts-ace/lib.common",
+  "name": "@eace-learning/lib.common",
   "version": "0.0.1",
-  "description": "Common utilities and shared code for the IELTS Ace application.",
+  "description": "Common utilities and shared code for the EAce Learning application.",
   "files": [
     "**/*.js",
     "**/*.d.ts"
@@ -10,7 +10,7 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git@github.com:Ngoc-Khanh/ielts-ace.git"
+    "url": "git@github.com:Ngoc-Khanh/EAce-learning.git"
   },
   "engines": {
     "node": ">=22.0.0"

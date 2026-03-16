@@ -1,5 +1,5 @@
 {
-  "name": "@ielts-ace/lib.changeme",
+  "name": "@eace-learning/lib.changeme",
   "version": "0.0.1",
   "description": "CHANGEME",
   "files": [
@@ -10,7 +10,7 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git@github.com:Ngoc-Khanh/ielts-ace.git"
+    "url": "git@github.com:Ngoc-Khanh/EAce-learning.git"
   },
   "engine": {
     "node": ">=22.0.0"
