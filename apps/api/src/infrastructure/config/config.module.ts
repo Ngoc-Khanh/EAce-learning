@@ -1,11 +1,8 @@
-import { Global, Module } from '@nestjs/common';
-import { IConfig } from 'src/domain/ports/config';
-import {
-  ConfigModule as ConfigModuleBase,
-  ConfigService,
-} from '@nestjs/config';
-import { loadConfig } from './config.loader';
-import { ConfigSchema } from './config.schema';
+import { Global, Module } from '@nestjs/common'
+import { IConfig } from 'src/domain/ports/config'
+import { ConfigModule as ConfigModuleBase, ConfigService } from '@nestjs/config'
+import { loadConfig } from './config.loader'
+import { ConfigSchema } from './config.schema'
 
 @Global()
 @Module({
@@ -24,10 +21,10 @@ import { ConfigSchema } from './config.schema';
       inject: [ConfigService],
       useFactory: (configService: ConfigService): IConfig => {
         // @ts-ignore
-        const config: IConfig = { ...configService.internalConfig };
-        delete config['_PROCESS_ENV_VALIDATED'];
+        const config: IConfig = { ...configService.internalConfig }
+        delete config['_PROCESS_ENV_VALIDATED']
 
-        return config;
+        return config
       },
     },
   ],
