@@ -1,0 +1,9 @@
+tmp/
+
+*.js
+*.js.map
+*.d.ts
+*.d.ts.map
+!src/**/*.d.ts
+
+tsconfig.build.tsbuildinfo
