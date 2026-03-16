@@ -22,14 +22,14 @@ services:
     healthcheck:
       test:
         [
-          "CMD",
-          "pg_isready",
-          "-h",
-          "localhost",
-          "-U",
-          "${PGUSER:-postgres}",
-          "-d",
-          "${POSTGRES_DB:-eacelearning}",
+          'CMD',
+          'pg_isready',
+          '-h',
+          'localhost',
+          '-U',
+          '${PGUSER:-postgres}',
+          '-d',
+          '${POSTGRES_DB:-eacelearning}',
         ]
       interval: 1s
       timeout: 3s
@@ -51,6 +51,6 @@ services:
     healthcheck:
       test:
         [
-          "CMD-SHELL",
-          "redis-cli -a ${REDIS_PASSWORD:-password} ping | grep -q PONG",
+          'CMD-SHELL',
+          'redis-cli -a ${REDIS_PASSWORD:-password} ping | grep -q PONG',
         ]
