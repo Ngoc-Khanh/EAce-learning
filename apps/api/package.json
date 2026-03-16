@@ -1,13 +1,13 @@
 {
   "name": "api",
   "version": "0.0.1",
-  "description": "Core API for IELTS Ace",
+  "description": "Core API for EAce Learning",
   "author": "Krug",
   "private": true,
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git@github.com:Ngoc-Khanh/ielts-ace.git"
+    "url": "git@github.com:Ngoc-Khanh/EAce-learning.git"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -37,6 +37,8 @@
   },
   "dependencies": {
     "@fastify/static": "^8.2.0",
+    "@eace-learning/lib.common": "workspace:*",
+    "@eace-learning/lib.health": "workspace:*",
     "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/platform-fastify": "^11.1.6",
     "@nestjs/schedule": "^6.0.0",
