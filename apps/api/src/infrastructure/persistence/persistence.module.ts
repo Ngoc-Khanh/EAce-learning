@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { IConfig } from 'src/domain/ports/config'
-import * as entities from 'src/domain/ports/entities'
+import * as entities from 'src/infrastructure/entity'
 
 @Module({
   imports: [
