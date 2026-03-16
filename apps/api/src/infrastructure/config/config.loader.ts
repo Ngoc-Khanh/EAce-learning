@@ -14,8 +14,5 @@ export function loadConfig(): IConfig {
     redis: {
       default: process.env.REDIS_URI!,
     },
-    objectStorage: {
-      documentStoreUri: new URL(process.env.OBJECT_STORAGE_URI!),
-    },
   }
 }

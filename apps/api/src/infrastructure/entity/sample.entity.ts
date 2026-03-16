@@ -5,8 +5,10 @@ import {
 import { ISampleEntity } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
-import { Column } from 'typeorm'
+import { Column, Entity, Index } from 'typeorm'
 
+@Entity('sample')
+@Index(['name'], { unique: true })
 export class SampleEntity
   extends Mixin(PostgresBaseEntity, PostgresDistributedEntity)
   implements ISampleEntity

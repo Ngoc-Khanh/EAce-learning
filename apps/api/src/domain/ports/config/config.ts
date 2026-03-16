@@ -9,9 +9,6 @@ export interface IConfig {
   redis: {
     default: string
   }
-  objectStorage: {
-    documentStoreUri: URL
-  }
 }
 
 export const IConfig = Symbol('IConfig')

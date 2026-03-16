@@ -1,6 +1,8 @@
 export enum ErrorCodes {
   OK = 0,
 
+  SAMPLE_NOT_FOUND = 0x0d_01,
+
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,
   SIGNATURE_MISMATCH = 0xff_02,

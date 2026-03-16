@@ -5,5 +5,5 @@ export interface IGetSampleParamsDto {
 }
 
 export interface IGetSampleResponseDto {
-  sample: ISampleEntity[]
+  sample: ISampleEntity
 }
