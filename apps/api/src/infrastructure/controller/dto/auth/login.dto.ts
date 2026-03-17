@@ -1,12 +1,18 @@
 import { ILoginBodysDto, ILoginResponseDto } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsEmail, IsString } from 'class-validator'
+import { IsEmail, IsOptional, IsString } from 'class-validator'
 import { UserEntity } from 'src/infrastructure/entity'
 
 export class LoginBodyDto implements ILoginBodysDto {
-  @ApiProperty({ example: 'user@example.com' })
+  @ApiProperty({ example: 'user@example.com', required: false })
   @IsEmail()
-  email: string
+  @IsOptional()
+  email?: string
+
+  @ApiProperty({ example: 'johndoe', required: false })
+  @IsString()
+  @IsOptional()
+  username?: string
 
   @ApiProperty({ example: 'password123' })
   @IsString()
@@ -18,5 +24,5 @@ export class LoginResponseDto implements ILoginResponseDto {
   accessToken: string
 
   @ApiProperty({ type: () => UserEntity })
-  user: Pick<UserEntity, 'globalId' | 'email' | 'role'>
+  user: Pick<UserEntity, 'globalId' | 'username' | 'email' | 'role'>
 }

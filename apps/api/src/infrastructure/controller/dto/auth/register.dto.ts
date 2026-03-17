@@ -7,19 +7,14 @@ import { ApiProperty } from '@nestjs/swagger'
 import { IsEmail, IsString, MinLength } from 'class-validator'
 
 export class RegisterBodysDto implements IRegisterBodysDto {
+  @ApiProperty({ example: 'johndoe' })
+  @IsString()
+  @MinLength(3)
+  username: string
+
   @ApiProperty({ example: 'user@example.com' })
   @IsEmail()
   email: string
-
-  @ApiProperty({ example: 'password123' })
-  @IsString()
-  @MinLength(6)
-  password: string
-
-  @ApiProperty({ example: 'password123' })
-  @IsString()
-  @Match('password')
-  passwordConfirmation: string
 
   @ApiProperty({ example: 'John' })
   @IsString()
@@ -30,6 +25,16 @@ export class RegisterBodysDto implements IRegisterBodysDto {
   @IsString()
   @MinLength(1)
   lastName: string
+
+  @ApiProperty({ example: 'password123' })
+  @IsString()
+  @MinLength(6)
+  password: string
+
+  @ApiProperty({ example: 'password123' })
+  @IsString()
+  @Match('password')
+  passwordConfirmation: string
 }
 
 export class RegisterResponseDto implements IRegisterResponseDto {

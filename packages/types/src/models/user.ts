@@ -11,6 +11,7 @@ export enum UserStatuses {
 }
 
 export interface IUser {
+  username: string
   email: string
   password: string
   firstName: string

@@ -1,11 +1,12 @@
 import { IUserEntity } from 'entities'
 
 export interface ILoginBodysDto {
-  email: string
+  email?: string
+  username?: string
   password: string
 }
 
 export interface ILoginResponseDto {
   accessToken: string
-  user: Pick<IUserEntity, 'globalId' | 'email' | 'role'>
+  user: Pick<IUserEntity, 'globalId' | 'username' | 'email' | 'role'>
 }

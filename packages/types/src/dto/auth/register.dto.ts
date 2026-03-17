@@ -1,9 +1,10 @@
 export interface IRegisterBodysDto {
+  username: string
   email: string
-  password: string
-  passwordConfirmation: string
   firstName: string
   lastName: string
+  password: string
+  passwordConfirmation: string
 }
 
 export interface IRegisterResponseDto {

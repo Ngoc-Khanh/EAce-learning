@@ -18,12 +18,14 @@ export class LoginUseCase implements ILoginUseCase {
   ) {}
 
   public async handle(command: ILoginCommand): Promise<ILoginResult> {
-    const user = await this.userRepository.findOneBy({
-      email: command.email,
-    })
+    const user = await this.userRepository.findOneBy(
+      command.username
+        ? { username: command.username }
+        : { email: command.email }
+    )
     if (!user) throw new InvalidCredentialsException()
 
-    const isPasswordValid = await argon2.verify(command.password, user.password)
+    const isPasswordValid = await argon2.verify(user.password, command.password)
     if (!isPasswordValid) throw new InvalidCredentialsException()
 
     const accessToken = this.jwtService.sign({
@@ -34,7 +36,7 @@ export class LoginUseCase implements ILoginUseCase {
 
     return {
       accessToken,
-      user: { globalId: user.globalId, email: user.email, role: user.role },
+      user: { globalId: user.globalId, username: user.username, email: user.email, role: user.role },
     }
   }
 }

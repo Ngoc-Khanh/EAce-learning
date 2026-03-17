@@ -11,6 +11,7 @@ import { Column, Entity, Index } from 'typeorm'
 
 @Entity('users')
 @Index(['email'], { unique: true })
+@Index(['username'], { unique: true })
 export class UserEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -19,6 +20,10 @@ export class UserEntity
   )
   implements IUserEntity
 {
+  @ApiProperty()
+  @Column({ type: 'varchar', length: 50, unique: true })
+  username: string
+
   @ApiProperty()
   @Column({ type: 'varchar', length: 255 })
   email: string

@@ -28,6 +28,7 @@ export class RegisterUseCase implements IRegisterUseCase {
 
     const user = await this.userRepository.save({
       globalId: randomUUID(),
+      username: command.username,
       email: command.email,
       password: hashedPassword,
       firstName: command.firstName,
