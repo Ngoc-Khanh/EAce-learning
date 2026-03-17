@@ -1,8 +1,7 @@
 import { IUserEntity } from 'entities'
 
 export interface ILoginBodysDto {
-  email?: string
-  username?: string
+  account: string
   password: string
 }
 

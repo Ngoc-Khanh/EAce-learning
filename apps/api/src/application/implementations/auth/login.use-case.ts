@@ -18,10 +18,9 @@ export class LoginUseCase implements ILoginUseCase {
   ) {}
 
   public async handle(command: ILoginCommand): Promise<ILoginResult> {
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(command.account)
     const user = await this.userRepository.findOneBy(
-      command.username
-        ? { username: command.username }
-        : { email: command.email }
+      isEmail ? { email: command.account } : { username: command.account }
     )
     if (!user) throw new InvalidCredentialsException()
 
@@ -36,7 +35,12 @@ export class LoginUseCase implements ILoginUseCase {
 
     return {
       accessToken,
-      user: { globalId: user.globalId, username: user.username, email: user.email, role: user.role },
+      user: {
+        globalId: user.globalId,
+        username: user.username,
+        email: user.email,
+        role: user.role,
+      },
     }
   }
 }
