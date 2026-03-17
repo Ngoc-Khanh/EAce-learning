@@ -1,6 +1,6 @@
 import { IUserEntity } from 'entities'
 
-export interface ILoginParamsDto {
+export interface ILoginBodysDto {
   email: string
   password: string
 }

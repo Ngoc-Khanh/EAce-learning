@@ -1,6 +1,7 @@
-export interface IRegisterParamsDto {
+export interface IRegisterBodysDto {
   email: string
   password: string
+  passwordConfirmation: string
   firstName: string
   lastName: string
 }
