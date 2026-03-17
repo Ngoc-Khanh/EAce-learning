@@ -1,10 +1,10 @@
 import { IUseCase } from '@eace-learning/lib.common'
 import {
-  IRegisterParamsDto,
+  IRegisterBodysDto,
   IRegisterResponseDto,
 } from '@eace-learning/lib.types'
 
-export interface IRegisterCommand extends IRegisterParamsDto {}
+export interface IRegisterCommand extends IRegisterBodysDto {}
 
 export interface IRegisterResult extends IRegisterResponseDto {}
 

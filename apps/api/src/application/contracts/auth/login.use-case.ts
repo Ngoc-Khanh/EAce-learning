@@ -1,7 +1,7 @@
 import { IUseCase } from '@eace-learning/lib.common'
-import { ILoginParamsDto, ILoginResponseDto } from '@eace-learning/lib.types'
+import { ILoginBodysDto, ILoginResponseDto } from '@eace-learning/lib.types'
 
-export interface ILoginCommand extends ILoginParamsDto {}
+export interface ILoginCommand extends ILoginBodysDto {}
 
 export interface ILoginResult extends ILoginResponseDto {}
 

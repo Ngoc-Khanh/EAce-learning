@@ -6,8 +6,8 @@ import { UserEntity } from './user.entity'
 @Global()
 @Module({
   providers: [
-    { provide: ISampleEntity, useClass: SampleEntity },
-    { provide: IUserEntity, useClass: UserEntity },
+    { provide: ISampleEntity, useValue: SampleEntity },
+    { provide: IUserEntity, useValue: UserEntity },
   ],
   exports: [ISampleEntity, IUserEntity],
 })

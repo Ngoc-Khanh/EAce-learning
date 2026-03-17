@@ -10,11 +10,8 @@ import { UserRepository } from './user.repository'
 @Module({
   providers: [
     { provide: ISampleRepository, useClass: SampleRepository },
-    {
-      provide: IUserRepository,
-      useClass: UserRepository,
-    },
+    { provide: IUserRepository, useClass: UserRepository },
   ],
-  exports: [ISampleRepository],
+  exports: [ISampleRepository, IUserRepository],
 })
 export class RepositoryModule {}
