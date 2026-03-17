@@ -7,5 +7,5 @@ export interface ILoginParamsDto {
 
 export interface ILoginResponseDto {
   accessToken: string
-  user: Pick<IUserEntity, 'globalId' | 'email'>
+  user: Pick<IUserEntity, 'globalId' | 'email' | 'role'>
 }
