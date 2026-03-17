@@ -9,6 +9,10 @@ export interface IConfig {
   redis: {
     default: string
   }
+  jwt: {
+    secret: string
+    expiresIn: number
+  }
 }
 
 export const IConfig = Symbol('IConfig')

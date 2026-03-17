@@ -14,5 +14,9 @@ export function loadConfig(): IConfig {
     redis: {
       default: process.env.REDIS_URI!,
     },
+    jwt: {
+      secret: process.env.JWT_SECRET!,
+      expiresIn: +(process.env.JWT_EXPIRES_IN ?? 3600),
+    },
   }
 }
