@@ -2,10 +2,17 @@ import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   ILoginResponseDto,
   IRegisterResponseDto,
+  UserRole,
 } from '@eace-learning/lib.types'
-import { Body, Controller, Inject, Post } from '@nestjs/common'
+import { Body, Controller, Get, Inject, Post, UseGuards } from '@nestjs/common'
 import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ILoginUseCase, IRegisterUseCase } from 'src/application/contracts/auth'
+import {
+  CurrentUser,
+  JwtAuthGuard,
+  Roles,
+  RolesGuard,
+} from 'src/infrastructure/auth'
 import {
   LoginBodyDto,
   LoginResponseDto,
@@ -48,6 +55,26 @@ export class AuthController {
     return ResponseDto.create<ILoginResponseDto>()
       .succeed()
       .attach(result)
+      .build()
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('/profile')
+  getProfile(@CurrentUser() user) {
+    return ResponseDto.create().succeed().attach(user).build()
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @Get('/admin/users')
+  getAllUsers() {
+    // This is just a placeholder. In a real application, you would fetch users from the database.
+    return ResponseDto.create()
+      .succeed()
+      .attach([
+        { id: 1, email: 'admin@example.com' },
+        { id: 2, email: 'user@example.com' },
+      ])
       .build()
   }
 }

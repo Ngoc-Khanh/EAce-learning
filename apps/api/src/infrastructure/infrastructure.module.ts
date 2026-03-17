@@ -7,6 +7,7 @@ import { LoggerModule } from '@eace-learning/lib.logger'
 import { Module } from '@nestjs/common'
 import { EventEmitterModule } from '@nestjs/event-emitter'
 import { ScheduleModule } from '@nestjs/schedule'
+import { AuthModule } from './auth/auth.module'
 import { ConfigModule } from './config/config.module'
 import { ControllerModule } from './controller/controller.module'
 import { EntityModule } from './entity/entity.module'
@@ -19,6 +20,7 @@ import { RepositoryModule } from './repository/repository.module'
     LoggerModule.forRoot(),
     ConfigModule,
     ControllerModule,
+    AuthModule,
     EntityModule,
     PersistenceModule,
     RepositoryModule,
