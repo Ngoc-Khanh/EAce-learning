@@ -1,3 +1,5 @@
+export * from './category-not-found.exception'
+export * from './course-not-found.exception'
 export * from './invalid-credentials.exception'
 export * from './sample-not-found.exception'
 export * from './user-already-exists.exception'

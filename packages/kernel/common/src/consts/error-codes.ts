@@ -6,6 +6,10 @@ export enum ErrorCodes {
   USER_NOT_FOUND = 0x0b_01,
   USER_ALREADY_EXISTS = 0x0b_02,
 
+  CATEGORY_NOT_FOUND = 0x0c_01,
+
+  COURSE_NOT_FOUND = 0x0d_01,
+
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,
   SIGNATURE_MISMATCH = 0xff_02,
