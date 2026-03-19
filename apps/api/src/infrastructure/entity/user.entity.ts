@@ -10,8 +10,7 @@ import { Mixin } from 'ts-mixer'
 import { Column, Entity, Index } from 'typeorm'
 
 @Entity('users')
-@Index(['email'], { unique: true })
-@Index(['username'], { unique: true })
+@Index(['email', 'username'], { unique: true })
 export class UserEntity
   extends Mixin(
     PostgresBaseEntity,

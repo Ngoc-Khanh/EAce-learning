@@ -18,10 +18,10 @@ import {
   LoginResponseDto,
   RegisterBodysDto,
   RegisterResponseDto,
-} from 'src/infrastructure/controller/dto/auth'
+} from 'src/infrastructure/controller/dto'
 
 @ApiTags('Auth')
-@Controller('/api/eace-learning/auths')
+@Controller('api/eace-learning/auths')
 export class AuthController {
   constructor(
     @Inject(IRegisterUseCase)
@@ -30,7 +30,7 @@ export class AuthController {
     private readonly loginUseCase: ILoginUseCase
   ) {}
 
-  @Post('/register')
+  @Post('register')
   @ApiOperation({ summary: 'Register a new user' })
   @ApiOkResponse({ type: RegisterResponseDto })
   async register(
@@ -44,7 +44,7 @@ export class AuthController {
       .build()
   }
 
-  @Post('/login')
+  @Post('login')
   @ApiOperation({ summary: 'Login an existing user' })
   @ApiOkResponse({ type: LoginResponseDto })
   async login(
@@ -59,14 +59,14 @@ export class AuthController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Get('/profile')
+  @Get('profile')
   getProfile(@CurrentUser() user) {
     return ResponseDto.create().succeed().attach(user).build()
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  @Get('/admin/users')
+  @Get('admin/users')
   getAllUsers() {
     // This is just a placeholder. In a real application, you would fetch users from the database.
     return ResponseDto.create()
