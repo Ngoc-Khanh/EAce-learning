@@ -1,10 +1,10 @@
 import { IUseCase } from '@eace-learning/lib.common'
 import {
-  ICreateCourseParamsDto,
+  ICreateCourseBodyDto,
   ICreateCourseResponseDto,
 } from '@eace-learning/lib.types'
 
-export interface ICreateCourseCommand extends ICreateCourseParamsDto {
+export interface ICreateCourseCommand extends ICreateCourseBodyDto {
   instructorGlobalId: string
 }
 

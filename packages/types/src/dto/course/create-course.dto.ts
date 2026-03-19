@@ -1,6 +1,6 @@
 import { CourseLevels } from 'models'
 
-export interface ICreateCourseParamsDto {
+export interface ICreateCourseBodyDto {
   title: string
   description?: string | null
   thumbnail?: string | null

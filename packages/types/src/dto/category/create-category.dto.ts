@@ -1,4 +1,4 @@
-export interface ICreateCategoryParamsDto {
+export interface ICreateCategoryBodyDto {
   name: string
   description?: string | null
   thumbnail?: string | null
