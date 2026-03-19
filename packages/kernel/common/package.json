@@ -39,6 +39,7 @@
   },
   "dependencies": {
     "@scalar/nestjs-api-reference": "^0.4.0",
+    "slugify": "^1.6.8",
     "ts-mixer": "^6.0.4",
     "uuid": "^10.0.0"
   },
