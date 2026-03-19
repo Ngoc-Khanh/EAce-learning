@@ -1,27 +1,27 @@
-import { NestFactory } from '@nestjs/core';
+import { NestFactory } from '@nestjs/core'
 import {
   FastifyAdapter,
   NestFastifyApplication,
-} from '@nestjs/platform-fastify';
+} from '@nestjs/platform-fastify'
 
-import { AppModule } from './app.module';
-import { IConfig } from './domain/ports/config';
-import { IAppContext } from '@eace-learning/lib.common/modules';
+import { IAppContext } from '@eace-learning/lib.common/modules'
+import { AppModule } from './app.module'
+import { IConfig } from './domain/ports/config'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
     new FastifyAdapter(),
-    { bufferLogs: true },
-  );
+    { bufferLogs: true }
+  )
 
-  const appContext = app.get<IAppContext>(IAppContext);
-  appContext.setApp(app);
+  const appContext = app.get<IAppContext>(IAppContext)
+  appContext.setApp(app)
 
-  const config = app.get<IConfig>(IConfig);
+  const config = app.get<IConfig>(IConfig)
 
-  app.enableShutdownHooks();
+  app.enableShutdownHooks()
 
-  await app.listen(config.port, '0.0.0.0');
+  await app.listen(config.port, '0.0.0.0')
 }
-bootstrap().catch(console.error);
+bootstrap().catch(console.error)

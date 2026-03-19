@@ -1,6 +1,11 @@
 export enum ErrorCodes {
   OK = 0,
 
+  SAMPLE_NOT_FOUND = 0x00_00,
+
+  USER_NOT_FOUND = 0x0b_01,
+  USER_ALREADY_EXISTS = 0x0b_02,
+
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,
   SIGNATURE_MISMATCH = 0xff_02,
@@ -11,4 +16,5 @@ export enum ErrorCodes {
   INVALID_PAGINATION = 0xff_07,
   CONFLICTING_INCLUDE = 0xff_08,
   CONFLICTING_FILTER = 0xff_09,
+  INVALID_CREDENTIALS = 0xff_10,
 }

@@ -1,4 +1,8 @@
 import {
+  AppContextModule,
+  IAppContext,
+} from '@eace-learning/lib.common/modules'
+import {
   DynamicModule,
   INestApplication,
   Inject,
@@ -6,10 +10,6 @@ import {
   Module,
   OnModuleInit,
 } from '@nestjs/common'
-import {
-  AppContextModule,
-  IAppContext,
-} from '@eace-learning/lib.common/modules'
 
 @Module({})
 export class LoggerModule implements OnModuleInit {

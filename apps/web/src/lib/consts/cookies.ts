@@ -1,0 +1,3 @@
+export const LOCALE_COOKIE = 'NEXT_LOCALE'
+export const SESSION_COOKIE = 'NEXT_AUTH'
+export const CSRF_TOKEN_COOKIE = 'NEXT_CSRF_TOKEN'

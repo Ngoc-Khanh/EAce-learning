@@ -1,0 +1,12 @@
+{
+  "common": {
+    "dictionary": {
+      "new": "Mới",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "now": "Bây giờ",
+      "none": "Không có",
+      "error": "Lỗi"
+    }
+  }
+}
