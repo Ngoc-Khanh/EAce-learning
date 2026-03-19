@@ -2,7 +2,7 @@ import {
   IPaginationQueryDto,
   IPaginationResponseDto,
 } from '@eace-learning/lib.common/dto'
-import { ICategoryEntity } from 'entities'
+import { ICourseEntity } from 'entities'
 import { CourseLevels, CourseStatuses } from 'models'
 
 export interface IGetCoursesQueryDto extends IPaginationQueryDto {
@@ -13,5 +13,5 @@ export interface IGetCoursesQueryDto extends IPaginationQueryDto {
 }
 
 export interface IGetCoursesResponseDto extends IPaginationResponseDto {
-  courses: Omit<ICategoryEntity, 'id'>[]
+  courses: Omit<ICourseEntity, 'id'>[]
 }
