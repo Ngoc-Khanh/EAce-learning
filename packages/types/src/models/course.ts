@@ -1,4 +1,4 @@
-export enum CourseLevel {
+export enum CourseLevels {
   BEGINNER = 'BEGINNER',
   INTERMEDIATE = 'INTERMEDIATE',
   ADVANCED = 'ADVANCED',
@@ -16,7 +16,7 @@ export interface ICourse {
   description?: string | null
   thumbnail?: string | null
   price: number
-  level: CourseLevel
+  level: CourseLevels
   status: CourseStatuses
   categoryId: number
   instructorId: number
