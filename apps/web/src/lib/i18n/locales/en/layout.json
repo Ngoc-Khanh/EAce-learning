@@ -1,0 +1,39 @@
+{
+  "layout": {
+    "nav": {
+      "home": "Home",
+      "courses": "Courses",
+      "myCourses": "My Courses"
+    },
+    "userMenu": {
+      "profile": "Profile",
+      "settings": "Settings",
+      "logout": "Sign out"
+    },
+    "hero": {
+      "title": "Learn anytime, anywhere",
+      "description": "An online learning platform with hundreds of quality courses from top instructors.",
+      "getStarted": "Get started",
+      "exploreCourses": "Explore courses"
+    },
+    "welcome": {
+      "title": "Welcome back",
+      "description": "Continue your learning journey",
+      "viewProfile": "View profile",
+      "continueLearning": "Continue learning"
+    },
+    "features": {
+      "courses": "Diverse Courses",
+      "coursesDesc": "Hundreds of courses from beginner to advanced",
+      "instructors": "Quality Instructors",
+      "instructorsDesc": "Experienced team of instructors",
+      "certificates": "Completion Certificates",
+      "certificatesDesc": "Earn certificates upon course completion",
+      "anytime": "Learn Anytime",
+      "anytimeDesc": "Access lessons on any device"
+    },
+    "footer": {
+      "copyright": "EAce Learning. All rights reserved."
+    }
+  }
+}

@@ -8,18 +8,14 @@ const intlMiddleware = createMiddleware(routing)
 export const config = {
   matcher: [
     '/',
-    '/auth/signin',
-    '/([a-z]{2}-[A-Z]{2,})',
-    '/([a-z]{2}-[A-Z]{2,})/auth/signin',
+    '/(vi|en)/:path*',
   ],
 }
 
 export default async function middleware(req: NextRequest) {
   const next = intlMiddleware(req)
 
-  const locale = req.nextUrl.pathname.match(
-    /^\/([a-z]{2}-[A-Z]{2,})(\/|$)/
-  )?.[1]
+  const locale = req.nextUrl.pathname.match(/^\/(vi|en)(\/|$)/)?.[1]
   if (locale) {
     req.cookies.set(LOCALE_COOKIE, locale)
     next.cookies.set(LOCALE_COOKIE, locale)

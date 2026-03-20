@@ -20,6 +20,11 @@ async function bootstrap() {
 
   const config = app.get<IConfig>(IConfig)
 
+  app.enableCors({
+    origin: true,
+    credentials: true,
+  })
+
   app.enableShutdownHooks()
 
   await app.listen(config.port, '0.0.0.0')
