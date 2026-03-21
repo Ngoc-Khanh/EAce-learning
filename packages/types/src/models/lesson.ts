@@ -7,6 +7,7 @@ export enum LessonTypes {
 export interface ILesson {
   title: string
   content: string | null
+  videoUrl: string | null
   duration: number
   order: number
   type: LessonTypes

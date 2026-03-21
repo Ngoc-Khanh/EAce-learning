@@ -1,5 +1,7 @@
 export * from './auth'
 export * from './category'
 export * from './course'
+export * from './lesson'
 export * from './sample'
+export * from './section'
 export * from './user'
