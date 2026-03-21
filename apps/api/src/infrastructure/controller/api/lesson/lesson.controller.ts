@@ -31,7 +31,10 @@ import {
   Roles,
   RolesGuard,
 } from 'src/infrastructure/auth'
-import { CreateLessonBodyDto, CreateLessonResponseDto } from '../../dto'
+import {
+  CreateLessonBodyDto,
+  CreateLessonResponseDto,
+} from 'src/infrastructure/controller/dto'
 
 @ApiTags('Lesson')
 @Controller('api/eace-learning')

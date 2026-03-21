@@ -14,7 +14,10 @@ import {
   Roles,
   RolesGuard,
 } from 'src/infrastructure/auth'
-import { CreateSectionBodyDto, CreateSectionResponseDto } from '../../dto'
+import {
+  CreateSectionBodyDto,
+  CreateSectionResponseDto,
+} from 'src/infrastructure/controller/dto'
 
 @ApiTags('Section')
 @ApiBearerAuth()
