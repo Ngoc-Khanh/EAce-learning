@@ -1,6 +1,7 @@
 export * from './auth'
 export * from './category'
 export * from './course'
+export * from './dashboard'
 export * from './enrollment'
 export * from './lesson'
 export * from './lesson-progress'

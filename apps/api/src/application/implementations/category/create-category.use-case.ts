@@ -1,3 +1,4 @@
+import { generateSlug } from '@eace-learning/lib.common/utils'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {
@@ -17,15 +18,10 @@ export class CreateCategoryUseCase implements ICreateCategoryUseCase {
   public async handle(
     command: ICreateCategoryCommand
   ): Promise<ICreateCategoryResult> {
-    const slug = command.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '')
-
     const category = await this.categoryRepository.save({
       globalId: randomUUID(),
       name: command.name,
-      slug,
+      slug: generateSlug(command.name),
       description: command.description ?? null,
       thumbnail: command.thumbnail ?? null,
       parentId: command.parentId ?? null,
