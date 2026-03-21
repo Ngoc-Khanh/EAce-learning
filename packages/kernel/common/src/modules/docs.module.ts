@@ -134,6 +134,7 @@ export class DocsModule implements OnModuleInit {
       app.use(
         docsRoute,
         apiReference({
+          theme: 'elysiajs',
           content: document,
           withFastify: true,
         })

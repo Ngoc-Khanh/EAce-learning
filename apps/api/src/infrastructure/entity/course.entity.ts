@@ -10,8 +10,16 @@ import {
 } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
-import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm'
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm'
 import { CategoryEntity } from './category.entity'
+import { SectionEntity } from './section.entity'
 import { UserEntity } from './user.entity'
 
 @Entity('courses')
@@ -73,4 +81,10 @@ export class CourseEntity
   })
   @JoinColumn({ name: 'instructor_id', referencedColumnName: 'id' })
   instructor: UserEntity
+
+  @ApiProperty({ type: () => [SectionEntity] })
+  @OneToMany(() => SectionEntity, (section) => section.course, {
+    eager: false,
+  })
+  sections: SectionEntity[]
 }

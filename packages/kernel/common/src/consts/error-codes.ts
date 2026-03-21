@@ -10,6 +10,10 @@ export enum ErrorCodes {
 
   COURSE_NOT_FOUND = 0x0d_01,
 
+  SECTION_NOT_FOUND = 0x0e_01,
+
+  LESSON_NOT_FOUND = 0x0f_01,
+
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,
   SIGNATURE_MISMATCH = 0xff_02,
