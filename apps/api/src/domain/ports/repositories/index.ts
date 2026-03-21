@@ -1,5 +1,7 @@
 export * from './category.repository'
 export * from './course.repository'
+export * from './enrollment.repository'
+export * from './lesson-progress.repository'
 export * from './lesson.repository'
 export * from './sample.repository'
 export * from './section.repository'

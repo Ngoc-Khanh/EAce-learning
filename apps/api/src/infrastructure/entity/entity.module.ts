@@ -1,7 +1,9 @@
 import {
   ICategoryEntity,
   ICourseEntity,
+  IEnrollmentEntity,
   ILessonEntity,
+  ILessonProgressEntity,
   ISampleEntity,
   ISectionEntity,
   IUserEntity,
@@ -9,6 +11,8 @@ import {
 import { Global, Module } from '@nestjs/common'
 import { CategoryEntity } from './category.entity'
 import { CourseEntity } from './course.entity'
+import { EnrollmentEntity } from './enrollment.entity'
+import { LessonProgressEntity } from './lesson-progress.entity'
 import { LessonEntity } from './lesson.entity'
 import { SampleEntity } from './sample.entity'
 import { SectionEntity } from './section.entity'
@@ -23,6 +27,8 @@ import { UserEntity } from './user.entity'
     { provide: ICourseEntity, useValue: CourseEntity },
     { provide: ISectionEntity, useValue: SectionEntity },
     { provide: ILessonEntity, useValue: LessonEntity },
+    { provide: IEnrollmentEntity, useValue: EnrollmentEntity },
+    { provide: ILessonProgressEntity, useValue: LessonProgressEntity },
   ],
   exports: [
     ISampleEntity,
@@ -31,6 +37,8 @@ import { UserEntity } from './user.entity'
     ICourseEntity,
     ISectionEntity,
     ILessonEntity,
+    IEnrollmentEntity,
+    ILessonProgressEntity,
   ],
 })
 export class EntityModule {}

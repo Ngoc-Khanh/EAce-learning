@@ -1,5 +1,7 @@
 export * from './category.entity'
 export * from './course.entity'
+export * from './enrollment.entity'
+export * from './lesson-progress.entity'
 export * from './lesson.entity'
 export * from './sample.entity'
 export * from './section.entity'
