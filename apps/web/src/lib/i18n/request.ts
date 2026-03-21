@@ -12,7 +12,11 @@ async function getMessages(locale: string) {
   if (messages.has(locale)) return messages.get(locale)
 
   const aggregated = merge.all(
-    await Promise.all([loadMessages(locale, 'common')])
+    await Promise.all([
+      loadMessages(locale, 'common'),
+      loadMessages(locale, 'auth'),
+      loadMessages(locale, 'layout'),
+    ])
   )
 
   messages.set(locale, aggregated)

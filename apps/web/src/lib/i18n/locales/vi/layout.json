@@ -1,0 +1,39 @@
+{
+  "layout": {
+    "nav": {
+      "home": "Trang chủ",
+      "courses": "Khóa học",
+      "myCourses": "Khóa học của tôi"
+    },
+    "userMenu": {
+      "profile": "Hồ sơ cá nhân",
+      "settings": "Cài đặt",
+      "logout": "Đăng xuất"
+    },
+    "hero": {
+      "title": "Học mọi lúc, mọi nơi",
+      "description": "Nền tảng học trực tuyến với hàng trăm khóa học chất lượng từ các giảng viên hàng đầu.",
+      "getStarted": "Bắt đầu học",
+      "exploreCourses": "Khám phá khóa học"
+    },
+    "welcome": {
+      "title": "Chào mừng trở lại",
+      "description": "Tiếp tục hành trình học tập của bạn",
+      "viewProfile": "Xem hồ sơ",
+      "continueLearning": "Tiếp tục học"
+    },
+    "features": {
+      "courses": "Khóa học đa dạng",
+      "coursesDesc": "Hàng trăm khóa học từ cơ bản đến nâng cao",
+      "instructors": "Giảng viên chất lượng",
+      "instructorsDesc": "Đội ngũ giảng viên giàu kinh nghiệm",
+      "certificates": "Chứng chỉ hoàn thành",
+      "certificatesDesc": "Nhận chứng chỉ khi hoàn thành khóa học",
+      "anytime": "Học mọi lúc",
+      "anytimeDesc": "Truy cập bài học trên mọi thiết bị"
+    },
+    "footer": {
+      "copyright": "EAce Learning. Bảo lưu mọi quyền."
+    }
+  }
+}

@@ -1,6 +1,21 @@
-import { ISampleEntity, IUserEntity } from '@eace-learning/lib.types'
+import {
+  ICategoryEntity,
+  ICourseEntity,
+  IEnrollmentEntity,
+  ILessonEntity,
+  ILessonProgressEntity,
+  ISampleEntity,
+  ISectionEntity,
+  IUserEntity,
+} from '@eace-learning/lib.types'
 import { Global, Module } from '@nestjs/common'
+import { CategoryEntity } from './category.entity'
+import { CourseEntity } from './course.entity'
+import { EnrollmentEntity } from './enrollment.entity'
+import { LessonProgressEntity } from './lesson-progress.entity'
+import { LessonEntity } from './lesson.entity'
 import { SampleEntity } from './sample.entity'
+import { SectionEntity } from './section.entity'
 import { UserEntity } from './user.entity'
 
 @Global()
@@ -8,7 +23,22 @@ import { UserEntity } from './user.entity'
   providers: [
     { provide: ISampleEntity, useValue: SampleEntity },
     { provide: IUserEntity, useValue: UserEntity },
+    { provide: ICategoryEntity, useValue: CategoryEntity },
+    { provide: ICourseEntity, useValue: CourseEntity },
+    { provide: ISectionEntity, useValue: SectionEntity },
+    { provide: ILessonEntity, useValue: LessonEntity },
+    { provide: IEnrollmentEntity, useValue: EnrollmentEntity },
+    { provide: ILessonProgressEntity, useValue: LessonProgressEntity },
   ],
-  exports: [ISampleEntity, IUserEntity],
+  exports: [
+    ISampleEntity,
+    IUserEntity,
+    ICategoryEntity,
+    ICourseEntity,
+    ISectionEntity,
+    ILessonEntity,
+    IEnrollmentEntity,
+    ILessonProgressEntity,
+  ],
 })
 export class EntityModule {}

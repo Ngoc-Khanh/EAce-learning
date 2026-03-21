@@ -1,0 +1,75 @@
+import { ResponseDto } from '@eace-learning/lib.common/dto'
+import {
+  ICompleteLessonResponseDto,
+  IGetCourseProgressResponseDto,
+} from '@eace-learning/lib.types'
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common'
+import {
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger'
+import {
+  ICompleteLessonUseCase,
+  IGetCourseProgressUseCase,
+} from 'src/application/contracts/lesson-progress'
+import { CurrentUser, JwtAuthGuard } from 'src/infrastructure/auth'
+import {
+  CompleteLessonBodyDto,
+  CompleteLessonResponseDto,
+} from 'src/infrastructure/controller/dto'
+
+@ApiTags('Lesson Progress')
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard)
+@Controller('/api/eace-learning/progress')
+export class LessonProgressController {
+  public constructor(
+    @Inject(ICompleteLessonUseCase)
+    private readonly completeLessonUseCase: ICompleteLessonUseCase,
+    @Inject(IGetCourseProgressUseCase)
+    private readonly getCourseProgressUseCase: IGetCourseProgressUseCase
+  ) {}
+
+  @Post('/complete')
+  @ApiOperation({ summary: 'Mark a lesson as completed' })
+  @ApiOkResponse({ type: CompleteLessonResponseDto })
+  public async completeLesson(
+    @CurrentUser('globalId') userGlobalId: string,
+    @Body() body: CompleteLessonBodyDto
+  ): Promise<ResponseDto<ICompleteLessonResponseDto>> {
+    const result = await this.completeLessonUseCase.handle({
+      ...body,
+      userGlobalId,
+    })
+    return ResponseDto.create<ICompleteLessonResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Get('/courses/:courseGlobalId')
+  @ApiOperation({ summary: 'Get progress for a specific course' })
+  public async getCourseProgress(
+    @CurrentUser('globalId') userGlobalId: string,
+    @Param('courseGlobalId') courseGlobalId: string
+  ): Promise<ResponseDto<IGetCourseProgressResponseDto>> {
+    const result = await this.getCourseProgressUseCase.handle({
+      courseGlobalId,
+      userGlobalId,
+    })
+    return ResponseDto.create<IGetCourseProgressResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+}
