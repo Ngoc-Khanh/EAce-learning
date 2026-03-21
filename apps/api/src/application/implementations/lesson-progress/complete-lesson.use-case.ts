@@ -16,10 +16,10 @@ import {
   IEnrollmentRepository,
   ILessonProgressRepository,
   ILessonRepository,
-  INotificationRepository,
   ISectionRepository,
   IUserRepository,
 } from 'src/domain/ports/repositories'
+import { INotificationService } from 'src/domain/ports/notification'
 
 @Injectable()
 export class CompleteLessonUseCase implements ICompleteLessonUseCase {
@@ -34,8 +34,8 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
     private readonly enrollmentRepository: IEnrollmentRepository,
     @Inject(IUserRepository)
     private readonly userRepository: IUserRepository,
-    @Inject(INotificationRepository)
-    private readonly notificationRepository: INotificationRepository,
+    @Inject(INotificationService)
+    private readonly notificationService: INotificationService,
     @Inject(ICertificateRepository)
     private readonly certificateRepository: ICertificateRepository
   ) {}
@@ -133,25 +133,21 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
         })
 
         // Tạo notification — hoàn thành khóa học
-        await this.notificationRepository.save({
-          globalId: randomUUID(),
+        await this.notificationService.create({
+          userGlobalId: user.globalId,
           userId: user.id,
           title: 'Chúc mừng! Bạn đã hoàn thành khóa học',
           message: `Bạn đã hoàn thành khóa học "${courseTitle}". Chứng chỉ của bạn đã sẵn sàng với mã: ${code}`,
           type: NotificationTypes.COURSE_COMPLETED,
-          read: false,
-          readAt: null,
         })
 
         // Tạo notification — chứng chỉ đã cấp
-        await this.notificationRepository.save({
-          globalId: randomUUID(),
+        await this.notificationService.create({
+          userGlobalId: user.globalId,
           userId: user.id,
           title: 'Chứng chỉ đã được cấp',
           message: `Chứng chỉ cho khóa học "${courseTitle}" đã được cấp. Mã xác thực: ${code}`,
           type: NotificationTypes.CERTIFICATE_ISSUED,
-          read: false,
-          readAt: null,
         })
       }
     }
