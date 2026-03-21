@@ -12,7 +12,9 @@ import { BookOpen, GraduationCap, Trophy, Users } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import {
+  COURSES_ROUTE,
   LOGIN_ROUTE,
+  MY_COURSES_ROUTE,
   PROFILE_ROUTE,
   REGISTER_ROUTE,
   ROOT_ROUTE,
@@ -49,7 +51,7 @@ export default function Page() {
           {session ? (
             <>
               <Button asChild size="lg">
-                <Link href={ROOT_ROUTE}>{t('welcome.continueLearning')}</Link>
+                <Link href={MY_COURSES_ROUTE}>{t('welcome.continueLearning')}</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link href={PROFILE_ROUTE}>{t('welcome.viewProfile')}</Link>
@@ -61,7 +63,7 @@ export default function Page() {
                 <Link href={REGISTER_ROUTE}>{t('hero.getStarted')}</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href={LOGIN_ROUTE}>{t('hero.exploreCourses')}</Link>
+                <Link href={COURSES_ROUTE}>{t('hero.exploreCourses')}</Link>
               </Button>
             </>
           )}

@@ -9,3 +9,15 @@ export const FORGOT_PASSWORD_ROUTE = '/auth/forgot-password'
 
 // Protected routes
 export const PROFILE_ROUTE = '/profile'
+export const MY_COURSES_ROUTE = '/my-courses'
+export const DASHBOARD_ROUTE = '/dashboard'
+export const DASHBOARD_CREATE_COURSE_ROUTE = '/dashboard/courses/create'
+export const DASHBOARD_MANAGE_COURSE_ROUTE = (slug: string) =>
+  `/dashboard/courses/${slug}/manage`
+export const DASHBOARD_CREATE_CATEGORY_ROUTE = '/dashboard/categories/create'
+
+// Public routes
+export const COURSES_ROUTE = '/courses'
+export const COURSE_DETAIL_ROUTE = (slug: string) => `/courses/${slug}`
+export const LESSON_ROUTE = (slug: string, lessonId: string) =>
+  `/courses/${slug}/learn/${lessonId}`

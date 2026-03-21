@@ -3,7 +3,8 @@
     "nav": {
       "home": "Home",
       "courses": "Courses",
-      "myCourses": "My Courses"
+      "myCourses": "My Courses",
+      "dashboard": "Dashboard"
     },
     "userMenu": {
       "profile": "Profile",

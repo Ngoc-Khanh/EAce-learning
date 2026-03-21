@@ -25,13 +25,17 @@ import { signOut, useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import {
+  COURSES_ROUTE,
+  DASHBOARD_ROUTE,
   LOGIN_ROUTE,
+  MY_COURSES_ROUTE,
   PROFILE_ROUTE,
   REGISTER_ROUTE,
   ROOT_ROUTE,
 } from 'src/lib/consts/routes'
 import { type Locale, localeOptions } from 'src/lib/i18n/consts'
-import { Link, usePathname, useRouter } from 'src/lib/i18n'
+import { usePathname as useNextPathname } from 'next/navigation'
+import { Link } from 'src/lib/i18n'
 
 export function Header() {
   const t = useTranslations('layout')
@@ -39,11 +43,11 @@ export function Header() {
   const { data: session } = useSession()
   const { theme, setTheme } = useTheme()
   const locale = useLocale() as Locale
-  const router = useRouter()
-  const pathname = usePathname()
+  const pathname = useNextPathname()
 
   function switchLocale(newLocale: Locale) {
-    router.replace(pathname, { locale: newLocale })
+    const pathWithoutLocale = pathname.replace(new RegExp(`^/(${Object.keys(localeOptions).join('|')})(/|$)`), '$2') || '/'
+    window.location.href = `/${newLocale}${pathWithoutLocale.startsWith('/') ? '' : '/'}${pathWithoutLocale}`
   }
 
   const user = session?.user
@@ -65,12 +69,26 @@ export function Header() {
           >
             {t('nav.home')}
           </Link>
+          <Link
+            href={COURSES_ROUTE}
+            className="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {t('nav.courses')}
+          </Link>
           {user && (
             <Link
-              href={ROOT_ROUTE}
+              href={MY_COURSES_ROUTE}
               className="text-muted-foreground transition-colors hover:text-foreground"
             >
               {t('nav.myCourses')}
+            </Link>
+          )}
+          {user && ['admin', 'instructor'].includes(((user as any).role as string)?.toLowerCase()) && (
+            <Link
+              href={DASHBOARD_ROUTE}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t('nav.dashboard')}
             </Link>
           )}
         </nav>
@@ -143,7 +161,9 @@ export function Header() {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
-                  onClick={() => signOut({ callbackUrl: LOGIN_ROUTE })}
+                  onClick={() =>
+                    signOut({ callbackUrl: `/${locale}${LOGIN_ROUTE}` })
+                  }
                   className="cursor-pointer text-destructive focus:text-destructive"
                 >
                   <LogOut className="mr-2 size-4" />
