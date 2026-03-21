@@ -8,6 +8,7 @@ import { LessonModule } from './implementations/lesson/lesson.module'
 import { SampleModule } from './implementations/sample/sample.module'
 import { SectionModule } from './implementations/section/section.module'
 import { UserModule } from './implementations/user/user.module'
+import { ReviewModule } from './implementations/review/review.module'
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { UserModule } from './implementations/user/user.module'
     LessonModule,
     EnrollmentModule,
     LessonProgressModule,
+    ReviewModule,
   ],
 })
 export class ApplicationModule {}

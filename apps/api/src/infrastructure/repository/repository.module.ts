@@ -5,6 +5,7 @@ import {
   IEnrollmentRepository,
   ILessonProgressRepository,
   ILessonRepository,
+  IReviewRepository,
   ISampleRepository,
   ISectionRepository,
   IUserRepository,
@@ -14,6 +15,7 @@ import { CourseRepository } from './course.repository'
 import { EnrollmentRepository } from './enrollment.repositort'
 import { LessonProgressRepository } from './lesson-progress.repository'
 import { LessonRepository } from './lesson.repository'
+import { ReviewRepository } from './review.repository'
 import { SampleRepository } from './sample.repository'
 import { SectionRepository } from './section.repository'
 import { UserRepository } from './user.repository'
@@ -29,6 +31,7 @@ import { UserRepository } from './user.repository'
     { provide: ILessonRepository, useClass: LessonRepository },
     { provide: IEnrollmentRepository, useClass: EnrollmentRepository },
     { provide: ILessonProgressRepository, useClass: LessonProgressRepository },
+    { provide: IReviewRepository, useClass: ReviewRepository },
   ],
   exports: [
     ISampleRepository,
@@ -39,6 +42,7 @@ import { UserRepository } from './user.repository'
     ILessonRepository,
     IEnrollmentRepository,
     ILessonProgressRepository,
+    IReviewRepository,
   ],
 })
 export class RepositoryModule {}

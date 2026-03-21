@@ -14,8 +14,10 @@ export enum ErrorCodes {
 
   LESSON_NOT_FOUND = 0x0f_01,
 
-  ALREADY_ENROLLED = 0x1e_01,
   NOT_ENROLLED = 0x1e_02,
+  ALREADY_ENROLLED = 0x1e_01,
+
+  ALREADY_REVIEWED = 0x2a_01,
 
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,

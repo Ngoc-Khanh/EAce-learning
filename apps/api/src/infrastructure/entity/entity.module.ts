@@ -4,6 +4,7 @@ import {
   IEnrollmentEntity,
   ILessonEntity,
   ILessonProgressEntity,
+  IReviewEntity,
   ISampleEntity,
   ISectionEntity,
   IUserEntity,
@@ -14,6 +15,7 @@ import { CourseEntity } from './course.entity'
 import { EnrollmentEntity } from './enrollment.entity'
 import { LessonProgressEntity } from './lesson-progress.entity'
 import { LessonEntity } from './lesson.entity'
+import { ReviewEntity } from './review.entity'
 import { SampleEntity } from './sample.entity'
 import { SectionEntity } from './section.entity'
 import { UserEntity } from './user.entity'
@@ -29,6 +31,7 @@ import { UserEntity } from './user.entity'
     { provide: ILessonEntity, useValue: LessonEntity },
     { provide: IEnrollmentEntity, useValue: EnrollmentEntity },
     { provide: ILessonProgressEntity, useValue: LessonProgressEntity },
+    { provide: IReviewEntity, useValue: ReviewEntity },
   ],
   exports: [
     ISampleEntity,
@@ -39,6 +42,7 @@ import { UserEntity } from './user.entity'
     ILessonEntity,
     IEnrollmentEntity,
     ILessonProgressEntity,
+    IReviewEntity,
   ],
 })
 export class EntityModule {}

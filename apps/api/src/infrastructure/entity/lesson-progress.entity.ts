@@ -3,7 +3,11 @@ import {
   PostgresBaseEntity,
   PostgresDistributedEntity,
 } from '@eace-learning/lib.common/entities'
-import { ILessonProgressEntity } from '@eace-learning/lib.types'
+import {
+  type ILessonEntity,
+  ILessonProgressEntity,
+  type IUserEntity,
+} from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
 import { Column, Entity, JoinColumn, ManyToOne, Unique } from 'typeorm'
@@ -41,12 +45,12 @@ export class LessonProgressEntity
     eager: false,
   })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-  user: UserEntity
+  user: IUserEntity
 
   @ApiProperty({ type: () => LessonEntity })
   @ManyToOne(() => LessonEntity, {
     eager: false,
   })
   @JoinColumn({ name: 'lesson_id', referencedColumnName: 'id' })
-  lesson: LessonEntity
+  lesson: ILessonEntity
 }

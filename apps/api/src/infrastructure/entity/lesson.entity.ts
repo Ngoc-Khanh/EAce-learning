@@ -3,13 +3,18 @@ import {
   PostgresBaseEntity,
   PostgresDistributedEntity,
 } from '@eace-learning/lib.common/entities'
-import { ILessonEntity, LessonTypes } from '@eace-learning/lib.types'
+import {
+  ILessonEntity,
+  type ISectionEntity,
+  LessonTypes,
+} from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
-import { Column, Entity, JoinColumn, ManyToOne, Relation } from 'typeorm'
+import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm'
 import { SectionEntity } from './section.entity'
 
 @Entity('lessons')
+@Index(['sectionId'])
 export class LessonEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -50,7 +55,10 @@ export class LessonEntity
   @Column({ name: 'section_id' })
   sectionId: number
 
-  @ManyToOne(() => SectionEntity, (section) => section.lessons)
-  @JoinColumn({ name: 'section_id' })
-  section: Relation<SectionEntity>
+  @ApiProperty({ type: () => SectionEntity })
+  @ManyToOne(() => SectionEntity, {
+    eager: false,
+  })
+  @JoinColumn({ name: 'section_id', referencedColumnName: 'id' })
+  section: ISectionEntity
 }
