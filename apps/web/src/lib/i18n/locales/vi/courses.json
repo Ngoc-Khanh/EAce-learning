@@ -110,6 +110,33 @@
     "quiz": "Trắc nghiệm",
     "sections": "chương",
     "sectionAdded": "Đã thêm chương!",
-    "lessonAdded": "Đã thêm bài học!"
+    "lessonAdded": "Đã thêm bài học!",
+    "publish": "Xuất bản",
+    "unpublish": "Hủy xuất bản",
+    "coursePublished": "Khóa học đã được xuất bản!",
+    "courseUnpublished": "Khóa học đã hủy xuất bản."
+  },
+  "notification": {
+    "title": "Thông báo",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "noNotifications": "Chưa có thông báo nào.",
+    "unread": "chưa đọc"
+  },
+  "certificate": {
+    "title": "Chứng chỉ của tôi",
+    "noCertificates": "Bạn chưa nhận được chứng chỉ nào.",
+    "issuedAt": "Ngày cấp",
+    "code": "Mã",
+    "download": "Tải PDF",
+    "verify": "Xác thực chứng chỉ",
+    "verifyTitle": "Xác thực chứng chỉ",
+    "verifyDesc": "Nhập mã chứng chỉ để xác thực",
+    "verifyBtn": "Xác thực",
+    "verifying": "Đang xác thực...",
+    "valid": "Chứng chỉ này hợp lệ!",
+    "invalid": "Mã chứng chỉ không hợp lệ.",
+    "student": "Học viên",
+    "course": "Khóa học",
+    "placeholder": "EACE-2026-XXXXXXXX"
   }
 }

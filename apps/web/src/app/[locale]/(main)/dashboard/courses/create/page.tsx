@@ -150,11 +150,11 @@ export default function CreateCoursePage() {
                     <SelectValue placeholder={t('courseLevel')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="beginner">{tc('beginner')}</SelectItem>
-                    <SelectItem value="intermediate">
+                    <SelectItem value="BEGINNER">{tc('beginner')}</SelectItem>
+                    <SelectItem value="INTERMEDIATE">
                       {tc('intermediate')}
                     </SelectItem>
-                    <SelectItem value="advanced">{tc('advanced')}</SelectItem>
+                    <SelectItem value="ADVANCED">{tc('advanced')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

@@ -62,6 +62,7 @@ interface CourseDetail {
   globalId: string
   title: string
   slug: string
+  status: string
 }
 
 const lessonTypeIcon = {
@@ -208,10 +209,43 @@ export default function ManageCoursePage() {
         {t('backToDashboard')}
       </Link>
 
-      <h1 className="mb-2 text-3xl font-bold">{course?.title}</h1>
-      <p className="mb-8 text-muted-foreground">
-        {t('manageCourse')} — {sections.length} {t('sections')}
-      </p>
+      <div className="mb-2 flex items-center gap-3">
+        <h1 className="text-3xl font-bold">{course?.title}</h1>
+        {course && (
+          <Badge variant={course.status === 'PUBLISHED' ? 'default' : 'secondary'}>
+            {course.status}
+          </Badge>
+        )}
+      </div>
+      <div className="mb-8 flex items-center justify-between">
+        <p className="text-muted-foreground">
+          {t('manageCourse')} — {sections.length} {t('sections')}
+        </p>
+        {course && (
+          <Button
+            variant={course.status === 'PUBLISHED' ? 'outline' : 'default'}
+            size="sm"
+            onClick={async () => {
+              const newStatus = course.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED'
+              const res = await api.patch(
+                `/eace-learning/courses/${course.slug}/status`,
+                { status: newStatus },
+                { token }
+              )
+              if (res.success) {
+                toast.success(
+                  newStatus === 'PUBLISHED' ? t('coursePublished') : t('courseUnpublished')
+                )
+                fetchContent()
+              } else {
+                toast.error(res.message?.[0] || 'Error')
+              }
+            }}
+          >
+            {course.status === 'PUBLISHED' ? t('unpublish') : t('publish')}
+          </Button>
+        )}
+      </div>
 
       {/* Add Section */}
       <Card className="mb-6">

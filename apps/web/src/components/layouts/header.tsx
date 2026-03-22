@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from '@workspace/ui/components/dropdown-menu'
 import {
+  Bell,
   GraduationCap,
   Languages,
   LogOut,
@@ -25,14 +26,19 @@ import { signOut, useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import {
+  CERTIFICATES_ROUTE,
   COURSES_ROUTE,
   DASHBOARD_ROUTE,
   LOGIN_ROUTE,
   MY_COURSES_ROUTE,
+  NOTIFICATIONS_ROUTE,
   PROFILE_ROUTE,
   REGISTER_ROUTE,
   ROOT_ROUTE,
 } from 'src/lib/consts/routes'
+import { useEffect } from 'react'
+import { toast } from 'sonner'
+import { useSocketContext } from 'src/components/providers/socket'
 import { type Locale, localeOptions } from 'src/lib/i18n/consts'
 import { usePathname as useNextPathname } from 'next/navigation'
 import { Link } from 'src/lib/i18n'
@@ -51,6 +57,15 @@ export function Header() {
   }
 
   const user = session?.user
+  const { unreadCount, lastNotification } = useSocketContext()
+
+  useEffect(() => {
+    if (lastNotification) {
+      toast(lastNotification.title, {
+        description: lastNotification.message,
+      })
+    }
+  }, [lastNotification])
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -83,6 +98,14 @@ export function Header() {
               {t('nav.myCourses')}
             </Link>
           )}
+          {user && (
+            <Link
+              href={CERTIFICATES_ROUTE}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t('nav.certificates')}
+            </Link>
+          )}
           {user && ['admin', 'instructor'].includes(((user as any).role as string)?.toLowerCase()) && (
             <Link
               href={DASHBOARD_ROUTE}
@@ -95,6 +118,20 @@ export function Header() {
 
         {/* Right section */}
         <div className="ml-auto flex items-center gap-2">
+          {/* Notification bell */}
+          {user && (
+            <Link href={NOTIFICATIONS_ROUTE}>
+              <Button variant="ghost" size="icon-sm" className="relative">
+                <Bell className="size-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] text-destructive-foreground">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </Button>
+            </Link>
+          )}
+
           {/* Locale switcher */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

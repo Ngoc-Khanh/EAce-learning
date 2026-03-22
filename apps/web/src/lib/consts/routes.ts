@@ -21,3 +21,8 @@ export const COURSES_ROUTE = '/courses'
 export const COURSE_DETAIL_ROUTE = (slug: string) => `/courses/${slug}`
 export const LESSON_ROUTE = (slug: string, lessonId: string) =>
   `/courses/${slug}/learn/${lessonId}`
+
+// Notification & Certificate routes
+export const NOTIFICATIONS_ROUTE = '/notifications'
+export const CERTIFICATES_ROUTE = '/certificates'
+export const VERIFY_CERTIFICATE_ROUTE = '/certificates/verify'

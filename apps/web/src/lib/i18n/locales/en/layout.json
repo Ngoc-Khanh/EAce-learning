@@ -4,7 +4,8 @@
       "home": "Home",
       "courses": "Courses",
       "myCourses": "My Courses",
-      "dashboard": "Dashboard"
+      "dashboard": "Dashboard",
+      "certificates": "Certificates"
     },
     "userMenu": {
       "profile": "Profile",

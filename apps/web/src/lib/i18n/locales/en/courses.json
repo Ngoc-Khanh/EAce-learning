@@ -110,6 +110,33 @@
     "quiz": "Quiz",
     "sections": "sections",
     "sectionAdded": "Section added!",
-    "lessonAdded": "Lesson added!"
+    "lessonAdded": "Lesson added!",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "coursePublished": "Course published successfully!",
+    "courseUnpublished": "Course unpublished."
+  },
+  "notification": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "No notifications yet.",
+    "unread": "unread"
+  },
+  "certificate": {
+    "title": "My Certificates",
+    "noCertificates": "You haven't earned any certificates yet.",
+    "issuedAt": "Issued on",
+    "code": "Code",
+    "download": "Download PDF",
+    "verify": "Verify Certificate",
+    "verifyTitle": "Verify Certificate",
+    "verifyDesc": "Enter the certificate code to verify",
+    "verifyBtn": "Verify",
+    "verifying": "Verifying...",
+    "valid": "This certificate is valid!",
+    "invalid": "Invalid certificate code.",
+    "student": "Student",
+    "course": "Course",
+    "placeholder": "EACE-2026-XXXXXXXX"
   }
 }
