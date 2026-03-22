@@ -11,21 +11,21 @@ export const FORGOT_PASSWORD_ROUTE = '/forgot-password'
 export const APPS_ROUTE = '/apps'
 
 // Protected routes
-export const PROFILE_ROUTE = '/profile'
-export const MY_COURSES_ROUTE = '/my-courses'
-export const DASHBOARD_ROUTE = '/dashboard'
-export const DASHBOARD_CREATE_COURSE_ROUTE = '/dashboard/courses/create'
+export const PROFILE_ROUTE = '/apps/profile'
+export const MY_COURSES_ROUTE = '/apps/my-courses'
+export const DASHBOARD_ROUTE = '/apps/dashboard'
+export const DASHBOARD_CREATE_COURSE_ROUTE = '/apps/dashboard/courses/create'
 export const DASHBOARD_MANAGE_COURSE_ROUTE = (slug: string) =>
-  `/dashboard/courses/${slug}/manage`
-export const DASHBOARD_CREATE_CATEGORY_ROUTE = '/dashboard/categories/create'
+  `/apps/dashboard/courses/${slug}/manage`
+export const DASHBOARD_CREATE_CATEGORY_ROUTE = '/apps/dashboard/categories/create'
 
 // Public routes
-export const COURSES_ROUTE = '/courses'
-export const COURSE_DETAIL_ROUTE = (slug: string) => `/courses/${slug}`
+export const COURSES_ROUTE = '/apps/courses'
+export const COURSE_DETAIL_ROUTE = (slug: string) => `/apps/courses/${slug}`
 export const LESSON_ROUTE = (slug: string, lessonId: string) =>
-  `/courses/${slug}/learn/${lessonId}`
+  `/apps/courses/${slug}/learn/${lessonId}`
 
 // Notification & Certificate routes
-export const NOTIFICATIONS_ROUTE = '/notifications'
-export const CERTIFICATES_ROUTE = '/certificates'
-export const VERIFY_CERTIFICATE_ROUTE = '/certificates/verify'
+export const NOTIFICATIONS_ROUTE = '/apps/notifications'
+export const CERTIFICATES_ROUTE = '/apps/certificates'
+export const VERIFY_CERTIFICATE_ROUTE = '/apps/certificates/verify'

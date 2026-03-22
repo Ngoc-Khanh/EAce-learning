@@ -1,5 +1,11 @@
 {
   "common": {
+    "nav": {
+      "explore": "Explore",
+      "dashboard": "Dashboard",
+      "myCourses": "My Courses",
+      "certificates": "Certificates"
+    },
     "dictionary": {
       "new": "New",
       "copy": "Copy",

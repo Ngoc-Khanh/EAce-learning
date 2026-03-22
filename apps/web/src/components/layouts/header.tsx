@@ -25,6 +25,10 @@ import {
 import { signOut, useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
+import { usePathname as useNextPathname } from 'next/navigation'
+import { useEffect } from 'react'
+import { toast } from 'sonner'
+import { useSocketContext } from 'src/components/providers/socket'
 import {
   CERTIFICATES_ROUTE,
   COURSES_ROUTE,
@@ -36,12 +40,8 @@ import {
   REGISTER_ROUTE,
   ROOT_ROUTE,
 } from 'src/lib/consts/routes'
-import { useEffect } from 'react'
-import { toast } from 'sonner'
-import { useSocketContext } from 'src/components/providers/socket'
-import { type Locale, localeOptions } from 'src/lib/i18n/consts'
-import { usePathname as useNextPathname } from 'next/navigation'
 import { Link } from 'src/lib/i18n'
+import { type Locale, localeOptions } from 'src/lib/i18n/consts'
 
 export function Header() {
   const t = useTranslations('layout')
@@ -52,7 +52,11 @@ export function Header() {
   const pathname = useNextPathname()
 
   function switchLocale(newLocale: Locale) {
-    const pathWithoutLocale = pathname.replace(new RegExp(`^/(${Object.keys(localeOptions).join('|')})(/|$)`), '$2') || '/'
+    const pathWithoutLocale =
+      pathname.replace(
+        new RegExp(`^/(${Object.keys(localeOptions).join('|')})(/|$)`),
+        '$2'
+      ) || '/'
     window.location.href = `/${newLocale}${pathWithoutLocale.startsWith('/') ? '' : '/'}${pathWithoutLocale}`
   }
 
@@ -68,7 +72,7 @@ export function Header() {
   }, [lastNotification])
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
         {/* Logo */}
         <Link href={ROOT_ROUTE} className="flex items-center gap-2 font-bold">
@@ -106,14 +110,17 @@ export function Header() {
               {t('nav.certificates')}
             </Link>
           )}
-          {user && ['admin', 'instructor'].includes(((user as any).role as string)?.toLowerCase()) && (
-            <Link
-              href={DASHBOARD_ROUTE}
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {t('nav.dashboard')}
-            </Link>
-          )}
+          {user &&
+            ['admin', 'instructor'].includes(
+              ((user as any).role as string)?.toLowerCase()
+            ) && (
+              <Link
+                href={DASHBOARD_ROUTE}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {t('nav.dashboard')}
+              </Link>
+            )}
         </nav>
 
         {/* Right section */}
@@ -124,7 +131,7 @@ export function Header() {
               <Button variant="ghost" size="icon-sm" className="relative">
                 <Bell className="size-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] text-destructive-foreground">
+                  <span className="text-destructive-foreground absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px]">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -160,26 +167,22 @@ export function Header() {
             size="icon-sm"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
-            <Sun className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <Sun className="size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+            <Moon className="absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
           </Button>
 
           {/* User menu or auth buttons */}
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="gap-2 pl-1.5"
-                >
+                <Button variant="ghost" size="sm" className="gap-2 pl-1.5">
                   <Avatar className="size-6">
                     <AvatarImage src={user.image ?? undefined} />
                     <AvatarFallback className="text-xs">
                       {user.name?.[0]?.toUpperCase() ?? 'U'}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="hidden max-w-[100px] truncate sm:inline">
+                  <span className="hidden max-w-25 truncate sm:inline">
                     {user.name}
                   </span>
                 </Button>

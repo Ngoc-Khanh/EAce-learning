@@ -1,5 +1,11 @@
 {
   "common": {
+    "nav": {
+      "explore": "Khám phá",
+      "dashboard": "Dashboard",
+      "myCourses": "Khóa học của tôi",
+      "certificates": "Chứng chỉ"
+    },
     "dictionary": {
       "new": "Mới",
       "copy": "Sao chép",
