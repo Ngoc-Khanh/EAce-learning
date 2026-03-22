@@ -6,10 +6,7 @@ import { routing } from './lib/i18n'
 const intlMiddleware = createMiddleware(routing)
 
 export const config = {
-  matcher: [
-    '/',
-    '/(vi|en)/:path*',
-  ],
+  matcher: ['/', '/(vi|en)/:path*'],
 }
 
 export default async function middleware(req: NextRequest) {
