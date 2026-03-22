@@ -34,21 +34,19 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const locale = await getLocale()
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={cn(
-        'antialiased',
-        fontMono.variable,
-        'font-sans',
-        fontSans.variable
-      )}
-    >
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <PublicEnvScript />
       </head>
 
-      <body>
+      <body
+        className={cn(
+          'antialiased',
+          fontMono.variable,
+          'font-sans',
+          fontSans.variable
+        )}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>
