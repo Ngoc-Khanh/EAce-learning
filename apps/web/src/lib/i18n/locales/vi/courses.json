@@ -49,7 +49,27 @@
     "submitReview": "Gửi đánh giá",
     "reviewPlaceholder": "Chia sẻ trải nghiệm của bạn về khóa học này...",
     "reviewSuccess": "Đã gửi đánh giá!",
-    "noReviews": "Chưa có đánh giá nào."
+    "noReviews": "Chưa có đánh giá nào.",
+    "tabs": {
+      "all": "Tất cả",
+      "inProgress": "Đang học",
+      "notStarted": "Chưa bắt đầu",
+      "completed": "Hoàn thành"
+    },
+    "createCourse": "Tạo khoá học",
+    "createNew": "Tạo mới",
+    "fromTemplate": "Tạo từ mẫu",
+    "importFile": "Nhập file",
+    "searchPlaceholder": "Tìm kiếm",
+    "lessonsCount": "{completed}/{total} bài học",
+    "lessonsCompleted": "{completed}/{total} bài học hoàn thành",
+    "noCoursesFound": "Không tìm thấy khoá học nào",
+    "noCategories": "Không có danh mục",
+    "categoryLabel": "Danh mục",
+    "communityTitle": "Tham gia cộng đồng",
+    "communityDesc": "Thảo luận với các thành viên nhóm, người đóng góp và nhà phát triển trên các kênh khác nhau.",
+    "courseNotFound": "Không tìm thấy khoá học",
+    "unenroll": "Huỷ đăng ký"
   },
   "dashboard": {
     "title": "Bảng điều khiển",

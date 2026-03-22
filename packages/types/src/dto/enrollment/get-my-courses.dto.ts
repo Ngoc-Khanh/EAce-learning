@@ -4,6 +4,7 @@ export interface IGetMyCoursesResponseDto {
     title: string
     slug: string
     thumbnail: string | null
+    description: string | null
     progress: number
     totalLessons: number
     completedLessons: number

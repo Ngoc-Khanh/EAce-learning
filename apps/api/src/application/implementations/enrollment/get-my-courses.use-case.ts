@@ -78,6 +78,7 @@ export class GetMyCoursesUseCase implements IGetMyCoursesUseCase {
           title: course.title,
           slug: course.slug,
           thumbnail: course.thumbnail,
+          description: course.description ?? null,
           progress,
           totalLessons,
           completedLessons,

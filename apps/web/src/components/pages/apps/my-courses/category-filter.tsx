@@ -42,8 +42,8 @@ const CategoryFilter = ({
         <button
           type="button"
           className={cn(
-            'flex h-8 items-center gap-1.5 rounded-lg border border-transparent bg-[#2A2A2E] px-2.5 text-[13px] font-medium text-[#9B9BA0] outline-none transition-colors hover:border-[#3A3A3E]',
-            value.length > 0 && 'border-[#3A3A3E] text-[#E0E0E3]',
+            'flex h-8 items-center gap-1.5 rounded-lg border border-transparent bg-input px-2.5 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:border-border-hover',
+            value.length > 0 && 'border-border-hover text-foreground'
           )}
         >
           <Tag className="size-3.5" />
@@ -54,14 +54,14 @@ const CategoryFilter = ({
           ) : (
             <>
               <span className="max-w-16 truncate">{selectedNames[0]}</span>
-              <span className="rounded bg-white/10 px-1 py-0.5 text-[10px] leading-3">
+              <span className="rounded bg-secondary px-1 py-0.5 text-[10px] leading-3">
                 +{value.length - 1}
               </span>
             </>
           )}
           {value.length > 0 ? (
             <X
-              className="size-3.5 text-[#6B6B76] hover:text-[#9B9BA0]"
+              className="size-3.5 text-text-tertiary hover:text-muted-foreground"
               onClick={(e) => {
                 e.stopPropagation()
                 onChange([])

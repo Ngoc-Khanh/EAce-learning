@@ -6,6 +6,7 @@ import { Locale, locales } from '@/src/lib/i18n/consts'
 import { Link, usePathname } from '@/src/lib/i18n/routing'
 import { Avatar, AvatarFallback } from '@workspace/ui/components/avatar'
 import { Button } from '@workspace/ui/components/button'
+import { cn } from '@workspace/ui/lib/utils'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,7 +39,7 @@ function UserAvatar({ name, ring = false }: { name: string; ring?: boolean }) {
   return (
     <Avatar
       className={
-        ring ? 'ring-2 ring-green-500 ring-offset-2 ring-offset-zinc-900' : ''
+        ring ? 'ring-2 ring-green-500 ring-offset-2 ring-offset-card' : ''
       }
     >
       <AvatarFallback className="bg-primary text-xs font-medium text-primary-foreground">
@@ -58,13 +59,16 @@ function InlineThemeSwitcher() {
   ] as const
 
   return (
-    <div className="flex items-center gap-0.5 rounded-lg border bg-muted/50 p-0.5">
+    <div className="flex items-center gap-0.5 rounded-lg border border-border bg-secondary p-0.5">
       {themes.map(({ value, icon: Icon }) => (
         <Button
           key={value}
-          variant={theme === value ? 'secondary' : 'ghost'}
+          variant="ghost"
           size="icon"
-          className="size-7"
+          className={cn(
+            'size-7',
+            theme === value && 'bg-background text-foreground shadow-sm',
+          )}
           onClick={(e) => {
             e.preventDefault()
             setTheme(value)
@@ -82,13 +86,16 @@ function InlineLocaleSwitcher() {
   const pathname = usePathname()
 
   return (
-    <div className="flex items-center gap-0.5 rounded-lg border bg-muted/50 p-0.5">
+    <div className="flex items-center gap-0.5 rounded-lg border border-border bg-secondary p-0.5">
       {locales.map((l) => (
         <Button
           key={l}
-          variant={locale === l ? 'secondary' : 'ghost'}
+          variant="ghost"
           size="sm"
-          className="h-7 px-2 text-xs"
+          className={cn(
+            'h-7 px-2 text-xs',
+            locale === l && 'bg-background text-foreground shadow-sm',
+          )}
           onClick={(e) => {
             e.preventDefault()
             if (l !== locale) window.location.href = `/${l}${pathname}`

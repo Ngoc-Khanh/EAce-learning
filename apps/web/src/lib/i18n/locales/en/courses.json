@@ -49,7 +49,27 @@
     "submitReview": "Submit review",
     "reviewPlaceholder": "Share your experience with this course...",
     "reviewSuccess": "Review submitted!",
-    "noReviews": "No reviews yet."
+    "noReviews": "No reviews yet.",
+    "tabs": {
+      "all": "All",
+      "inProgress": "In Progress",
+      "notStarted": "Not Started",
+      "completed": "Completed"
+    },
+    "createCourse": "Create Course",
+    "createNew": "Create New",
+    "fromTemplate": "From Template",
+    "importFile": "Import File",
+    "searchPlaceholder": "Search",
+    "lessonsCount": "{completed}/{total} lessons",
+    "lessonsCompleted": "{completed}/{total} lessons completed",
+    "noCoursesFound": "No courses found",
+    "noCategories": "No categories",
+    "categoryLabel": "Category",
+    "communityTitle": "Join the Community",
+    "communityDesc": "Discuss with team members, contributors and developers on various channels.",
+    "courseNotFound": "Course not found",
+    "unenroll": "Unenroll"
   },
   "dashboard": {
     "title": "Dashboard",

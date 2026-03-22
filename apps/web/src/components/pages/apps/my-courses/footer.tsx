@@ -1,26 +1,28 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { memo } from 'react'
 
 const Footer = () => {
+  const t = useTranslations('courses')
+
   return (
     <footer className="shrink-0 px-12 py-6">
       <h3 className="bg-linear-to-r from-[#8B5CF6] via-[#6366F1] to-[#3B82F6] bg-clip-text text-lg font-semibold leading-tight text-transparent">
-        Tham gia cộng đồng
+        {t('communityTitle')}
       </h3>
-      <p className="mt-1.5 text-[13px] leading-5 text-[#6B6B76]">
-        Thảo luận với các thành viên nhóm, người đóng góp và nhà phát triển
-        trên các kênh khác nhau.
+      <p className="text-text-tertiary mt-1.5 text-[13px] leading-5">
+        {t('communityDesc')}
       </p>
       <div className="mt-4 flex items-center gap-1">
         <a
-          className="flex size-9 items-center justify-center rounded-lg transition-all duration-200 hover:bg-white/4"
+          className="hover:bg-accent flex size-9 items-center justify-center rounded-lg transition-all duration-200"
           target="_blank"
           rel="noopener noreferrer"
           href="https://github.com"
         >
           <svg
-            className="size-4.5 text-[#5A5A63] transition-colors hover:text-[#9B9BA0]"
+            className="text-text-quaternary hover:text-muted-foreground size-4.5"
             viewBox="0 0 24 24"
             fill="currentColor"
           >
@@ -28,13 +30,13 @@ const Footer = () => {
           </svg>
         </a>
         <a
-          className="flex size-9 items-center justify-center rounded-lg transition-all duration-200 hover:bg-white/4"
+          className="hover:bg-accent flex size-9 items-center justify-center rounded-lg transition-all duration-200"
           target="_blank"
           rel="noopener noreferrer"
           href="https://discord.gg"
         >
           <svg
-            className="size-4.5 text-[#5A5A63] transition-colors hover:text-[#9B9BA0]"
+            className="text-text-quaternary hover:text-muted-foreground size-4.5"
             viewBox="0 0 24 24"
             fill="currentColor"
           >

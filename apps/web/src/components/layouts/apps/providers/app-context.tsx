@@ -70,7 +70,7 @@ export function AppContextProvider({
       }}
     >
       <div className="flex h-full flex-col overflow-hidden">
-        <div className="relative flex grow flex-col overflow-hidden bg-[#1D1D20]">
+        <div className="bg-background relative flex grow flex-col overflow-hidden">
           {children}
         </div>
       </div>

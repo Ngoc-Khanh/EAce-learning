@@ -22,10 +22,10 @@ export function DashboardButton() {
     <Link
       href={DASHBOARD_ROUTE}
       className={cn(
-        'flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
+        'flex h-8 items-center gap-1.5 rounded-xl px-3 text-sm font-medium transition-colors',
         isActive
-          ? 'bg-zinc-700 text-white hover:bg-zinc-600'
-          : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white'
+          ? 'bg-accent text-foreground'
+          : 'text-muted-foreground hover:bg-accent hover:text-foreground',
       )}
     >
       <LayoutDashboard className="size-4" />

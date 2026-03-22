@@ -21,7 +21,7 @@ export function Nav() {
   const pathname = usePathname()
 
   return (
-    <nav className="flex items-center">
+    <nav className="flex items-center space-x-1">
       {navItems.map(({ href, icon: Icon, key }) => {
         const isActive = pathname.startsWith(href)
 
@@ -30,10 +30,10 @@ export function Nav() {
             key={key}
             href={href}
             className={cn(
-              'flex items-center gap-1.5 rounded-3xl px-3 py-1.5 text-sm font-medium transition-colors',
+              'relative flex h-8 items-center gap-1.5 rounded-xl px-3 text-sm font-medium transition-colors',
               isActive
-                ? 'bg-zinc-800 text-white'
-                : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                ? 'bg-accent text-foreground'
+                : 'text-muted-foreground hover:bg-accent hover:text-foreground',
             )}
           >
             <Icon className="size-4" />

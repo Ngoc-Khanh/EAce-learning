@@ -3,6 +3,7 @@
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
 import { cn } from '@workspace/ui/lib/utils'
 import { BookOpen, Clock, FileCheck, LayoutGrid, Search } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { api } from 'src/lib/services/api'
 import CategoryFilter from './category-filter'
@@ -11,25 +12,25 @@ import Empty from './empty'
 import Footer from './footer'
 import NewCourseCard from './new-course-card'
 
-const tabs = [
+const tabDefs = [
   {
     value: 'all',
-    text: 'Tất cả',
+    key: 'tabs.all' as const,
     icon: <LayoutGrid className="mr-1 size-3.5" />,
   },
   {
     value: 'in-progress',
-    text: 'Đang học',
+    key: 'tabs.inProgress' as const,
     icon: <BookOpen className="mr-1 size-3.5" />,
   },
   {
     value: 'not-started',
-    text: 'Chưa bắt đầu',
+    key: 'tabs.notStarted' as const,
     icon: <Clock className="mr-1 size-3.5" />,
   },
   {
     value: 'completed',
-    text: 'Hoàn thành',
+    key: 'tabs.completed' as const,
     icon: <FileCheck className="mr-1 size-3.5" />,
   },
 ]
@@ -52,6 +53,7 @@ const GRID_CLASS =
   'relative grid grow grid-cols-1 content-start gap-4 px-12 pt-2 sm:grid-cols-1 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5'
 
 const MyCoursesList = () => {
+  const t = useTranslations('courses')
   const { userInfo } = useAppContext()
   const [activeTab, setActiveTab] = useState('all')
   const [courses, setCourses] = useState<Course[]>([])
@@ -61,11 +63,9 @@ const MyCoursesList = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
 
   useEffect(() => {
-    api
-      .get<CategoriesResponse>('/eace-learning/categories')
-      .then((res) => {
-        if (res.success && res.data) setCategories(res.data.categories)
-      })
+    api.get<CategoriesResponse>('/eace-learning/categories').then((res) => {
+      if (res.success && res.data) setCategories(res.data.categories)
+    })
   }, [])
 
   const fetchCourses = useCallback(async () => {
@@ -108,24 +108,24 @@ const MyCoursesList = () => {
   })
 
   const hasData = filteredCourses.length > 0
+  const canCreate = ['ADMIN', 'INSTRUCTOR'].includes(userInfo.role)
 
   return (
-    <div className="relative flex h-0 shrink-0 grow flex-col overflow-y-auto bg-[#1D1D20]">
-      {/* Sticky header: tabs + search */}
-      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-y-2 bg-[#1D1D20] px-12 pt-4 pb-2 leading-14">
+    <div className="relative flex h-0 shrink-0 grow flex-col overflow-y-auto bg-background">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-y-2 bg-background px-12 pt-4 pb-2 leading-14">
         <div className="flex">
-          {tabs.map((tab) => (
+          {tabDefs.map((tab) => (
             <div
               key={tab.value}
               onClick={() => setActiveTab(tab.value)}
               className={cn(
-                'mr-1 flex h-8 cursor-pointer items-center rounded-lg border-[0.5px] border-transparent px-3 py-1.75 text-[13px] leading-4.5 font-medium text-[#9B9BA0] hover:bg-white/6',
+                'mr-1 flex h-8 cursor-pointer items-center rounded-lg border-[0.5px] border-transparent px-3 py-1.75 text-[13px] leading-4.5 font-medium text-muted-foreground hover:bg-accent',
                 activeTab === tab.value &&
-                  'border-[#2A2A2E] bg-white/6 text-[#E0E0E3] shadow-xs'
+                  'border-border bg-accent text-foreground shadow-xs'
               )}
             >
               {tab.icon}
-              {tab.text}
+              {t(tab.key)}
             </div>
           ))}
         </div>
@@ -136,10 +136,10 @@ const MyCoursesList = () => {
             onChange={setSelectedCategories}
           />
           <div className="relative w-50">
-            <Search className="absolute top-1/2 left-2 size-4 -translate-y-1/2 text-[#6B6B76]" />
+            <Search className="absolute top-1/2 left-2 size-4 -translate-y-1/2 text-text-tertiary" />
             <input
-              className="w-full rounded-lg border border-transparent bg-[#2A2A2E] py-1.75 pr-3 pl-7 text-sm text-[#E0E0E3] outline-none placeholder:text-[#6B6B76] hover:border-[#3A3A3E] focus:border-[#5B5BD6] focus:shadow-xs"
-              placeholder="Tìm kiếm"
+              className="w-full rounded-lg border border-transparent bg-input py-1.75 pr-3 pl-7 text-sm text-foreground outline-none placeholder:text-text-tertiary hover:border-border-hover focus:border-primary focus:shadow-xs"
+              placeholder={t('searchPlaceholder')}
               value={searchKeywords}
               onChange={(e) => setSearchKeywords(e.target.value)}
             />
@@ -147,22 +147,21 @@ const MyCoursesList = () => {
         </div>
       </div>
 
-      {/* Grid cards */}
       {isLoading ? (
         <div className={cn(GRID_CLASS, 'overflow-hidden')}>
-          <NewCourseCard />
+          {canCreate && <NewCourseCard />}
           <Empty />
         </div>
       ) : hasData ? (
         <div className={GRID_CLASS}>
-          <NewCourseCard />
+          {canCreate && <NewCourseCard />}
           {filteredCourses.map((course) => (
             <CourseCard key={course.globalId} course={course} />
           ))}
         </div>
       ) : (
         <div className={cn(GRID_CLASS, 'overflow-hidden')}>
-          <NewCourseCard />
+          {canCreate && <NewCourseCard />}
           <Empty />
         </div>
       )}
