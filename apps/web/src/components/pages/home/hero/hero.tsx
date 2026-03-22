@@ -19,7 +19,11 @@ export function Hero() {
         <Button size="lg" className="h-14 rounded-full px-10 text-lg">
           Khám Phá Khóa Học
         </Button>
-        <Button variant="outline" size="lg" className="h-14 rounded-full px-10 text-lg">
+        <Button
+          variant="outline"
+          size="lg"
+          className="h-14 rounded-full px-10 text-lg"
+        >
           Tìm Hiểu Thêm
         </Button>
       </div>
