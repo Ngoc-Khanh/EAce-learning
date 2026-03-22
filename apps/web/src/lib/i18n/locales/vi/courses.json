@@ -69,7 +69,8 @@
     "communityTitle": "Tham gia cộng đồng",
     "communityDesc": "Thảo luận với các thành viên nhóm, người đóng góp và nhà phát triển trên các kênh khác nhau.",
     "courseNotFound": "Không tìm thấy khoá học",
-    "unenroll": "Huỷ đăng ký"
+    "unenroll": "Huỷ đăng ký",
+    "cancel": "Huỷ"
   },
   "dashboard": {
     "title": "Bảng điều khiển",

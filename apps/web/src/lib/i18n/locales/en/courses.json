@@ -69,7 +69,8 @@
     "communityTitle": "Join the Community",
     "communityDesc": "Discuss with team members, contributors and developers on various channels.",
     "courseNotFound": "Course not found",
-    "unenroll": "Unenroll"
+    "unenroll": "Unenroll",
+    "cancel": "Cancel"
   },
   "dashboard": {
     "title": "Dashboard",
