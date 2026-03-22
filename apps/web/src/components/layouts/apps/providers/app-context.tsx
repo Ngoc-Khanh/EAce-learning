@@ -69,8 +69,8 @@ export function AppContextProvider({
         logout,
       }}
     >
-      <div className="flex h-full flex-col overflow-y-auto">
-        <div className="bg-background-body relative flex grow flex-col overflow-x-hidden overflow-y-auto">
+      <div className="flex h-full flex-col overflow-hidden">
+        <div className="relative flex grow flex-col overflow-hidden bg-[#1D1D20]">
           {children}
         </div>
       </div>

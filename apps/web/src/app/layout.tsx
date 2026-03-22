@@ -34,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const locale = await getLocale()
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className="h-full" suppressHydrationWarning>
       <head>
         <PublicEnvScript />
       </head>
@@ -44,7 +44,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
           'antialiased',
           fontMono.variable,
           'font-sans',
-          fontSans.variable
+          fontSans.variable,
+          'color-scheme h-full select-auto'
         )}
       >
         <Providers>{children}</Providers>
