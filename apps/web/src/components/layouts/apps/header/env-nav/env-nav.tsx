@@ -30,7 +30,7 @@ export function EnvNav() {
 
   return (
     <div
-      className={`flex h-5.5 items-center rounded-md border px-2 text-xs font-medium ${className}`}
+      className={`mr-2 flex h-5.5 items-center rounded-md border px-2 text-xs font-medium ${className}`}
     >
       <Icon className="size-3" />
       <span className="ml-1">{label}</span>

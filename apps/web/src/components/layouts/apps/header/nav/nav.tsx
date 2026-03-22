@@ -30,16 +30,14 @@ export function Nav() {
             key={key}
             href={href}
             className={cn(
-              'flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium transition-colors',
+              'flex items-center gap-1.5 rounded-3xl px-3 py-1.5 text-sm font-medium transition-colors',
               isActive
-                ? 'bg-white/15 text-white'
-                : 'text-zinc-400 hover:text-white'
+                ? 'bg-zinc-800 text-white'
+                : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
             )}
           >
             <Icon className="size-4" />
-            <span className="hidden min-[1280px]:inline">
-              {t(key)}
-            </span>
+            <span className="hidden min-[1280px]:inline">{t(key)}</span>
           </Link>
         )
       })}
