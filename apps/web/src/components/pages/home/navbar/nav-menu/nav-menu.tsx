@@ -10,11 +10,11 @@ import {
 import { cn } from '@workspace/ui/lib/utils'
 
 const navItems = [
-  { href: '/#why-choose-us', label: 'Why Choose Us' },
-  { href: '/#industries', label: 'Industries' },
-  { href: '/#features', label: 'Features' },
+  { href: '/#why-choose-us', label: 'Tại Sao Chọn Chúng Tôi' },
+  { href: '/#industries', label: 'Danh Mục' },
+  { href: '/#features', label: 'Tính Năng' },
   { href: '/#faq', label: 'FAQ' },
-  { href: '/#testimonials', label: 'Testimonials' },
+  { href: '/#testimonials', label: 'Đánh Giá' },
 ]
 
 export const NavMenu = ({

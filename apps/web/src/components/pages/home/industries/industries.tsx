@@ -1,37 +1,37 @@
 import { Button } from '@workspace/ui/components/button'
 import {
   ArrowUpRightIcon,
-  Cctv,
-  CpuIcon,
-  HeartHandshakeIcon,
-  HousePlugIcon,
+  BriefcaseIcon,
+  CodeIcon,
+  LanguagesIcon,
+  PaletteIcon,
 } from 'lucide-react'
 import { CtaBanner } from './cta-banner'
 
 const industries = [
   {
-    icon: Cctv,
-    title: 'Security Cameras',
+    icon: CodeIcon,
+    title: 'Công Nghệ Thông Tin',
     description:
-      'Keep all eyes on your home with our customized security video surveillance systems.',
+      'Lập trình web, mobile, AI/ML và các công nghệ mới nhất trong ngành CNTT.',
   },
   {
-    icon: HousePlugIcon,
-    title: 'Home Automation',
+    icon: BriefcaseIcon,
+    title: 'Kinh Doanh & Quản Lý',
     description:
-      'Discover the easy-to-use automation system that offers total control of your home.',
+      'Marketing, quản trị doanh nghiệp, tài chính và kỹ năng lãnh đạo.',
   },
   {
-    icon: HeartHandshakeIcon,
-    title: 'Fire and Life Safety',
+    icon: PaletteIcon,
+    title: 'Thiết Kế & Sáng Tạo',
     description:
-      'Prepare your home for the unexpected with our fire and life safety appliances.',
+      'UI/UX Design, đồ họa, video editing và các kỹ năng sáng tạo.',
   },
   {
-    icon: CpuIcon,
-    title: 'Adjustment Systems',
+    icon: LanguagesIcon,
+    title: 'Ngoại Ngữ',
     description:
-      'Keep all eyes on your home with our customized security video surveillance systems.',
+      'Tiếng Anh, tiếng Nhật, tiếng Hàn và nhiều ngôn ngữ khác với giảng viên bản ngữ.',
   },
 ]
 
@@ -40,13 +40,13 @@ export function Industries() {
     <div id="industries" className="bg-primary/4">
       <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center">
         <strong className="font-semibold text-muted-foreground">
-          Best for You
+          Danh Mục Khóa Học
         </strong>
         <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-          Industries in Which We Show the Highest Class
+          Đa Dạng Lĩnh Vực Để Bạn Khám Phá
         </h2>
         <p className="mt-5 text-lg text-muted-foreground">
-          On the other hand, we denounce with righteous
+          Chọn lĩnh vực bạn quan tâm và bắt đầu hành trình học tập ngay hôm nay.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -66,8 +66,8 @@ export function Industries() {
                   </h3>
                   <p className="mt-3">{industry.description}</p>
 
-                  <Button className="mt-6">
-                    Learn More <ArrowUpRightIcon />
+                  <Button size="lg" className="mt-6 rounded-full px-8">
+                    Learn More <ArrowUpRightIcon className="size-4" />
                   </Button>
                 </div>
 

@@ -15,15 +15,15 @@ export function CtaBanner({
     >
       <div className="relative z-1">
         <h2 className="mx-auto max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tighter sm:text-5xl">
-          Trust HomeGuardian with Your Home's Security
+          Sẵn Sàng Bắt Đầu Hành Trình Học Tập?
         </h2>
         <p className="mt-5 text-lg text-muted-foreground">
-          We will protect your home in any place in the world with our smart
-          assistant.
+          Đăng ký ngay để truy cập hàng trăm khóa học chất lượng cao từ các
+          giảng viên hàng đầu.
         </p>
 
-        <Button className="mt-10" size="lg">
-          Get a free quote
+        <Button size="lg" className="mt-10 h-14 rounded-full px-10 text-lg">
+          Đăng Ký Miễn Phí
         </Button>
       </div>
 

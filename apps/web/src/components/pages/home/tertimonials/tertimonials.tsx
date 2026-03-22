@@ -1,43 +1,45 @@
 const testimonials = [
   {
-    name: 'Sarah Johnson',
-    role: 'Product Designer at Canva',
+    name: 'Nguyễn Minh Anh',
+    role: 'Sinh viên CNTT',
     avatar: 'https://mockmind-api.uifaces.co/content/human/97.jpg',
     testimonial:
-      'This product completely changed the way I work. The interface is intuitive and the performance is top-notch.',
+      'EAce Learning giúp mình học lập trình web một cách có hệ thống. Các bài kiểm tra sau mỗi chương rất hữu ích để đánh giá kiến thức.',
   },
   {
-    name: 'Daniel Kim',
-    role: 'CTO at NextLaunch',
+    name: 'Trần Đức Huy',
+    role: 'Giảng viên Đại học',
     avatar: 'https://mockmind-api.uifaces.co/content/human/80.jpg',
     testimonial:
-      'We integrated this solution into our stack within days, and the benefits were immediate. Our team collaboration improved, deployment times dropped, and the analytics insights have helped us fine-tune performance at every level.',
+      'Nền tảng rất chuyên nghiệp. Mình có thể dễ dàng tạo khóa học, quản lý bài giảng và theo dõi tiến độ của từng học viên. Dashboard thống kê rất trực quan và chi tiết.',
   },
   {
-    name: 'Emily Chen',
-    role: 'Marketing Manager at HubSpot',
+    name: 'Lê Thị Hồng Nhung',
+    role: 'Nhân viên Marketing',
     avatar: 'https://mockmind-api.uifaces.co/content/human/113.jpg',
     testimonial:
-      "I've worked with multiple marketing platforms over the years, but none have offered the kind of personalized experience and seamless integration that this one does. It has truly elevated our campaigns and improved our ROI.",
+      'Mình đã hoàn thành khóa Digital Marketing và nhận được chứng chỉ có mã xác thực. Nội dung khóa học rất thực tế và áp dụng được ngay vào công việc.',
   },
   {
-    name: 'Raj Mehta',
-    role: 'Frontend Developer at Zomato',
+    name: 'Phạm Văn Tùng',
+    role: 'Lập trình viên Frontend',
     avatar: 'https://mockmind-api.uifaces.co/content/human/90.jpg',
-    testimonial: 'Clean, fast, and reliable. Everything a dev could ask for.',
+    testimonial:
+      'Giao diện đẹp, tốc độ nhanh, nội dung chất lượng. Rất recommend!',
   },
   {
-    name: 'Aisha Patel',
-    role: 'Software Engineer at Swiggy',
+    name: 'Hoàng Thị Mai',
+    role: 'Sinh viên Ngoại ngữ',
     avatar: 'https://mockmind-api.uifaces.co/content/human/116.jpg',
-    testimonial: 'Smooth and delightful experience!',
+    testimonial:
+      'Học tiếng Anh trên EAce Learning rất tiện lợi, có thể học mọi lúc mọi nơi trên điện thoại.',
   },
   {
-    name: 'Liam Garcia',
-    role: 'Startup Founder',
+    name: 'Võ Thanh Bình',
+    role: 'Quản lý dự án',
     avatar: 'https://mockmind-api.uifaces.co/content/human/112.jpg',
     testimonial:
-      "I've used dozens of tools in the past year alone, and this is one of the few I'd actually recommend to other founders. It doesn't just work — it works smart. Everything feels thoughtfully designed and built with care.",
+      'Mình đã thử nhiều nền tảng học trực tuyến và EAce Learning là một trong những nền tảng tốt nhất. Tính năng theo dõi tiến độ và hệ thống thông báo realtime rất hữu ích.',
   },
 ]
 
@@ -45,10 +47,10 @@ export function Testimonials() {
   return (
     <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-12 sm:py-24">
       <h2 className="text-center text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-        Loved by Our Users
+        Học Viên Nói Gì Về Chúng Tôi
       </h2>
       <p className="mt-2 text-center text-lg tracking-normal text-balance text-muted-foreground sm:mt-4 sm:text-2xl">
-        Their experiences speak louder than words
+        Trải nghiệm thực tế từ cộng đồng học viên
       </p>
 
       <div className="mx-auto mt-16 max-w-5xl columns-1 gap-6 sm:columns-2 lg:columns-3">

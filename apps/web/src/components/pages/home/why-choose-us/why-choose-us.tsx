@@ -2,27 +2,29 @@ import { LogoCloud } from '@/src/components/shared/logo-cloud'
 import { Button } from '@workspace/ui/components/button'
 import {
   ArrowUpRightIcon,
-  BinocularsIcon,
-  CogIcon,
-  ShieldCheckIcon,
+  BookOpenIcon,
+  GraduationCapIcon,
+  TrendingUpIcon,
 } from 'lucide-react'
 
 const plusPoints = [
   {
-    icon: ShieldCheckIcon,
-    title: 'Real-Time Protection',
+    icon: BookOpenIcon,
+    title: 'Nội Dung Chất Lượng',
     description:
-      'Stay alert with instant notifications and smart security monitoring.',
+      'Khóa học được thiết kế bài bản với video, tài liệu và bài kiểm tra đánh giá.',
   },
   {
-    icon: CogIcon,
-    title: 'Smart & Simple Setup',
-    description: 'Install easily in minutes with no complex tools or wiring.',
+    icon: TrendingUpIcon,
+    title: 'Theo Dõi Tiến Độ',
+    description:
+      'Nắm bắt tiến trình học tập chi tiết với bảng điều khiển trực quan.',
   },
   {
-    icon: BinocularsIcon,
-    title: 'Peace of Mind Anywhere',
-    description: 'Monitor and control your home from anywhere, anytime.',
+    icon: GraduationCapIcon,
+    title: 'Chứng Chỉ Hoàn Thành',
+    description:
+      'Nhận chứng chỉ có mã xác thực khi hoàn thành khóa học.',
   },
 ]
 
@@ -33,13 +35,13 @@ export function WhyChooseUs() {
       className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center"
     >
       <strong className="font-semibold text-muted-foreground">
-        Why Choose Us
+        Tại Sao Chọn Chúng Tôi
       </strong>
       <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-        We are Leading in Smart Assistants with Nearly 20 Years of Experience
+        Trải Nghiệm Học Tập Toàn Diện và Hiệu Quả
       </h2>
       <p className="mt-5 text-lg text-muted-foreground">
-        We are constantly always keep pace with the time.
+        Nền tảng được xây dựng với công nghệ hiện đại, tối ưu cho người học.
       </p>
 
       <div className="mt-12 flex flex-wrap justify-center gap-4">
@@ -55,8 +57,8 @@ export function WhyChooseUs() {
             <p className="text-balance text-muted-foreground">
               {plusPoint.description}
             </p>
-            <Button className="mt-6">
-              Learn More <ArrowUpRightIcon />
+            <Button size="lg" className="mt-6 rounded-full px-8">
+              Tìm Hiểu Thêm <ArrowUpRightIcon className="size-4" />
             </Button>
           </div>
         ))}
@@ -64,7 +66,7 @@ export function WhyChooseUs() {
 
       <div className="mt-32 space-y-12">
         <p className="text-3xl font-medium tracking-tight">
-          Trusted by over 30,000 businesses and 1,500,000 users
+          Được tin tưởng bởi hàng nghìn học viên và giảng viên
         </p>
         <LogoCloud />
       </div>

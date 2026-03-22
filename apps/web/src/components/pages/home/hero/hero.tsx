@@ -4,23 +4,23 @@ export function Hero() {
   return (
     <div className="mx-auto min-h-[calc(100svh-4rem)] max-w-(--breakpoint-xl) px-6 py-16 text-center">
       <strong className="font-semibold text-muted-foreground/90">
-        Make Better Decisions, Faster
+        Nền tảng học trực tuyến hàng đầu
       </strong>
       <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl md:text-6xl">
-        Find Safety in Your Home with a Tech Smart Assistant
+        Nâng Tầm Kiến Thức Với Trải Nghiệm Học Tập Thông Minh
       </h1>
       <div className="mx-auto mt-8 max-w-3xl text-lg text-balance text-muted-foreground">
         <p>
-          Our smart assistant uses AI to help you find safety in your home. Find
-          peace of mind with a system that adapts to your needs.
+          Khám phá hàng trăm khóa học chất lượng cao, theo dõi tiến độ học tập
+          và nhận chứng chỉ hoàn thành. Học mọi lúc, mọi nơi.
         </p>
       </div>
       <div className="mt-12 flex justify-center gap-4">
         <Button size="lg" className="h-14 rounded-full px-10 text-lg">
-          Make a Request
+          Khám Phá Khóa Học
         </Button>
         <Button variant="outline" size="lg" className="h-14 rounded-full px-10 text-lg">
-          Learn More
+          Tìm Hiểu Thêm
         </Button>
       </div>
 

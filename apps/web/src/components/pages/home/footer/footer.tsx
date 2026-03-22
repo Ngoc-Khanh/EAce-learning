@@ -1,47 +1,42 @@
 import { Logo } from '@/src/components/shared/logo'
 import { Separator } from '@workspace/ui/components/separator'
-import { Dribbble, Github, Twitter } from 'lucide-react'
+import { GlobeIcon, MailIcon, MessageCircleIcon } from 'lucide-react'
 import Link from 'next/link'
 
 const sections = [
   {
-    title: 'Company',
+    title: 'Khóa Học',
     links: [
-      { title: 'About', href: '/#about' },
-      { title: 'Careers', href: '/#careers' },
-      { title: 'Blog', href: '/#blog' },
-      { title: 'Press', href: '/#press' },
-      { title: 'Contact', href: '/#contact' },
+      { title: 'Công nghệ thông tin', href: '/#' },
+      { title: 'Kinh doanh', href: '/#' },
+      { title: 'Thiết kế', href: '/#' },
+      { title: 'Ngoại ngữ', href: '/#' },
+      { title: 'Tất cả danh mục', href: '/#' },
     ],
   },
   {
-    title: 'Product',
+    title: 'Nền Tảng',
     links: [
-      { title: 'Features', href: '/#features' },
-      { title: 'Pricing', href: '/#pricing' },
-      { title: 'Integrations', href: '/#integrations' },
-      { title: 'Demo', href: '/#demo' },
-      { title: 'FAQs', href: '/#faqs' },
+      { title: 'Tính năng', href: '/#features' },
+      { title: 'Trở thành giảng viên', href: '/#' },
+      { title: 'Câu hỏi thường gặp', href: '/#faq' },
+      { title: 'Đánh giá', href: '/#testimonials' },
     ],
   },
   {
-    title: 'Resources',
+    title: 'Hỗ Trợ',
     links: [
-      { title: 'Docs', href: '/#docs' },
-      { title: 'Help Center', href: '/#help' },
-      { title: 'Community', href: '/#community' },
-      { title: 'Tutorials', href: '/#tutorials' },
-      { title: 'Status', href: '/#status' },
+      { title: 'Trung tâm trợ giúp', href: '/#' },
+      { title: 'Liên hệ', href: '/#' },
+      { title: 'Cộng đồng', href: '/#' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Pháp Lý',
     links: [
-      { title: 'Privacy Policy', href: '/#privacy' },
-      { title: 'Terms of Service', href: '/#terms' },
-      { title: 'Cookie Policy', href: '/#cookies' },
-      { title: 'Security', href: '/#security' },
-      { title: 'Licenses', href: '/#licenses' },
+      { title: 'Chính sách bảo mật', href: '/#' },
+      { title: 'Điều khoản sử dụng', href: '/#' },
+      { title: 'Chính sách cookie', href: '/#' },
     ],
   },
 ]
@@ -57,7 +52,7 @@ export const Footer = () => {
                 <Logo />
               </Link>
               <p className="mt-1.5 text-muted-foreground">
-                Beautify your website with our free and premium blocks.
+                Nền tảng học trực tuyến hàng đầu — học mọi lúc, mọi nơi.
               </p>
             </div>
             {sections.map(({ title, links }) => (
@@ -82,17 +77,18 @@ export const Footer = () => {
         <Separator />
         <div className="flex flex-col-reverse items-center justify-center gap-6 px-2 pt-6 pb-4 sm:flex-row sm:justify-between">
           <p className="text-sm font-medium text-muted-foreground">
-            &copy; {new Date().getFullYear()} Bloxxee. All rights reserved.
+            &copy; {new Date().getFullYear()} EAce Learning. All rights
+            reserved.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/">
-              <Dribbble className="h-5 w-5 text-muted-foreground" />
+              <GlobeIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
             <Link href="/">
-              <Twitter className="h-5 w-5 text-muted-foreground" />
+              <MessageCircleIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
             <Link href="/">
-              <Github className="h-5 w-5 text-muted-foreground" />
+              <MailIcon className="h-5 w-5 text-muted-foreground" />
             </Link>
           </div>
         </div>

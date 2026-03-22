@@ -1,14 +1,14 @@
 import { cn } from '@workspace/ui/lib/utils'
 import {
-  CircleDollarSign,
+  BookOpen,
   Clock,
-  LucideIcon,
-  Package,
-  PackageX,
-  Plane,
-  ShieldPlus,
+  CreditCard,
+  GraduationCap,
+  HelpCircle,
+  type LucideIcon,
+  MonitorPlay,
+  ShieldCheck,
   Users,
-  Waypoints,
 } from 'lucide-react'
 
 type FrequentlyAskedQuestion = {
@@ -19,62 +19,52 @@ type FrequentlyAskedQuestion = {
 
 const faqs: FrequentlyAskedQuestion[] = [
   {
-    question: 'What is your return policy?',
+    question: 'Làm thế nào để đăng ký khóa học?',
     answer:
-      'We offer a 30-day return policy on all unused products. Please ensure the item is in original packaging when returning.',
-    icon: Package,
+      'Bạn chỉ cần tạo tài khoản, duyệt danh mục khóa học và nhấn "Đăng ký" trên khóa học bạn muốn tham gia.',
+    icon: BookOpen,
   },
   {
-    question: 'How long does shipping take?',
+    question: 'Thời gian truy cập khóa học là bao lâu?',
     answer:
-      'Shipping typically takes 3-7 business days depending on your location.',
+      'Sau khi đăng ký, bạn có thể truy cập khóa học không giới hạn thời gian và học theo tốc độ của riêng mình.',
     icon: Clock,
   },
   {
-    question: 'Do you ship internationally?',
+    question: 'Có cần kinh nghiệm trước khi học không?',
     answer:
-      'Yes, we ship to most countries worldwide. Shipping fees and delivery times vary by destination.',
-    icon: Plane,
+      'Mỗi khóa học được chia theo cấp độ (cơ bản, trung cấp, nâng cao). Bạn có thể chọn khóa phù hợp với trình độ hiện tại.',
+    icon: HelpCircle,
   },
   {
-    question: 'How can I track my order?',
+    question: 'Làm sao để nhận chứng chỉ?',
     answer:
-      "After your order is shipped, you'll receive an email with a tracking link. You can also track your order in your account dashboard.",
-    icon: Waypoints,
+      'Hoàn thành tất cả bài học và đạt điểm yêu cầu trong các bài kiểm tra, hệ thống sẽ tự động cấp chứng chỉ có mã xác thực.',
+    icon: GraduationCap,
   },
   {
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit cards, PayPal, UPI, and net banking.',
-    icon: CircleDollarSign,
+    question: 'Phương thức thanh toán nào được hỗ trợ?',
+    answer:
+      'Chúng tôi hỗ trợ thanh toán qua thẻ tín dụng, chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay) và PayPal.',
+    icon: CreditCard,
   },
   {
-    question: 'Can I cancel or change my order?',
+    question: 'Tôi có thể học trên thiết bị nào?',
     answer:
-      'Yes, you can cancel or modify your order within 2 hours of placing it. After that, the order may already be processed for shipment.',
-    icon: PackageX,
+      'EAce Learning hoạt động trên mọi thiết bị có trình duyệt web — máy tính, tablet và điện thoại di động.',
+    icon: MonitorPlay,
   },
   {
-    question: 'Is my personal information secure?',
+    question: 'Dữ liệu cá nhân có được bảo mật không?',
     answer:
-      'Yes, we use industry-standard encryption to ensure your personal and payment information is secure.',
-    icon: ShieldPlus,
+      'Hoàn toàn. Chúng tôi sử dụng mã hóa tiêu chuẩn ngành để bảo vệ thông tin cá nhân và dữ liệu thanh toán của bạn.',
+    icon: ShieldCheck,
   },
   {
-    question: 'Do you offer customer support?',
+    question: 'Tôi có thể trở thành giảng viên không?',
     answer:
-      'Absolutely. Our support team is available 24/7 via email and chat to help with any issues or questions.',
+      'Có! Bạn có thể đăng ký làm giảng viên, tạo khóa học và chia sẻ kiến thức với cộng đồng học viên trên nền tảng.',
     icon: Users,
-  },
-  {
-    question: 'What payment methods do you accept?',
-    answer: 'We accept all major credit cards, PayPal, UPI, and net banking.',
-    icon: CircleDollarSign,
-  },
-  {
-    question: 'Can I cancel or change my order?',
-    answer:
-      'Yes, you can cancel or modify your order within 2 hours of placing it. After that, the order may already be processed for shipment.',
-    icon: PackageX,
   },
 ]
 
@@ -83,10 +73,11 @@ export function FAQ() {
     <div id="faq" className="bg-muted">
       <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center">
         <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-          Frequently Asked Questions
+          Câu Hỏi Thường Gặp
         </h2>
         <p className="mt-5 text-lg text-muted-foreground">
-          Find answers to common questions about our products and services.
+          Tìm câu trả lời cho những thắc mắc phổ biến về nền tảng học tập của
+          chúng tôi.
         </p>
 
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2">

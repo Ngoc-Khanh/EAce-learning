@@ -11,91 +11,91 @@ import { CheckIcon, XIcon } from 'lucide-react'
 interface Feature {
   title: string
   value: {
-    homeGuardian: boolean | string
-    basicSystem: boolean | string
-    otherSystem: boolean | string
+    eaceLearning: boolean | string
+    basicPlatform: boolean | string
+    otherPlatform: boolean | string
   }
 }
 
 const features: Feature[] = [
   {
-    title: 'Grade Protection	',
+    title: 'Video bài giảng chất lượng cao',
     value: {
-      homeGuardian: true,
-      basicSystem: true,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: true,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Rapid SOS',
+    title: 'Theo dõi tiến độ học tập',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Low Upfront Cost',
+    title: 'Bài kiểm tra & chấm điểm tự động',
     value: {
-      homeGuardian: true,
-      basicSystem: true,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: false,
     },
   },
   {
-    title: 'Low Monthly Cost',
+    title: 'Chứng chỉ hoàn thành có mã xác thực',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: true,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: false,
     },
   },
   {
-    title: 'No Contracts',
+    title: 'Thông báo realtime',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: true,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Easy and Fair Cancellation',
+    title: 'Dashboard thống kê chi tiết',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: true,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: false,
     },
   },
   {
-    title: 'Lifetime Equipment Warranty',
+    title: 'Hỗ trợ đa ngôn ngữ (Việt/Anh)',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Lifetime Rate Lock Guarantee',
+    title: 'Quản lý khóa học cho giảng viên',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: true,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Free Upgrades',
+    title: 'Tìm kiếm & lọc nâng cao',
     value: {
-      homeGuardian: true,
-      basicSystem: false,
-      otherSystem: false,
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: true,
     },
   },
   {
-    title: 'Average Install Time',
+    title: 'Đánh giá & nhận xét khóa học',
     value: {
-      homeGuardian: '30 minutes',
-      basicSystem: '~ 2 hours',
-      otherSystem: '~ 3 hours',
+      eaceLearning: true,
+      basicPlatform: false,
+      otherPlatform: false,
     },
   },
 ]
@@ -107,14 +107,14 @@ export function FeaturesComparison() {
       className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center"
     >
       <strong className="font-semibold text-muted-foreground">
-        Our Features
+        Tính Năng Nổi Bật
       </strong>
       <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-        Experience the Difference with HomeGuardian
+        So Sánh EAce Learning Với Các Nền Tảng Khác
       </h2>
       <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-        We excel in delivering innovative and high-quality solutions that meet
-        the unique needs of our clients.
+        Chúng tôi cung cấp trải nghiệm học tập toàn diện với nhiều tính năng
+        vượt trội.
       </p>
 
       <div className="mt-16 rounded-lg border border-dashed bg-muted p-2">
@@ -122,9 +122,9 @@ export function FeaturesComparison() {
           <TableHeader>
             <TableRow className="border-dashed text-xl [&>th]:border [&>th]:border-dashed [&>th]:bg-muted/30 [&>th]:py-5 [&>th]:text-center">
               <TableHead className="w-32 bg-[repeating-linear-gradient(315deg,var(--muted)_0,var(--muted)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] bg-fixed"></TableHead>
-              <TableHead>HomeGuardian</TableHead>
-              <TableHead>Basic System</TableHead>
-              <TableHead>Other System</TableHead>
+              <TableHead>EAce Learning</TableHead>
+              <TableHead>Nền tảng cơ bản</TableHead>
+              <TableHead>Nền tảng khác</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -136,9 +136,9 @@ export function FeaturesComparison() {
                 <TableCell className="bg-muted/30 px-10 text-start font-medium">
                   {feature.title}
                 </TableCell>
-                <ValueCell value={feature.value.homeGuardian} />
-                <ValueCell value={feature.value.basicSystem} />
-                <ValueCell value={feature.value.otherSystem} />
+                <ValueCell value={feature.value.eaceLearning} />
+                <ValueCell value={feature.value.basicPlatform} />
+                <ValueCell value={feature.value.otherPlatform} />
               </TableRow>
             ))}
           </TableBody>
