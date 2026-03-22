@@ -44,9 +44,7 @@ export default function LoginPage() {
   const { isSubmitting } = form.formState
 
   React.useEffect(() => {
-    if (status === 'authenticated') {
-      router.push(APPS_ROUTE)
-    }
+    if (status === 'authenticated') router.push(APPS_ROUTE)
   }, [status, router])
 
   if (status === 'loading' || status === 'authenticated') return null
