@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module'
 import { ConfigModule } from './config/config.module'
 import { ControllerModule } from './controller/controller.module'
 import { EntityModule } from './entity/entity.module'
+import { NotificationModule } from './notification/notification.module'
 import { PersistenceModule } from './persistence/persistence.module'
 import { RepositoryModule } from './repository/repository.module'
 
@@ -24,6 +25,7 @@ import { RepositoryModule } from './repository/repository.module'
     EntityModule,
     PersistenceModule,
     RepositoryModule,
+    NotificationModule,
     ShellModule.forRoot(true),
     EventEmitterModule.forRoot({
       global: true,

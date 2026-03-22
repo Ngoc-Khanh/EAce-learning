@@ -11,6 +11,7 @@ import {
   Get,
   Inject,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -25,6 +26,7 @@ import {
   ICreateCourseUseCase,
   IGetCoursesUseCase,
   IGetCourseUseCase,
+  IUpdateCourseStatusUseCase,
 } from 'src/application/contracts/course'
 import {
   CurrentUser,
@@ -38,6 +40,7 @@ import {
   GetCourseResponseDto,
   GetCoursesQueryDto,
   GetCoursesResponseDto,
+  UpdateCourseStatusBodyDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Course')
@@ -49,7 +52,9 @@ export class CourseController {
     @Inject(IGetCoursesUseCase)
     private readonly getCoursesUseCase: IGetCoursesUseCase,
     @Inject(IGetCourseUseCase)
-    private readonly getCourseUseCase: IGetCourseUseCase
+    private readonly getCourseUseCase: IGetCourseUseCase,
+    @Inject(IUpdateCourseStatusUseCase)
+    private readonly updateCourseStatusUseCase: IUpdateCourseStatusUseCase
   ) {}
 
   @Get()
@@ -96,6 +101,28 @@ export class CourseController {
     })
 
     return ResponseDto.create<ICreateCourseResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Patch(':slug/status')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Update course status (Instructor/Admin)' })
+  public async updateCourseStatus(
+    @Param('slug') slug: string,
+    @CurrentUser('globalId') instructorGlobalId: string,
+    @Body() dto: UpdateCourseStatusBodyDto
+  ): Promise<ResponseDto<{ message: string }>> {
+    const result = await this.updateCourseStatusUseCase.handle({
+      slug,
+      status: dto.status,
+      instructorGlobalId,
+    })
+
+    return ResponseDto.create<{ message: string }>()
       .succeed()
       .attach(result)
       .build()

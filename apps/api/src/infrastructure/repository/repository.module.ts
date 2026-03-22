@@ -49,6 +49,8 @@ import { UserRepository } from './user.repository'
     IEnrollmentRepository,
     ILessonProgressRepository,
     IReviewRepository,
+    INotificationRepository,
+    ICertificateRepository,
   ],
 })
 export class RepositoryModule {}

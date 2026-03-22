@@ -24,6 +24,7 @@ export class GetCoursesUseCase implements IGetCoursesUseCase {
       .leftJoinAndSelect('course.category', 'category')
       .leftJoinAndSelect('course.instructor', 'instructor')
       .select([
+        'course.id',
         'course.globalId',
         'course.title',
         'course.slug',

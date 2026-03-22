@@ -3,10 +3,10 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
-
 import { IAppContext } from '@eace-learning/lib.common/modules'
 import { AppModule } from './app.module'
 import { IConfig } from './domain/ports/config'
+import { SocketIoAdapter } from './infrastructure/adapter/socket-io.adapter'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
@@ -23,7 +23,11 @@ async function bootstrap() {
   app.enableCors({
     origin: true,
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
+
+  app.useWebSocketAdapter(new SocketIoAdapter(app))
 
   app.enableShutdownHooks()
 
