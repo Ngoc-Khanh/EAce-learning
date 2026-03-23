@@ -13,6 +13,15 @@ export interface IConfig {
     secret: string
     expiresIn: number
   }
+  smtp: {
+    host: string
+    port: number
+    user: string
+    pass: string
+  }
+  app: {
+    frontendUrl: string
+  }
 }
 
 export const IConfig = Symbol('IConfig')

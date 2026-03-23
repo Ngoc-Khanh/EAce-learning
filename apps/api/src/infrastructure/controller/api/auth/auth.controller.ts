@@ -1,12 +1,34 @@
 import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
+  IChangePasswordResponseDto,
+  IForgotPasswordResponseDto,
   ILoginResponseDto,
   IRegisterResponseDto,
+  IResetPasswordResponseDto,
   UserRole,
 } from '@eace-learning/lib.types'
-import { Body, Controller, Get, Inject, Post, UseGuards } from '@nestjs/common'
-import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger'
-import { ILoginUseCase, IRegisterUseCase } from 'src/application/contracts/auth'
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common'
+import {
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger'
+import {
+  IChangePasswordUseCase,
+  IForgotPasswordUseCase,
+  ILoginUseCase,
+  IRegisterUseCase,
+  IResetPasswordUseCase,
+} from 'src/application/contracts/auth'
 import {
   CurrentUser,
   JwtAuthGuard,
@@ -14,26 +36,38 @@ import {
   RolesGuard,
 } from 'src/infrastructure/auth'
 import {
+  ChangePasswordBodyDto,
+  ChangePasswordResponseDto,
+  ForgotPasswordBodyDto,
+  ForgotPasswordResponseDto,
   LoginBodyDto,
   LoginResponseDto,
   RegisterBodysDto,
   RegisterResponseDto,
+  ResetPasswordBodyDto,
+  ResetPasswordResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Auth')
 @Controller('api/eace-learning/auths')
 export class AuthController {
-  constructor(
+  public constructor(
     @Inject(IRegisterUseCase)
     private readonly registerUseCase: IRegisterUseCase,
     @Inject(ILoginUseCase)
-    private readonly loginUseCase: ILoginUseCase
+    private readonly loginUseCase: ILoginUseCase,
+    @Inject(IChangePasswordUseCase)
+    private readonly changePasswordUseCase: IChangePasswordUseCase,
+    @Inject(IForgotPasswordUseCase)
+    private readonly forgotPasswordUseCase: IForgotPasswordUseCase,
+    @Inject(IResetPasswordUseCase)
+    private readonly resetPasswordUseCase: IResetPasswordUseCase
   ) {}
 
   @Post('register')
   @ApiOperation({ summary: 'Register a new user' })
   @ApiOkResponse({ type: RegisterResponseDto })
-  async register(
+  public async register(
     @Body() body: RegisterBodysDto
   ): Promise<ResponseDto<IRegisterResponseDto>> {
     const result = await this.registerUseCase.handle(body)
@@ -47,7 +81,7 @@ export class AuthController {
   @Post('login')
   @ApiOperation({ summary: 'Login an existing user' })
   @ApiOkResponse({ type: LoginResponseDto })
-  async login(
+  public async login(
     @Body() body: LoginBodyDto
   ): Promise<ResponseDto<ILoginResponseDto>> {
     const result = await this.loginUseCase.handle(body)
@@ -58,17 +92,64 @@ export class AuthController {
       .build()
   }
 
+  @Patch('change-password')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Change password (authenticated user)' })
+  @ApiOkResponse({ type: ChangePasswordResponseDto })
+  public async changePassword(
+    @CurrentUser('globalId') userGlobalId: string,
+    @Body() body: ChangePasswordBodyDto
+  ): Promise<ResponseDto<IChangePasswordResponseDto>> {
+    const result = await this.changePasswordUseCase.handle({
+      ...body,
+      userGlobalId,
+    })
+
+    return ResponseDto.create<IChangePasswordResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Post('forgot-password')
+  @ApiOperation({ summary: 'Send password reset email' })
+  @ApiOkResponse({ type: ForgotPasswordResponseDto })
+  public async forgotPassword(
+    @Body() body: ForgotPasswordBodyDto
+  ): Promise<ResponseDto<IForgotPasswordResponseDto>> {
+    const result = await this.forgotPasswordUseCase.handle(body)
+
+    return ResponseDto.create<IForgotPasswordResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Post('reset-password')
+  @ApiOperation({ summary: 'Reset password with token from email' })
+  @ApiOkResponse({ type: ResetPasswordResponseDto })
+  public async resetPassword(
+    @Body() body: ResetPasswordBodyDto
+  ): Promise<ResponseDto<IResetPasswordResponseDto>> {
+    const result = await this.resetPasswordUseCase.handle(body)
+
+    return ResponseDto.create<IResetPasswordResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
   @UseGuards(JwtAuthGuard)
   @Get('profile')
-  getProfile(@CurrentUser() user) {
+  public getProfile(@CurrentUser() user: any) {
     return ResponseDto.create().succeed().attach(user).build()
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
   @Get('admin/users')
-  getAllUsers() {
-    // This is just a placeholder. In a real application, you would fetch users from the database.
+  public getAllUsers() {
     return ResponseDto.create()
       .succeed()
       .attach([
