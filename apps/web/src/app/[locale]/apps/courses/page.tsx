@@ -6,9 +6,11 @@ import { Link } from '@/src/lib/i18n'
 import { useExploreCoursesStore } from '@/src/stores/explore-courses'
 import { CourseLevels } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
-import { BookOpen, Loader2, Search, User } from 'lucide-react'
+import { BookOpen, CheckCircle2, Loader2, Search, Star, User } from 'lucide-react'
+import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { api } from '@/src/lib/services/api'
 
 const levelConfig: Record<string, { bg: string; text: string; border: string; dot: string }> = {
   [CourseLevels.BEGINNER]: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20', dot: 'bg-emerald-400' },
@@ -18,6 +20,8 @@ const levelConfig: Record<string, { bg: string; text: string; border: string; do
 
 export default function CoursesPage() {
   const t = useTranslations('courses')
+  const { data: session } = useSession()
+  const token = session?.user?.accessToken
 
   const {
     courses,
@@ -25,18 +29,37 @@ export default function CoursesPage() {
     page,
     totalPages,
     search,
-    categorySlug,
-    level,
-    priceRange,
+    categorySlugs,
+    levels,
+    priceMin,
+    priceMax,
+    minRating,
     setSearch,
     setPage,
     fetchCourses,
     fetchCategories,
   } = useExploreCoursesStore()
 
+  const [enrolledSlugs, setEnrolledSlugs] = useState<Set<string>>(new Set())
+
   useEffect(() => {
     fetchCategories()
   }, [fetchCategories])
+
+  // Fetch enrolled courses to mark them
+  useEffect(() => {
+    if (!token) return
+    api
+      .get<{ courses: { slug: string }[] }>(
+        '/eace-learning/enrollments/my-courses',
+        { token },
+      )
+      .then((res) => {
+        if (res.success && res.data) {
+          setEnrolledSlugs(new Set(res.data.courses.map((c) => c.slug)))
+        }
+      })
+  }, [token])
 
   // Debounce search
   useEffect(() => {
@@ -47,15 +70,17 @@ export default function CoursesPage() {
   // Fetch on filter/page change
   useEffect(() => {
     fetchCourses()
-  }, [page, categorySlug, level])
+  }, [page, categorySlugs, levels])
 
   const formatPrice = (price: number) =>
     price > 0 ? `${Math.round(price).toLocaleString('vi-VN')}đ` : t('free')
 
-  // Client-side price filter (API doesn't support it)
+  // Client-side filters (price, rating, multi-category, multi-level)
   const filteredCourses = courses.filter((course) => {
-    if (priceRange === 'free') return course.price === 0
-    if (priceRange === 'paid') return course.price > 0
+    if (course.price < priceMin || course.price > priceMax) return false
+    if (minRating !== null && course.averageRating < minRating) return false
+    if (categorySlugs.length > 1 && !categorySlugs.includes(course.category.slug)) return false
+    if (levels.length > 1 && !levels.includes(course.level)) return false
     return true
   })
 
@@ -97,38 +122,20 @@ export default function CoursesPage() {
                   <Link
                     key={course.globalId}
                     href={COURSE_DETAIL_ROUTE(course.slug)}
-                    className="group relative col-span-1 flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card pb-2 transition-all duration-200 hover:shadow-lg"
+                    className="group relative col-span-1 flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-border-hover hover:shadow-lg"
                   >
-                    {/* Header: icon + title + category */}
-                    <div className="flex h-16.5 shrink-0 items-center gap-3 px-3.5 pt-3.5 pb-3">
-                      <div className="relative shrink-0">
-                        <div className="flex size-10 items-center justify-center overflow-hidden rounded-xl bg-secondary">
-                          {course.thumbnail ? (
-                            <img
-                              src={course.thumbnail}
-                              alt={course.title}
-                              className="size-full object-cover"
-                            />
-                          ) : (
-                            <BookOpen className="size-5 text-muted-foreground" />
-                          )}
-                        </div>
-                        {(() => {
-                          const lc = levelConfig[course.level]
-                          return (
-                            <span
-                              className={cn(
-                                'absolute -right-1 -bottom-1 flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[9px] leading-none font-semibold',
-                                lc
-                                  ? `${lc.bg} ${lc.text} ${lc.border}`
-                                  : 'border-border bg-card text-text-tertiary'
-                              )}
-                            >
-                              <span className={cn('size-1.5 rounded-full', lc?.dot || 'bg-text-tertiary')} />
-                              {t(course.level.toLowerCase() as 'beginner' | 'intermediate' | 'advanced')}
-                            </span>
-                          )
-                        })()}
+                    {/* Header: thumbnail + title + category */}
+                    <div className="flex shrink-0 items-center gap-3 px-3.5 pt-3.5 pb-2">
+                      <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
+                        {course.thumbnail ? (
+                          <img
+                            src={course.thumbnail}
+                            alt={course.title}
+                            className="size-full object-cover"
+                          />
+                        ) : (
+                          <BookOpen className="size-5 text-muted-foreground" />
+                        )}
                       </div>
                       <div className="w-0 grow">
                         <div className="truncate text-sm leading-5 font-semibold text-foreground">
@@ -141,24 +148,56 @@ export default function CoursesPage() {
                     </div>
 
                     {/* Description */}
-                    <div className="h-22.5 px-3.5 text-xs leading-normal text-text-tertiary">
-                      <p className="line-clamp-4 group-hover:line-clamp-2">
+                    <div className="min-h-12 px-3.5 text-xs leading-relaxed text-text-tertiary">
+                      <p className="line-clamp-3">
                         {course.description}
                       </p>
                     </div>
 
-                    {/* Hover overlay */}
-                    <div className="absolute right-0 bottom-0 left-0 hidden bg-linear-to-t from-card from-60% to-transparent p-3.5 pt-8 group-hover:flex">
-                      <div className="flex w-full items-center justify-between">
-                        <span className="flex items-center gap-1 text-xs text-text-tertiary">
-                          <User className="size-3" />
-                          {course.instructor.firstName}{' '}
-                          {course.instructor.lastName}
+                    {/* Footer: level + instructor + price/enrolled */}
+                    <div className="mt-auto flex items-center gap-2 border-t border-border px-3.5 py-2.5">
+                      {/* Level badge */}
+                      {(() => {
+                        const lc = levelConfig[course.level]
+                        return (
+                          <span
+                            className={cn(
+                              'flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] leading-none font-semibold',
+                              lc
+                                ? `${lc.bg} ${lc.text}`
+                                : 'bg-secondary text-text-tertiary',
+                            )}
+                          >
+                            <span className={cn('size-1.5 rounded-full', lc?.dot || 'bg-text-tertiary')} />
+                            {t(course.level.toLowerCase() as 'beginner' | 'intermediate' | 'advanced')}
+                          </span>
+                        )
+                      })()}
+
+                      <span className="flex min-w-0 flex-1 items-center gap-1 text-[11px] text-text-quaternary">
+                        <User className="size-3 shrink-0" />
+                        <span className="truncate">
+                          {course.instructor.firstName} {course.instructor.lastName}
                         </span>
-                        <span className="text-sm font-bold text-primary">
+                      </span>
+
+                      {course.averageRating > 0 && (
+                        <span className="flex shrink-0 items-center gap-0.5 text-[11px] tabular-nums text-text-tertiary">
+                          <Star className="size-3 fill-yellow-400 text-yellow-400" />
+                          {course.averageRating}
+                        </span>
+                      )}
+
+                      {enrolledSlugs.has(course.slug) ? (
+                        <span className="flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-400">
+                          <CheckCircle2 className="size-3" />
+                          {t('enrolled')}
+                        </span>
+                      ) : (
+                        <span className="shrink-0 text-sm font-bold tabular-nums text-primary">
                           {formatPrice(course.price)}
                         </span>
-                      </div>
+                      )}
                     </div>
                   </Link>
                 ))}

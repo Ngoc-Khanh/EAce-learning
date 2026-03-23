@@ -9,9 +9,21 @@ export interface IConfig {
   redis: {
     default: string
   }
+  cloudinary: {
+    default: string
+  }
   jwt: {
     secret: string
     expiresIn: number
+  }
+  smtp: {
+    host: string
+    port: number
+    user: string
+    pass: string
+  }
+  app: {
+    frontendUrl: string
   }
 }
 

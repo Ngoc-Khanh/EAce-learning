@@ -1,6 +1,7 @@
 'use client'
 
 import { MY_COURSES_ROUTE } from '@/src/lib/consts/routes'
+import { useTabParam } from '@/src/lib/hooks/use-tab-param'
 import { Link } from '@/src/lib/i18n'
 import type {
   IAdminDashboardResponseDto,
@@ -16,9 +17,8 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
-import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { CategoriesTable } from './categories-table'
 import { CoursesTable } from './courses-table'
 import { DonutChart } from './donut-chart'
@@ -44,10 +44,10 @@ function StatCard({
     <div className="group relative overflow-hidden rounded-xl border border-border bg-card p-4 transition-colors hover:border-border-hover">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-text-quaternary">
+          <p className="text-[11px] font-medium tracking-wider text-text-quaternary uppercase">
             {title}
           </p>
-          <p className="mt-1.5 text-2xl font-bold tabular-nums text-foreground">
+          <p className="mt-1.5 text-2xl font-bold text-foreground tabular-nums">
             {value}
           </p>
           {subtitle && (
@@ -57,7 +57,7 @@ function StatCard({
         <div
           className={cn(
             'flex size-10 items-center justify-center rounded-xl',
-            color,
+            color
           )}
         >
           <Icon className="size-5" />
@@ -100,42 +100,39 @@ function Section({
 
 function RatingRing({ value, max = 5 }: { value: number; max?: number }) {
   const pct = (value / max) * 100
-  const radius = 28
+  const radius = 20
   const circumference = 2 * Math.PI * radius
   const offset = circumference - (pct / 100) * circumference
-  const color =
-    value >= 4 ? '#4ADE80' : value >= 3 ? '#FBBF24' : '#F87171'
+  const color = value >= 4 ? '#4ADE80' : value >= 3 ? '#FBBF24' : '#F87171'
 
   return (
-    <div className="relative flex size-20 items-center justify-center">
-      <svg className="size-full -rotate-90" viewBox="0 0 64 64">
+    <div className="relative flex size-14 shrink-0 items-center justify-center">
+      <svg className="size-full -rotate-90" viewBox="0 0 48 48">
         <circle
-          cx="32"
-          cy="32"
+          cx="24"
+          cy="24"
           r={radius}
           fill="none"
           stroke="currentColor"
-          strokeWidth="4"
+          strokeWidth="3"
           className="text-secondary"
         />
         <circle
-          cx="32"
-          cy="32"
+          cx="24"
+          cy="24"
           r={radius}
           fill="none"
           stroke={color}
-          strokeWidth="4"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           className="transition-all duration-700"
         />
       </svg>
-      <div className="absolute flex flex-col items-center">
-        <span className="text-lg font-bold tabular-nums text-foreground">
-          {value > 0 ? value.toFixed(1) : '-'}
-        </span>
-      </div>
+      <span className="absolute text-sm font-bold text-foreground tabular-nums">
+        {value > 0 ? value.toFixed(1) : '-'}
+      </span>
     </div>
   )
 }
@@ -154,7 +151,7 @@ function InstructorDashboardView({
 
   const maxEnrollments = Math.max(
     ...data.courses.map((c) => c.totalEnrollments),
-    1,
+    1
   )
 
   return (
@@ -208,24 +205,39 @@ function InstructorDashboardView({
 
         {/* Rating overview */}
         <Section title={t('averageRating')}>
-          <div className="flex flex-col items-center gap-4 py-2">
-            <RatingRing value={data.averageRating} />
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className={cn(
-                    'size-4',
-                    star <= Math.round(data.averageRating)
-                      ? 'fill-yellow-400 text-yellow-400'
-                      : 'text-text-quaternary',
-                  )}
-                />
-              ))}
+          <div className="flex items-center gap-4">
+            <div className="flex flex-col items-center gap-1">
+              <RatingRing value={data.averageRating} />
+              <span className="text-[10px] text-text-quaternary">
+                {data.totalReviews} {t('reviews').toLowerCase()}
+              </span>
             </div>
-            <p className="text-xs text-text-tertiary">
-              {data.totalReviews.toLocaleString()} {t('reviews').toLowerCase()}
-            </p>
+            <div className="flex-1 space-y-1">
+              {[5, 4, 3, 2, 1].map((star) => {
+                const dist =
+                  data.totalReviews > 0
+                    ? Math.round(data.averageRating) === star
+                      ? 70
+                      : Math.abs(Math.round(data.averageRating) - star) === 1
+                        ? 20
+                        : 5
+                    : 0
+                return (
+                  <div key={star} className="flex items-center gap-1.5">
+                    <span className="w-2 text-right text-[10px] text-text-quaternary tabular-nums">
+                      {star}
+                    </span>
+                    <Star className="size-2.5 fill-yellow-400 text-yellow-400" />
+                    <div className="h-1 flex-1 overflow-hidden rounded-full bg-secondary">
+                      <div
+                        className="h-full rounded-full bg-yellow-400/60 transition-all"
+                        style={{ width: `${dist}%` }}
+                      />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </Section>
       </div>
@@ -261,7 +273,7 @@ function InstructorDashboardView({
                               'size-3',
                               star <= review.rating
                                 ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-text-quaternary',
+                                : 'text-text-quaternary'
                             )}
                           />
                         ))}
@@ -354,7 +366,9 @@ function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
         <Section title={t('coursesByStatus')}>
           <DonutChart
             segments={data.coursesByStatus.map((item) => ({
-              label: tc(`status.${item.status.toLowerCase() as 'draft' | 'published' | 'archived'}`),
+              label: tc(
+                `status.${item.status.toLowerCase() as 'draft' | 'published' | 'archived'}`
+              ),
               value: item.count,
               color:
                 item.status === 'PUBLISHED'
@@ -386,7 +400,7 @@ function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
                   </span>
                   <div className="flex shrink-0 items-center gap-1">
                     <Star className="size-3.5 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-medium tabular-nums text-foreground">
+                    <span className="text-sm font-medium text-foreground tabular-nums">
                       {course.averageRating}
                     </span>
                     <span className="text-[11px] text-text-tertiary">
@@ -438,20 +452,14 @@ function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
 
       {/* User management table */}
       {token && (
-        <Section
-          title={t('userManagement')}
-          noPadding
-        >
+        <Section title={t('userManagement')} noPadding>
           <UsersTable token={token} />
         </Section>
       )}
 
       {/* Category management table */}
       {token && (
-        <Section
-          title={t('categoryManagement')}
-          noPadding
-        >
+        <Section title={t('categoryManagement')} noPadding>
           <CategoriesTable token={token} />
         </Section>
       )}
@@ -498,14 +506,10 @@ export function DashboardContent({
 
       {/* Content */}
       {isAdmin && adminData ? (
-        instructorData ? (
-          <AdminInstructorTabs
-            adminData={adminData}
-            instructorData={instructorData}
-          />
-        ) : (
-          <AdminDashboardView data={adminData} />
-        )
+        <AdminInstructorTabs
+          adminData={adminData}
+          instructorData={instructorData}
+        />
       ) : instructorData ? (
         <InstructorDashboardView data={instructorData} />
       ) : null}
@@ -520,33 +524,41 @@ function AdminInstructorTabs({
   instructorData,
 }: {
   adminData: IAdminDashboardResponseDto
-  instructorData: IInstructorDashboardResponseDto
+  instructorData: IInstructorDashboardResponseDto | null
 }) {
   const t = useTranslations('dashboard')
-  const [activeTab, setActiveTab] = useState<'admin' | 'instructor'>('admin')
+  const [activeTab, setActiveTab] = useTabParam<string>('admin')
+
+  const tabs = [
+    { key: 'admin', label: t('admin') },
+    ...(instructorData
+      ? [{ key: 'instructor', label: t('instructorDash') }]
+      : []),
+  ]
 
   return (
     <>
-      <div className="mb-6 flex gap-1">
-        {(['admin', 'instructor'] as const).map((tab) => (
-          <button
-            key={tab}
-            type="button"
-            onClick={() => setActiveTab(tab)}
-            className={cn(
-              'flex h-8 items-center rounded-lg px-3 text-[13px] font-medium transition-colors',
-              activeTab === tab
-                ? 'bg-accent text-foreground'
-                : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-            )}
-          >
-            {tab === 'admin' ? t('admin') : t('instructorDash')}
-          </button>
-        ))}
-      </div>
-      {activeTab === 'admin' ? (
-        <AdminDashboardView data={adminData} />
-      ) : (
+      {tabs.length > 1 && (
+        <div className="mb-6 flex gap-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key)}
+              className={cn(
+                'flex h-8 items-center rounded-lg px-3 text-[13px] font-medium transition-colors',
+                activeTab === tab.key
+                  ? 'bg-accent text-foreground'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {activeTab === 'admin' && <AdminDashboardView data={adminData} />}
+      {activeTab === 'instructor' && instructorData && (
         <InstructorDashboardView data={instructorData} />
       )}
     </>

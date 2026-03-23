@@ -195,7 +195,7 @@ export default function MyCourseDetailPage() {
 
           {nextLesson && (
             <Link
-              href={LESSON_ROUTE(slug, nextLesson.globalId)}
+              href={`${LESSON_ROUTE(slug, nextLesson.globalId)}?from=my-courses`}
               className="bg-primary hover:bg-primary/90 flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors"
             >
               <Play className="size-4" />
@@ -267,7 +267,7 @@ export default function MyCourseDetailPage() {
                       return (
                         <Link
                           key={lesson.globalId}
-                          href={LESSON_ROUTE(slug, lesson.globalId)}
+                          href={`${LESSON_ROUTE(slug, lesson.globalId)}?from=my-courses`}
                           className={cn(
                             'hover:bg-accent group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors',
                             done && 'opacity-70',

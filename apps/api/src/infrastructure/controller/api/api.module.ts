@@ -8,9 +8,11 @@ import { EnrollmentModule } from './enrollment/enrollment.module'
 import { LessonProgressModule } from './lesson-progress/lesson-progress.module'
 import { LessonModule } from './lesson/lesson.module'
 import { NotificationModule } from './notification/notification.module'
+import { QuizModule } from './quiz/quiz.module'
 import { ReviewModule } from './review/review.module'
 import { SampleModule } from './sample/sample.module'
 import { SectionModule } from './section/section.module'
+import { UploadModule } from './upload/upload.module'
 import { UserModule } from './user/user.module'
 
 @Module({
@@ -24,10 +26,12 @@ import { UserModule } from './user/user.module'
     LessonModule,
     EnrollmentModule,
     LessonProgressModule,
+    QuizModule,
     ReviewModule,
     DashboardModule,
     NotificationModule,
     CertificateModule,
+    UploadModule,
   ],
 })
 export class ApiModule {}

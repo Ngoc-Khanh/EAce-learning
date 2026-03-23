@@ -10,10 +10,12 @@ import { ScheduleModule } from '@nestjs/schedule'
 import { AuthModule } from './auth/auth.module'
 import { ConfigModule } from './config/config.module'
 import { ControllerModule } from './controller/controller.module'
+import { EmailModule } from './email/email.module'
 import { EntityModule } from './entity/entity.module'
 import { NotificationModule } from './notification/notification.module'
 import { PersistenceModule } from './persistence/persistence.module'
 import { RepositoryModule } from './repository/repository.module'
+import { UploadModule } from './upload/upload.module'
 
 @Module({
   imports: [
@@ -25,7 +27,9 @@ import { RepositoryModule } from './repository/repository.module'
     EntityModule,
     PersistenceModule,
     RepositoryModule,
+    UploadModule,
     NotificationModule,
+    EmailModule,
     ShellModule.forRoot(true),
     EventEmitterModule.forRoot({
       global: true,

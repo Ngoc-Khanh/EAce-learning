@@ -1,4 +1,5 @@
 import {
+  IAnswerEntity,
   ICategoryEntity,
   ICertificateEntity,
   ICourseEntity,
@@ -6,12 +7,16 @@ import {
   ILessonEntity,
   ILessonProgressEntity,
   INotificationEntity,
+  IQuestionEntity,
+  IQuizAttemptEntity,
+  IQuizEntity,
   IReviewEntity,
   ISampleEntity,
   ISectionEntity,
   IUserEntity,
 } from '@eace-learning/lib.types'
 import { Global, Module } from '@nestjs/common'
+import { AnswerEntity } from './answer.entity'
 import { CategoryEntity } from './category.entity'
 import { CertificateEntity } from './certificate.entity'
 import { CourseEntity } from './course.entity'
@@ -19,6 +24,9 @@ import { EnrollmentEntity } from './enrollment.entity'
 import { LessonProgressEntity } from './lesson-progress.entity'
 import { LessonEntity } from './lesson.entity'
 import { NotificationEntity } from './notification.entity'
+import { QuestionEntity } from './question.entity'
+import { QuizAttemptEntity } from './quiz-attempt.entity'
+import { QuizEntity } from './quiz.entity'
 import { ReviewEntity } from './review.entity'
 import { SampleEntity } from './sample.entity'
 import { SectionEntity } from './section.entity'
@@ -38,6 +46,10 @@ import { UserEntity } from './user.entity'
     { provide: IReviewEntity, useValue: ReviewEntity },
     { provide: INotificationEntity, useValue: NotificationEntity },
     { provide: ICertificateEntity, useValue: CertificateEntity },
+    { provide: IQuizEntity, useValue: QuizEntity },
+    { provide: IQuestionEntity, useValue: QuestionEntity },
+    { provide: IAnswerEntity, useValue: AnswerEntity },
+    { provide: IQuizAttemptEntity, useValue: QuizAttemptEntity },
   ],
   exports: [
     ISampleEntity,
@@ -51,6 +63,10 @@ import { UserEntity } from './user.entity'
     IReviewEntity,
     INotificationEntity,
     ICertificateEntity,
+    IQuizEntity,
+    IQuestionEntity,
+    IAnswerEntity,
+    IQuizAttemptEntity,
   ],
 })
 export class EntityModule {}

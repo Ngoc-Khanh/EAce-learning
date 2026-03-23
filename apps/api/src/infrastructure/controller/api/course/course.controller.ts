@@ -1,13 +1,16 @@
 import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   ICreateCourseResponseDto,
+  IDeleteCourseResponseDto,
   IGetCourseResponseDto,
   IGetCoursesResponseDto,
+  IUpdateCourseResponseDto,
   UserRole,
 } from '@eace-learning/lib.types'
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Inject,
   Param,
@@ -24,9 +27,11 @@ import {
 } from '@nestjs/swagger'
 import {
   ICreateCourseUseCase,
+  IDeleteCourseUseCase,
   IGetCoursesUseCase,
   IGetCourseUseCase,
   IUpdateCourseStatusUseCase,
+  IUpdateCourseUseCase,
 } from 'src/application/contracts/course'
 import {
   CurrentUser,
@@ -40,6 +45,8 @@ import {
   GetCourseResponseDto,
   GetCoursesQueryDto,
   GetCoursesResponseDto,
+  UpdateCourseBodyDto,
+  UpdateCourseResponseDto,
   UpdateCourseStatusBodyDto,
 } from 'src/infrastructure/controller/dto'
 
@@ -54,7 +61,11 @@ export class CourseController {
     @Inject(IGetCourseUseCase)
     private readonly getCourseUseCase: IGetCourseUseCase,
     @Inject(IUpdateCourseStatusUseCase)
-    private readonly updateCourseStatusUseCase: IUpdateCourseStatusUseCase
+    private readonly updateCourseStatusUseCase: IUpdateCourseStatusUseCase,
+    @Inject(IUpdateCourseUseCase)
+    private readonly updateCourseUseCase: IUpdateCourseUseCase,
+    @Inject(IDeleteCourseUseCase)
+    private readonly deleteCourseUseCase: IDeleteCourseUseCase
   ) {}
 
   @Get()
@@ -106,6 +117,29 @@ export class CourseController {
       .build()
   }
 
+  @Patch(':slug')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Update course metadata (Instructor/Admin)' })
+  @ApiOkResponse({ type: UpdateCourseResponseDto })
+  public async updateCourse(
+    @Param('slug') slug: string,
+    @CurrentUser('globalId') userGlobalId: string,
+    @Body() body: UpdateCourseBodyDto
+  ): Promise<ResponseDto<IUpdateCourseResponseDto>> {
+    const result = await this.updateCourseUseCase.handle({
+      ...body,
+      slug,
+      userGlobalId,
+    })
+
+    return ResponseDto.create<IUpdateCourseResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
   @Patch(':slug/status')
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
@@ -123,6 +157,26 @@ export class CourseController {
     })
 
     return ResponseDto.create<{ message: string }>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Delete(':slug')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Delete a course and all related data (Instructor/Admin)' })
+  public async deleteCourse(
+    @Param('slug') slug: string,
+    @CurrentUser('globalId') userGlobalId: string
+  ): Promise<ResponseDto<IDeleteCourseResponseDto>> {
+    const result = await this.deleteCourseUseCase.handle({
+      slug,
+      userGlobalId,
+    })
+
+    return ResponseDto.create<IDeleteCourseResponseDto>()
       .succeed()
       .attach(result)
       .build()

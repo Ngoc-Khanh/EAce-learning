@@ -44,6 +44,8 @@ export type ExploreCourse = {
   status: string
   category: { name: string; slug: string }
   instructor: { firstName: string; lastName: string }
+  averageRating: number
+  totalReviews: number
 }
 
 /** User's enrolled course */

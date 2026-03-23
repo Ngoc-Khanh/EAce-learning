@@ -29,7 +29,7 @@ export function Nav() {
   const t = useTranslations('common.nav')
   const pathname = usePathname()
   // Detect detail pages
-  const courseDetailMatch = pathname.match(/^\/apps\/courses\/([^/]+)$/)
+  const courseDetailMatch = pathname.match(/^\/apps\/courses\/([^/]+)(?:\/learn\/[^/]+)?$/)
   const myCourseDetailMatch = pathname.match(
     /^\/apps\/my-courses\/([^/]+)(?:\/manage)?$/
   )

@@ -1,7 +1,7 @@
 'use client'
 
 import { useAppContext } from '@/src/components/layouts/apps/providers'
-import { PROFILE_ROUTE } from '@/src/lib/consts/routes'
+import { PROFILE_ROUTE, SETTINGS_ROUTE } from '@/src/lib/consts/routes'
 import { Locale, locales } from '@/src/lib/i18n/consts'
 import { Link, usePathname } from '@/src/lib/i18n/routing'
 import {
@@ -17,7 +17,6 @@ import {
 } from '@workspace/ui/components/alert-dialog'
 import { Avatar, AvatarFallback } from '@workspace/ui/components/avatar'
 import { Button } from '@workspace/ui/components/button'
-import { cn } from '@workspace/ui/lib/utils'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,9 +25,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@workspace/ui/components/dropdown-menu'
+import { cn } from '@workspace/ui/lib/utils'
 import {
   Computer,
   Globe,
+  Loader2,
   LogOut,
   Moon,
   Palette,
@@ -36,10 +37,9 @@ import {
   Sun,
   User,
 } from 'lucide-react'
-import { Loader2 } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
 import { useTheme } from 'next-themes'
+import { useState } from 'react'
 
 function UserAvatar({ name, ring = false }: { name: string; ring?: boolean }) {
   const initials = name
@@ -80,7 +80,7 @@ function InlineThemeSwitcher() {
           size="icon"
           className={cn(
             'size-7',
-            theme === value && 'bg-background text-foreground shadow-sm',
+            theme === value && 'bg-background text-foreground shadow-sm'
           )}
           onClick={(e) => {
             e.preventDefault()
@@ -107,7 +107,7 @@ function InlineLocaleSwitcher() {
           size="sm"
           className={cn(
             'h-7 px-2 text-xs',
-            locale === l && 'bg-background text-foreground shadow-sm',
+            locale === l && 'bg-background text-foreground shadow-sm'
           )}
           onClick={(e) => {
             e.preventDefault()
@@ -161,15 +161,17 @@ export function AccountDropdown() {
 
           {/* Account & Settings */}
           <DropdownMenuItem asChild>
-            <Link href={PROFILE_ROUTE} className="cursor-pointer">
+            <Link href={PROFILE_ROUTE} className="h-10 cursor-pointer">
               <User className="mr-2 size-4" />
               {t('menu.profile')}
             </Link>
           </DropdownMenuItem>
 
-          <DropdownMenuItem>
-            <Settings className="mr-2 size-4" />
-            {t('menu.settings')}
+          <DropdownMenuItem asChild>
+            <Link href={SETTINGS_ROUTE} className="h-10 cursor-pointer">
+              <Settings className="mr-2 size-4" />
+              {t('menu.settings')}
+            </Link>
           </DropdownMenuItem>
 
           <DropdownMenuSeparator />
@@ -201,7 +203,7 @@ export function AccountDropdown() {
             onClick={() => setLogoutOpen(true)}
             className="cursor-pointer text-destructive focus:text-destructive"
           >
-            <LogOut className="mr-2 size-4" />
+            <LogOut className="mr-2 size-4 h-10" />
             {t('logout')}
           </DropdownMenuItem>
         </DropdownMenuContent>

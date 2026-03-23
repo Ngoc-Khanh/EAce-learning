@@ -29,7 +29,7 @@ import {
   User,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 interface CourseDetail {
   globalId: string
@@ -108,6 +108,22 @@ export function CourseDetailClient({
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [submittingReview, setSubmittingReview] = useState(false)
+
+  // Check enrollment status on load
+  useEffect(() => {
+    if (!token || !course) return
+    api
+      .get<{ courses: { slug: string }[] }>(
+        '/eace-learning/enrollments/my-courses',
+        { token },
+      )
+      .then((res) => {
+        if (res.success && res.data) {
+          const isEnrolled = res.data.courses.some((c) => c.slug === slug)
+          if (isEnrolled) setEnrolled(true)
+        }
+      })
+  }, [token, course, slug])
 
   const fetchReviews = async (courseGlobalId: string) => {
     const res = await api.get<ReviewsData>(

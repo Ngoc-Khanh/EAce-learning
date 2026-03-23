@@ -1,3 +1,6 @@
 export * from './create-lesson.dto'
+export * from './delete-lesson.dto'
 export * from './get-course-content.dto'
 export * from './get-lesson.dto'
+export * from './reorder-lessons.dto'
+export * from './update-lesson.dto'

@@ -2,6 +2,7 @@ import { APPS_ROUTE } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n'
 import { GraduationCap } from 'lucide-react'
 import { AccountDropdown } from './account-dropdown'
+import { AdminNav } from './admin-nav/admin-nav'
 import { DashboardButton } from './dashboard-button'
 import { EnvNav } from './env-nav'
 import { Nav } from './nav'
@@ -24,6 +25,7 @@ export function Header() {
       </div>
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2 pr-3 pl-2 min-[1280px]:pl-3">
         <EnvNav />
+        <AdminNav />
         <DashboardButton />
         <NotificationBell />
         <AccountDropdown />
