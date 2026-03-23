@@ -38,7 +38,7 @@ export const useNotificationsStore = create<NotificationsState>((set, get) => ({
 
   setOpen: (open) => set({ isOpen: open }),
 
-  fetchNotifications: async (token, reset = true) => {
+  fetchNotifications: async (token, _reset = true) => {
     set({ isLoading: true })
     try {
       const res = await api.get<NotificationsResponse>(
@@ -83,27 +83,37 @@ export const useNotificationsStore = create<NotificationsState>((set, get) => ({
   },
 
   markAsRead: async (token, globalId) => {
-    await api.patch(`/eace-learning/notifications/${globalId}/read`, {}, {
-      token,
-    })
-    set({
-      notifications: get().notifications.map((n) =>
-        n.globalId === globalId
-          ? { ...n, read: true, readAt: new Date().toISOString() }
-          : n,
-      ),
-    })
+    const res = await api.patch(
+      `/eace-learning/notifications/${globalId}/read`,
+      {},
+      { token }
+    )
+    if (res.success) {
+      set({
+        notifications: get().notifications.map((n) =>
+          n.globalId === globalId
+            ? { ...n, read: true, readAt: new Date().toISOString() }
+            : n,
+        ),
+      })
+    }
   },
 
   markAllAsRead: async (token) => {
-    await api.patch('/eace-learning/notifications/read-all', {}, { token })
-    set({
-      notifications: get().notifications.map((n) => ({
-        ...n,
-        read: true,
-        readAt: n.readAt || new Date().toISOString(),
-      })),
-    })
+    const res = await api.patch(
+      '/eace-learning/notifications/read-all',
+      {},
+      { token }
+    )
+    if (res.success) {
+      set({
+        notifications: get().notifications.map((n) => ({
+          ...n,
+          read: true,
+          readAt: n.readAt || new Date().toISOString(),
+        })),
+      })
+    }
   },
 
   addNotification: (notification) => {

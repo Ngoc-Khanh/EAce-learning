@@ -103,7 +103,7 @@ export default function ProfilePage() {
     try {
       const res = await api.patch<{ message: string }>(
         '/eace-learning/users/me',
-        { firtName: firstName, lastName },
+        { firstName, lastName },
         { token }
       )
 

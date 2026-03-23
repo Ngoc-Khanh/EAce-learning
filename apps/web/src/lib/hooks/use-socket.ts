@@ -43,6 +43,8 @@ export function useSocket() {
   useEffect(() => {
     if (!token) return
 
+    let pollingInterval: ReturnType<typeof setInterval> | null = null
+
     const socket = io(SOCKET_URL, {
       auth: { token },
       transports: ['websocket'],
@@ -52,7 +54,11 @@ export function useSocket() {
     })
 
     socket.on('connect', () => {
-      console.log('[Socket] Connected:', socket.id)
+      // Stop polling fallback when socket reconnects
+      if (pollingInterval) {
+        clearInterval(pollingInterval)
+        pollingInterval = null
+      }
     })
 
     socket.on('connect_error', (err) => {
@@ -67,9 +73,24 @@ export function useSocket() {
       setUnreadCount(data.count)
     })
 
+    // Fallback: poll via REST when socket permanently fails
+    socket.io.on('reconnect_failed', () => {
+      pollingInterval = setInterval(() => {
+        api
+          .get<{ count: number }>(
+            '/eace-learning/notifications/unread-count',
+            { token }
+          )
+          .then((res) => {
+            if (res.success && res.data) setUnreadCount(res.data.count)
+          })
+      }, 30000)
+    })
+
     socketRef.current = socket
 
     return () => {
+      if (pollingInterval) clearInterval(pollingInterval)
       socket.disconnect()
       socketRef.current = null
     }

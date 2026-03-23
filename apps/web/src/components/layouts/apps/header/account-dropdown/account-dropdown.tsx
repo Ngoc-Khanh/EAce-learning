@@ -4,6 +4,17 @@ import { useAppContext } from '@/src/components/layouts/apps/providers'
 import { PROFILE_ROUTE } from '@/src/lib/consts/routes'
 import { Locale, locales } from '@/src/lib/i18n/consts'
 import { Link, usePathname } from '@/src/lib/i18n/routing'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+} from '@workspace/ui/components/alert-dialog'
 import { Avatar, AvatarFallback } from '@workspace/ui/components/avatar'
 import { Button } from '@workspace/ui/components/button'
 import { cn } from '@workspace/ui/lib/utils'
@@ -25,7 +36,9 @@ import {
   Sun,
   User,
 } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
 import { useTheme } from 'next-themes'
 
 function UserAvatar({ name, ring = false }: { name: string; ring?: boolean }) {
@@ -111,77 +124,122 @@ function InlineLocaleSwitcher() {
 export function AccountDropdown() {
   const { userInfo, logout } = useAppContext()
   const t = useTranslations('auth')
+  const [logoutOpen, setLogoutOpen] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true)
+    await logout()
+    setIsLoggingOut(false)
+    setLogoutOpen(false)
+  }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative size-9 rounded-full p-0">
-          <UserAvatar name={userInfo.name} ring />
-        </Button>
-      </DropdownMenuTrigger>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="relative size-9 rounded-full p-0">
+            <UserAvatar name={userInfo.name} ring />
+          </Button>
+        </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-60">
-        {/* User info */}
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex items-center gap-3">
-            <div className="flex min-w-0 grow flex-col">
-              <p className="truncate text-sm font-medium">{userInfo.name}</p>
-              <p className="truncate text-xs text-muted-foreground">
-                {userInfo.email}
-              </p>
+        <DropdownMenuContent align="end" className="w-60">
+          {/* User info */}
+          <DropdownMenuLabel className="font-normal">
+            <div className="flex items-center gap-3">
+              <div className="flex min-w-0 grow flex-col">
+                <p className="truncate text-sm font-medium">{userInfo.name}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {userInfo.email}
+                </p>
+              </div>
+              <UserAvatar name={userInfo.name} />
             </div>
-            <UserAvatar name={userInfo.name} />
-          </div>
-        </DropdownMenuLabel>
+          </DropdownMenuLabel>
 
-        <DropdownMenuSeparator />
+          <DropdownMenuSeparator />
 
-        {/* Account & Settings */}
-        <DropdownMenuItem asChild>
-          <Link href={PROFILE_ROUTE} className="cursor-pointer">
-            <User className="mr-2 size-4" />
-            {t('menu.profile')}
-          </Link>
-        </DropdownMenuItem>
+          {/* Account & Settings */}
+          <DropdownMenuItem asChild>
+            <Link href={PROFILE_ROUTE} className="cursor-pointer">
+              <User className="mr-2 size-4" />
+              {t('menu.profile')}
+            </Link>
+          </DropdownMenuItem>
 
-        <DropdownMenuItem>
-          <Settings className="mr-2 size-4" />
-          {t('menu.settings')}
-        </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings className="mr-2 size-4" />
+            {t('menu.settings')}
+          </DropdownMenuItem>
 
-        <DropdownMenuSeparator />
+          <DropdownMenuSeparator />
 
-        {/* Theme */}
-        <DropdownMenuItem
-          className="cursor-default focus:bg-transparent"
-          onSelect={(e) => e.preventDefault()}
-        >
-          <Palette className="mr-2 size-4" />
-          <span className="grow">{t('menu.theme')}</span>
-          <InlineThemeSwitcher />
-        </DropdownMenuItem>
+          {/* Theme */}
+          <DropdownMenuItem
+            className="cursor-default focus:bg-transparent"
+            onSelect={(e) => e.preventDefault()}
+          >
+            <Palette className="mr-2 size-4" />
+            <span className="grow">{t('menu.theme')}</span>
+            <InlineThemeSwitcher />
+          </DropdownMenuItem>
 
-        {/* Locale */}
-        <DropdownMenuItem
-          className="cursor-default focus:bg-transparent"
-          onSelect={(e) => e.preventDefault()}
-        >
-          <Globe className="mr-2 size-4" />
-          <span className="grow">{t('menu.language')}</span>
-          <InlineLocaleSwitcher />
-        </DropdownMenuItem>
+          {/* Locale */}
+          <DropdownMenuItem
+            className="cursor-default focus:bg-transparent"
+            onSelect={(e) => e.preventDefault()}
+          >
+            <Globe className="mr-2 size-4" />
+            <span className="grow">{t('menu.language')}</span>
+            <InlineLocaleSwitcher />
+          </DropdownMenuItem>
 
-        <DropdownMenuSeparator />
+          <DropdownMenuSeparator />
 
-        {/* Logout */}
-        <DropdownMenuItem
-          onClick={logout}
-          className="cursor-pointer text-destructive focus:text-destructive"
-        >
-          <LogOut className="mr-2 size-4" />
-          {t('logout')}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {/* Logout */}
+          <DropdownMenuItem
+            onClick={() => setLogoutOpen(true)}
+            className="cursor-pointer text-destructive focus:text-destructive"
+          >
+            <LogOut className="mr-2 size-4" />
+            {t('logout')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Logout Confirmation Dialog */}
+      <AlertDialog open={logoutOpen} onOpenChange={setLogoutOpen}>
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogMedia className="bg-destructive/10">
+              <LogOut className="size-5 text-destructive" />
+            </AlertDialogMedia>
+            <AlertDialogTitle>{t('logoutConfirm.title')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('logoutConfirm.description')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel variant="ghost" disabled={isLoggingOut}>
+              {t('logoutConfirm.cancel')}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+            >
+              {isLoggingOut ? (
+                <>
+                  <Loader2 className="mr-1.5 size-3.5 animate-spin" />
+                  {t('logoutConfirm.loggingOut')}
+                </>
+              ) : (
+                t('logoutConfirm.confirm')
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

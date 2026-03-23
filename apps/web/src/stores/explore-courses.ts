@@ -16,6 +16,7 @@ interface ExploreCoursesState {
   page: number
   totalPages: number
   isLoading: boolean
+  error: string | null
 
   // Filters
   search: string
@@ -41,6 +42,7 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
     page: 1,
     totalPages: 0,
     isLoading: true,
+    error: null,
 
     search: '',
     categorySlug: '',
@@ -55,7 +57,7 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
 
     fetchCourses: async () => {
       const { page, search, categorySlug, level } = get()
-      set({ isLoading: true })
+      set({ isLoading: true, error: null })
       try {
         const params = new URLSearchParams()
         params.set('page', page.toString())
@@ -73,7 +75,11 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
             total: res.data.total,
             totalPages: Math.ceil(res.data.total / 12),
           })
+        } else {
+          set({ error: res.message?.[0] ?? 'Failed to load courses' })
         }
+      } catch {
+        set({ error: 'Failed to load courses' })
       } finally {
         set({ isLoading: false })
       }

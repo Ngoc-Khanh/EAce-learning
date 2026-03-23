@@ -21,6 +21,7 @@ import { Input } from '@workspace/ui/components/input'
 import { Eye, EyeOff, Loader2 } from 'lucide-react'
 import { signIn, useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
 import * as React from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'sonner'
@@ -29,8 +30,10 @@ export default function LoginPage() {
   const t = useTranslations('auth.login')
   const tv = useTranslations('auth.validation')
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { status } = useSession()
 
+  const callbackUrl = searchParams.get('callbackUrl') || APPS_ROUTE
   const [showPassword, setShowPassword] = React.useState(false)
 
   const form = useForm<LoginFormValues>({
@@ -44,8 +47,8 @@ export default function LoginPage() {
   const { isSubmitting } = form.formState
 
   React.useEffect(() => {
-    if (status === 'authenticated') router.push(APPS_ROUTE)
-  }, [status, router])
+    if (status === 'authenticated') router.push(callbackUrl)
+  }, [status, router, callbackUrl])
 
   if (status === 'loading' || status === 'authenticated') return null
 
@@ -63,7 +66,7 @@ export default function LoginPage() {
       }
 
       toast.success(t('success'))
-      router.push(APPS_ROUTE)
+      router.push(callbackUrl)
     } catch {
       toast.error(t('error'))
     }

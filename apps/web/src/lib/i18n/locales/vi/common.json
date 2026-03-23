@@ -13,6 +13,16 @@
       "now": "Bây giờ",
       "none": "Không có",
       "error": "Lỗi"
+    },
+    "error": {
+      "title": "Đã xảy ra lỗi",
+      "description": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
+      "tryAgain": "Thử lại"
+    },
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển.",
+      "backHome": "Về trang chủ"
     }
   }
 }

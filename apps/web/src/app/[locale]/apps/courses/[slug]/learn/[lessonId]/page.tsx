@@ -1,5 +1,6 @@
 'use client'
 
+import DOMPurify from 'dompurify'
 import { Button } from '@workspace/ui/components/button'
 import { Card, CardContent } from '@workspace/ui/components/card'
 import { Progress } from '@workspace/ui/components/progress'
@@ -226,7 +227,9 @@ export default function LessonPage() {
             <div className="prose prose-neutral dark:prose-invert max-w-none">
               <div
                 className="whitespace-pre-wrap"
-                dangerouslySetInnerHTML={{ __html: lesson.content }}
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(lesson.content),
+                }}
               />
             </div>
           )}

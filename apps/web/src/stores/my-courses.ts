@@ -9,6 +9,7 @@ interface MyCoursesState {
   createdCourses: CreatedCourse[]
   categories: Category[]
   isLoading: boolean
+  error: string | null
 
   // Filters (persisted across navigation)
   activeTab: string
@@ -29,6 +30,7 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
   createdCourses: [],
   categories: [],
   isLoading: true,
+  error: null,
 
   activeTab: 'all',
   searchKeywords: '',
@@ -40,7 +42,7 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
     set({ selectedCategories: categories }),
 
   fetchCourses: async (token) => {
-    set({ isLoading: true })
+    set({ isLoading: true, error: null })
     try {
       const res = await api.get<{ courses: MyCourse[] }>(
         '/eace-learning/enrollments/my-courses',
@@ -48,19 +50,27 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
       )
       if (res.success && res.data) {
         set({ courses: res.data.courses })
+      } else {
+        set({ error: res.message?.[0] ?? 'Failed to load courses' })
       }
+    } catch {
+      set({ error: 'Failed to load courses' })
     } finally {
       set({ isLoading: false })
     }
   },
 
   fetchCreatedCourses: async (token) => {
-    const res = await api.get<IInstructorDashboardResponseDto>(
-      '/eace-learning/dashboard/instructor',
-      { token },
-    )
-    if (res.success && res.data) {
-      set({ createdCourses: res.data.courses })
+    try {
+      const res = await api.get<IInstructorDashboardResponseDto>(
+        '/eace-learning/dashboard/instructor',
+        { token },
+      )
+      if (res.success && res.data) {
+        set({ createdCourses: res.data.courses })
+      }
+    } catch {
+      // Silently fail for created courses (instructor-only)
     }
   },
 
