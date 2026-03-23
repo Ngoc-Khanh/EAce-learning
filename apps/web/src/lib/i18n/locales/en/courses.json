@@ -141,7 +141,8 @@
     "title": "Notifications",
     "markAllRead": "Mark all as read",
     "noNotifications": "No notifications yet.",
-    "unread": "unread"
+    "unread": "unread",
+    "loadMore": "Load more"
   },
   "certificate": {
     "title": "My Certificates",

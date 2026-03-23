@@ -5,6 +5,7 @@ import { AccountDropdown } from './account-dropdown'
 import { DashboardButton } from './dashboard-button'
 import { EnvNav } from './env-nav'
 import { Nav } from './nav'
+import { NotificationBell } from './notification-bell'
 
 export function Header() {
   return (
@@ -21,11 +22,10 @@ export function Header() {
       <div className="flex items-center space-x-1">
         <Nav />
       </div>
-      <div className="flex min-w-0 flex-1 items-center justify-end pr-3 pl-2 min-[1280px]:pl-3">
+      <div className="flex min-w-0 flex-1 items-center justify-end gap-2 pr-3 pl-2 min-[1280px]:pl-3">
         <EnvNav />
-        <div className="mr-2">
-          <DashboardButton />
-        </div>
+        <DashboardButton />
+        <NotificationBell />
         <AccountDropdown />
       </div>
     </div>

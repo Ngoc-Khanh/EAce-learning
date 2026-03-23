@@ -141,7 +141,8 @@
     "title": "Thông báo",
     "markAllRead": "Đánh dấu tất cả đã đọc",
     "noNotifications": "Chưa có thông báo nào.",
-    "unread": "chưa đọc"
+    "unread": "chưa đọc",
+    "loadMore": "Xem thêm"
   },
   "certificate": {
     "title": "Chứng chỉ của tôi",
