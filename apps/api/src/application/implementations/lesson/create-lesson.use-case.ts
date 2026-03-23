@@ -1,4 +1,4 @@
-import { UserRole } from '@eace-learning/lib.types'
+import { CourseStatuses, NotificationTypes, UserRole } from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {
@@ -10,8 +10,10 @@ import {
   ForbiddenOwnershipException,
   SectionNotFoundException,
 } from 'src/domain/exceptions'
+import { INotificationService } from 'src/domain/ports/notification'
 import {
   ICourseRepository,
+  IEnrollmentRepository,
   ILessonRepository,
   ISectionRepository,
   IUserRepository,
@@ -27,7 +29,11 @@ export class CreateLessonUseCase implements ICreateLessonUseCase {
     @Inject(ICourseRepository)
     private readonly courseRepository: ICourseRepository,
     @Inject(IUserRepository)
-    private readonly userRepository: IUserRepository
+    private readonly userRepository: IUserRepository,
+    @Inject(IEnrollmentRepository)
+    private readonly enrollmentRepository: IEnrollmentRepository,
+    @Inject(INotificationService)
+    private readonly notificationService: INotificationService
   ) {}
 
   public async handle(
@@ -74,6 +80,27 @@ export class CreateLessonUseCase implements ICreateLessonUseCase {
       isFree: command.isFree ?? false,
       sectionId: section.id,
     })
+
+    // Notify enrolled students when a new lesson is added to a published course
+    if (course && course.status === CourseStatuses.PUBLISHED) {
+      const enrollments = await this.enrollmentRepository.find({
+        where: { courseId: course.id },
+        relations: ['user'],
+      })
+
+      await Promise.allSettled(
+        enrollments.map((enrollment: any) =>
+          this.notificationService.create({
+            userGlobalId: enrollment.user.globalId,
+            userId: enrollment.user.id,
+            title: 'Bài học mới',
+            message: `Bài học "${lesson.title}" vừa được thêm vào khóa học "${course.title}".`,
+            type: NotificationTypes.NEW_LESSON,
+            link: `/apps/courses/${course.slug}/learn/${lesson.globalId}`,
+          })
+        )
+      )
+    }
 
     return {
       globalId: lesson.globalId,

@@ -5,24 +5,31 @@ import {
   IUpdateProfileResponseDto,
   IUpdateUserRoleResponseDto,
   IUpdateUserStatusResponseDto,
+  IUploadResponseDto,
   UserRole,
 } from '@eace-learning/lib.types'
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
   Inject,
   Param,
   Patch,
+  Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common'
 import {
   ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger'
+import type { FastifyRequest } from 'fastify'
 import {
   IGetProfileUseCase,
   IGetUsersUseCase,
@@ -30,6 +37,10 @@ import {
   IUpdateUserRoleUseCase,
   IUpdateUserStatusUseCase,
 } from 'src/application/contracts/user'
+import {
+  IUploadService,
+  UploadResourceTypes,
+} from 'src/domain/ports/upload'
 import {
   CurrentUser,
   JwtAuthGuard,
@@ -64,6 +75,8 @@ export class UserController {
     private readonly updateUserRoleUseCase: IUpdateUserRoleUseCase,
     @Inject(IUpdateUserStatusUseCase)
     private readonly updateUserStatusUseCase: IUpdateUserStatusUseCase,
+    @Inject(IUploadService)
+    private readonly uploadService: IUploadService,
   ) {}
 
   @Get()
@@ -109,6 +122,51 @@ export class UserController {
     })
 
     return ResponseDto.create<IUpdateProfileResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Post('me/avatar')
+  @ApiConsumes('multipart/form-data')
+  @ApiOperation({ summary: 'Upload avatar for current user' })
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: { file: { type: 'string', format: 'binary' } },
+    },
+  })
+  async uploadAvatar(
+    @CurrentUser('globalId') globalId: string,
+    @Req() req: FastifyRequest,
+  ): Promise<ResponseDto<IUploadResponseDto>> {
+    const data = await req.file()
+    if (!data) throw new BadRequestException('No file uploaded')
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+    ]
+    if (!allowedTypes.includes(data.mimetype)) {
+      throw new BadRequestException(
+        `File type "${data.mimetype}" is not allowed. Allowed: ${allowedTypes.join(', ')}`,
+      )
+    }
+
+    const fileBuffer = await data.toBuffer()
+    const result = await this.uploadService.upload(fileBuffer, {
+      folder: 'avatars',
+      resourceType: UploadResourceTypes.IMAGE,
+    })
+
+    await this.updateProfileUseCase.handle({
+      globalId,
+      avatar: result.url,
+    })
+
+    return ResponseDto.create<IUploadResponseDto>()
       .succeed()
       .attach(result)
       .build()

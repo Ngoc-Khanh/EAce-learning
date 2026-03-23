@@ -13,6 +13,7 @@ import {
 } from 'src/domain/exceptions'
 import { INotificationService } from 'src/domain/ports/notification'
 import {
+  ICourseRepository,
   IEnrollmentRepository,
   IQuizAttemptRepository,
   IQuizRepository,
@@ -30,6 +31,8 @@ export class SubmitAttemptUseCase implements ISubmitAttemptUseCase {
     private readonly quizAttemptRepository: IQuizAttemptRepository,
     @Inject(IEnrollmentRepository)
     private readonly enrollmentRepository: IEnrollmentRepository,
+    @Inject(ICourseRepository)
+    private readonly courseRepository: ICourseRepository,
     @Inject(INotificationService)
     private readonly notificationService: INotificationService
   ) {}
@@ -98,6 +101,9 @@ export class SubmitAttemptUseCase implements ISubmitAttemptUseCase {
     })
 
     // Send notification
+    const course = await this.courseRepository.findOneBy({
+      id: quiz.section!.courseId,
+    })
     await this.notificationService.create({
       userGlobalId: user.globalId,
       userId: user.id,
@@ -106,6 +112,7 @@ export class SubmitAttemptUseCase implements ISubmitAttemptUseCase {
         : 'Kết quả bài kiểm tra',
       message: `Quiz "${quiz.title}": ${score} điểm (${correctCount}/${totalQuestions} câu đúng). ${passed ? 'Đạt!' : 'Chưa đạt.'}`,
       type: NotificationTypes.QUIZ_RESULT,
+      link: course ? `/apps/courses/${course.slug}` : null,
     })
 
     return {

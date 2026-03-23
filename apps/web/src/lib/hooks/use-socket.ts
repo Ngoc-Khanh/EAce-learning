@@ -10,6 +10,7 @@ export interface SocketNotification {
   title: string
   message: string
   type: string
+  link: string | null
   read: boolean
   readAt: string | null
   createdAt: string

@@ -8,6 +8,7 @@ import {
   Get,
   Inject,
   Param,
+  Query,
   Res,
   UseGuards,
 } from '@nestjs/common'
@@ -71,20 +72,21 @@ export class CertificateController {
   }
 
   @Get(':code/pdf')
-  @ApiOperation({ summary: 'Download certificate as PDF (public)' })
+  @ApiOperation({ summary: 'Download or preview certificate as PDF (public)' })
   @ApiProduces('application/pdf')
   public async downloadCertificatePdf(
     @Param('code') code: string,
+    @Query('inline') inline: string,
     @Res() reply: FastifyReply
   ): Promise<void> {
     const result = await this.downloadCertificateUseCase.handle({ code })
+    const disposition = inline === 'true'
+      ? `inline; filename="${result.fileName}"`
+      : `attachment; filename="${result.fileName}"`
 
     reply
       .header('Content-Type', 'application/pdf')
-      .header(
-        'Content-Disposition',
-        `attachment; filename="${result.fileName}"`
-      )
+      .header('Content-Disposition', disposition)
       .send(result.pdfBuffer)
   }
 }

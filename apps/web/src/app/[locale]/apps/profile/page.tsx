@@ -1,5 +1,6 @@
 'use client'
 
+import { useAppContext } from '@/src/components/layouts/apps/providers'
 import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
 import { useTabParam } from '@/src/lib/hooks/use-tab-param'
 import { useRouter } from '@/src/lib/i18n'
@@ -39,6 +40,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import * as React from 'react'
 import { toast } from 'sonner'
+import { AvatarCropDialog } from './_components/avatar-crop-dialog'
 
 type Tab = 'profile' | 'password' | 'appearance' | 'notifications'
 
@@ -68,6 +70,7 @@ export default function ProfilePage() {
   const ts = useTranslations('auth.statuses')
   const tv = useTranslations('auth.validation')
   const router = useRouter()
+  const { updateAvatar } = useAppContext()
   const { data: session, status } = useSession()
 
   const [activeTab, setActiveTab] = useTabParam<string>('profile')
@@ -79,6 +82,9 @@ export default function ProfilePage() {
   const [showNewPassword, setShowNewPassword] = React.useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
   const [avatarPreview, setAvatarPreview] = React.useState<string | null>(null)
+  const [cropDialogOpen, setCropDialogOpen] = React.useState(false)
+  const [cropImageSrc, setCropImageSrc] = React.useState<string | null>(null)
+  const avatarInputRef = React.useRef<HTMLInputElement>(null)
 
   const token = session?.user?.accessToken
 
@@ -115,9 +121,18 @@ export default function ProfilePage() {
     if (!file) return
     const reader = new FileReader()
     reader.onload = (event) => {
-      setAvatarPreview(event.target?.result as string)
+      setCropImageSrc(event.target?.result as string)
+      setCropDialogOpen(true)
     }
     reader.readAsDataURL(file)
+    // Reset input so user can re-select the same file
+    e.target.value = ''
+  }
+
+  function handleAvatarUploaded(avatarUrl: string) {
+    setAvatarPreview(avatarUrl)
+    setProfile((prev) => (prev ? { ...prev, avatar: avatarUrl } : prev))
+    updateAvatar(avatarUrl)
   }
 
   async function handleProfileSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -365,6 +380,14 @@ export default function ProfilePage() {
           {activeTab === 'notifications' && <NotificationsTab />}
         </div>
       </div>
+
+      <AvatarCropDialog
+        open={cropDialogOpen}
+        imageSrc={cropImageSrc}
+        token={token!}
+        onClose={() => setCropDialogOpen(false)}
+        onUploaded={handleAvatarUploaded}
+      />
     </div>
   )
 }

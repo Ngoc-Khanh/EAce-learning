@@ -46,6 +46,10 @@ export class NotificationEntity
   type: NotificationTypes
 
   @ApiProperty()
+  @Column({ type: 'text', nullable: true })
+  link: string | null
+
+  @ApiProperty()
   @Column({ type: 'boolean', default: false })
   read: boolean
 

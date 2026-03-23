@@ -2,6 +2,7 @@
 
 import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
 import { useRouter } from '@/src/lib/i18n/routing'
+import { api } from '@/src/lib/services/api'
 import { signOut, useSession } from 'next-auth/react'
 import * as React from 'react'
 
@@ -10,6 +11,7 @@ type UserInfo = {
   name: string
   email: string
   role: string
+  avatar: string | null
   accessToken: string
   refreshToken: string
 }
@@ -18,6 +20,7 @@ type AppContextValue = {
   userInfo: UserInfo
   isAuthenticated: boolean
   logout: () => Promise<void>
+  updateAvatar: (url: string) => void
 }
 
 const AppContext = React.createContext<AppContextValue | null>(null)
@@ -39,11 +42,32 @@ export function AppContextProvider({
 }) {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const [avatar, setAvatar] = React.useState<string | null>(null)
+
+  const token = session?.user?.accessToken
+
+  // Fetch avatar on mount
+  React.useEffect(() => {
+    if (!token) return
+    api
+      .get<{ user: { avatar: string | null } }>('/eace-learning/users/me', {
+        token,
+      })
+      .then((res) => {
+        if (res.success && res.data?.user?.avatar) {
+          setAvatar(res.data.user.avatar)
+        }
+      })
+  }, [token])
 
   const logout = React.useCallback(async () => {
     await signOut({ redirect: false })
     router.push(LOGIN_ROUTE)
   }, [router])
+
+  const updateAvatar = React.useCallback((url: string) => {
+    setAvatar(url)
+  }, [])
 
   if (status === 'loading') return null
 
@@ -57,6 +81,7 @@ export function AppContextProvider({
     name: session!.user.name,
     email: session!.user.email,
     role: session!.user.role,
+    avatar,
     accessToken: session!.user.accessToken,
     refreshToken: session!.user.refreshToken,
   }
@@ -67,6 +92,7 @@ export function AppContextProvider({
         userInfo,
         isAuthenticated: true,
         logout,
+        updateAvatar,
       }}
     >
       <div className="flex h-full flex-col overflow-hidden">

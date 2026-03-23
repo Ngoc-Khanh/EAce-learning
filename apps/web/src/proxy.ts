@@ -19,6 +19,9 @@ const PROTECTED_PATHS = [
   '/apps/certificates',
 ]
 
+// Public paths under protected routes (no auth required)
+const PUBLIC_PATHS = ['/apps/certificates/verify']
+
 // Auth routes that authenticated users should not access
 const AUTH_PATHS = ['/login', '/register', '/forgot-password']
 
@@ -44,8 +47,10 @@ export default async function middleware(req: NextRequest) {
   }
 
   // Redirect unauthenticated users from protected routes to login
+  const isPublicPath = PUBLIC_PATHS.some((p) => pathWithoutLocale.startsWith(p))
   if (
     !isAuthenticated &&
+    !isPublicPath &&
     PROTECTED_PATHS.some((p) => pathWithoutLocale.startsWith(p))
   ) {
     const callbackUrl = encodeURIComponent(pathname)

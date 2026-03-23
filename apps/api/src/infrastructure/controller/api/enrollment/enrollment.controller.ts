@@ -2,8 +2,18 @@ import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   IEnrollCourseResponseDto,
   IGetMyCoursesResponseDto,
+  IUpdateEnrollmentStatusResponseDto,
 } from '@eace-learning/lib.types'
-import { Body, Controller, Get, Inject, Post, UseGuards } from '@nestjs/common'
+import {
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common'
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -13,11 +23,14 @@ import {
 import {
   IEnrollCourseUseCase,
   IGetMyCoursesUseCase,
+  IUpdateEnrollmentStatusUseCase,
 } from 'src/application/contracts/enrollment'
 import { CurrentUser, JwtAuthGuard } from 'src/infrastructure/auth'
 import {
   EnrollCourseBodyDto,
   EnrollCourseResponseDto,
+  UpdateEnrollmentStatusBodyDto,
+  UpdateEnrollmentStatusResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Enrollment')
@@ -29,7 +42,9 @@ export class EnrollmentController {
     @Inject(IEnrollCourseUseCase)
     private readonly enrollCourseUseCase: IEnrollCourseUseCase,
     @Inject(IGetMyCoursesUseCase)
-    private readonly getMyCoursesUseCase: IGetMyCoursesUseCase
+    private readonly getMyCoursesUseCase: IGetMyCoursesUseCase,
+    @Inject(IUpdateEnrollmentStatusUseCase)
+    private readonly updateEnrollmentStatusUseCase: IUpdateEnrollmentStatusUseCase
   ) {}
 
   @Post()
@@ -58,6 +73,26 @@ export class EnrollmentController {
     const result = await this.getMyCoursesUseCase.handle({ userGlobalId })
 
     return ResponseDto.create<IGetMyCoursesResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Patch(':courseGlobalId/status')
+  @ApiOperation({ summary: 'Update enrollment status (cancel enrollment)' })
+  @ApiOkResponse({ type: UpdateEnrollmentStatusResponseDto })
+  public async updateEnrollmentStatus(
+    @Param('courseGlobalId') courseGlobalId: string,
+    @CurrentUser('globalId') userGlobalId: string,
+    @Body() body: UpdateEnrollmentStatusBodyDto
+  ): Promise<ResponseDto<IUpdateEnrollmentStatusResponseDto>> {
+    const result = await this.updateEnrollmentStatusUseCase.handle({
+      ...body,
+      courseGlobalId,
+      userGlobalId,
+    })
+
+    return ResponseDto.create<IUpdateEnrollmentStatusResponseDto>()
       .succeed()
       .attach(result)
       .build()

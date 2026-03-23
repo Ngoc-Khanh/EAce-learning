@@ -139,28 +139,28 @@ export class StudentDashboardUseCase implements IStudentDashboardUseCase {
         : 0
 
     // Recent activity: last 10 completed lessons
+    // Use limit() instead of take() — all joins are ManyToOne so no row duplication.
+    // take() triggers a subquery that fails with ts-mixer entity metadata.
     const recentActivity = await this.lessonProgressRepository
       .createQueryBuilder('progress')
       .leftJoinAndSelect('progress.lesson', 'lesson')
-      .leftJoin('lesson.section', 'section')
-      .leftJoin('section.course', 'course')
-      .addSelect(['section.courseId', 'course.title'])
+      .leftJoinAndSelect('lesson.section', 'section')
+      .leftJoinAndSelect('section.course', 'course')
       .where('progress.user_id = :userId', { userId: student.id })
       .andWhere('progress.completed = true')
       .orderBy('progress.completed_at', 'DESC')
-      .take(10)
+      .limit(10)
       .getMany()
 
     // Quiz attempts: last 10
     const quizAttempts = await this.quizAttemptRepository
       .createQueryBuilder('attempt')
       .leftJoinAndSelect('attempt.quiz', 'quiz')
-      .leftJoin('quiz.section', 'section')
-      .leftJoin('section.course', 'course')
-      .addSelect(['section.courseId', 'course.title'])
+      .leftJoinAndSelect('quiz.section', 'section')
+      .leftJoinAndSelect('section.course', 'course')
       .where('attempt.user_id = :userId', { userId: student.id })
       .orderBy('attempt.submitted_at', 'DESC')
-      .take(10)
+      .limit(10)
       .getMany()
 
     return {

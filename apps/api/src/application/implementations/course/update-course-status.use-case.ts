@@ -99,6 +99,7 @@ export class UpdateCourseStatusUseCase implements IUpdateCourseStatusUseCase {
             title: 'Khoá học mới',
             message: `Khoá học "${course.title}" vừa được xuất bản. Khám phá ngay!`,
             type: NotificationTypes.NEW_COURSE,
+            link: `/apps/courses/${course.slug}`,
           })
         )
       )

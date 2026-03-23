@@ -44,7 +44,7 @@ export function CertificatesClient({
     try {
       const apiPrefix = process.env.NEXT_PUBLIC_API_PREFIX ?? ''
       const res = await fetch(
-        `${apiPrefix}/api/eace-learning/certificates/${cert.code}/pdf`
+        `${apiPrefix}/eace-learning/certificates/${cert.code}/pdf`
       )
       if (!res.ok) {
         toast.error(t('downloadError', { defaultValue: 'Failed to download' }))
