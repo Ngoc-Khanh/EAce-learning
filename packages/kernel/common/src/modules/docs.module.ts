@@ -137,6 +137,9 @@ export class DocsModule implements OnModuleInit {
           theme: 'deepSpace',
           content: document,
           withFastify: true,
+          metaData: {
+            title: this.title,
+          },
         })
       )
     }

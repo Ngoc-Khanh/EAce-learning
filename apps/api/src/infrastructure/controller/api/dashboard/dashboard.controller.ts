@@ -2,6 +2,7 @@ import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   IAdminDashboardResponseDto,
   IInstructorDashboardResponseDto,
+  IStudentDashboardResponseDto,
   UserRole,
 } from '@eace-learning/lib.types'
 import { Controller, Get, Inject, UseGuards } from '@nestjs/common'
@@ -14,6 +15,7 @@ import {
 import {
   IAdminDashboardUseCase,
   IInstructorDashboardUseCase,
+  IStudentDashboardUseCase,
 } from 'src/application/contracts/dashboard'
 import {
   CurrentUser,
@@ -24,6 +26,7 @@ import {
 import {
   AdminDashboardResponseDto,
   InstructorDashboardResponseDto,
+  StudentDashboardResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Dashboard')
@@ -35,7 +38,9 @@ export class DashboardController {
     @Inject(IAdminDashboardUseCase)
     private readonly adminDashboardUseCase: IAdminDashboardUseCase,
     @Inject(IInstructorDashboardUseCase)
-    private readonly instructorDashboardUseCase: IInstructorDashboardUseCase
+    private readonly instructorDashboardUseCase: IInstructorDashboardUseCase,
+    @Inject(IStudentDashboardUseCase)
+    private readonly studentDashboardUseCase: IStudentDashboardUseCase
   ) {}
 
   @Get('admin')
@@ -65,6 +70,23 @@ export class DashboardController {
     })
 
     return ResponseDto.create<IInstructorDashboardResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Get('student')
+  @Roles(UserRole.STUDENT, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Get student dashboard statistics' })
+  @ApiOkResponse({ type: StudentDashboardResponseDto })
+  public async getStudentDashboard(
+    @CurrentUser('globalId') studentGlobalId: string
+  ): Promise<ResponseDto<IStudentDashboardResponseDto>> {
+    const result = await this.studentDashboardUseCase.handle({
+      studentGlobalId,
+    })
+
+    return ResponseDto.create<IStudentDashboardResponseDto>()
       .succeed()
       .attach(result)
       .build()

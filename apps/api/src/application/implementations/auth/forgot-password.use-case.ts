@@ -7,6 +7,7 @@ import {
 } from 'src/application/contracts/auth'
 import { IConfig } from 'src/domain/ports/config'
 import { IEmailService } from 'src/domain/ports/email'
+import { forgotPasswordTemplate } from 'src/infrastructure/email/templates'
 import { IUserRepository } from 'src/domain/ports/repositories'
 
 @Injectable()
@@ -43,13 +44,11 @@ export class ForgotPasswordUseCase implements IForgotPasswordUseCase {
     await this.emailService.send({
       to: user.email,
       subject: 'EAce Learning — Đặt lại mật khẩu',
-      html: `
-        <h2>Xin chào ${user.firstName} ${user.lastName},</h2>
-        <p>Bạn đã yêu cầu đặt lại mật khẩu. Click vào link bên dưới (có hiệu lực 15 phút):</p>
-        <p><a href="${resetUrl}" style="display:inline-block;padding:12px 24px;background:#2563eb;color:#fff;border-radius:8px;text-decoration:none;">Đặt lại mật khẩu</a></p>
-        <p>Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>
-        <p>— EAce Learning</p>
-      `,
+      html: forgotPasswordTemplate({
+        firstName: user.firstName,
+        lastName: user.lastName,
+        resetUrl,
+      }),
     })
 
     return { message: 'If the email exists, a reset link has been sent' }
