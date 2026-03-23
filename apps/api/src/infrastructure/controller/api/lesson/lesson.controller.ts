@@ -28,6 +28,7 @@ import {
 import {
   CurrentUser,
   JwtAuthGuard,
+  OptionalJwtAuthGuard,
   Roles,
   RolesGuard,
 } from 'src/infrastructure/auth'
@@ -66,12 +67,15 @@ export class LessonController {
   }
 
   @Get('/lessons/:globalId')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOperation({ summary: 'Get lesson detail' })
   public async getLesson(
-    @Param('globalId') globalId: string
+    @Param('globalId') globalId: string,
+    @CurrentUser('globalId') userGlobalId?: string
   ): Promise<ResponseDto<IGetLessonResponseDto>> {
     const result = await this.getLessonUseCase.handle({
       lessonGlobalId: globalId,
+      userGlobalId,
     })
 
     return ResponseDto.create<IGetLessonResponseDto>()

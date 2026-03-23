@@ -3,15 +3,21 @@ import {
   PostgresBaseEntity,
   PostgresDistributedEntity,
 } from '@eace-learning/lib.common/entities'
-import { EnrollmentStatuses, IEnrollmentEntity } from '@eace-learning/lib.types'
+import {
+  EnrollmentStatuses,
+  type ICourseEntity,
+  IEnrollmentEntity,
+  type IUserEntity,
+} from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
-import { Column, Entity, JoinColumn, ManyToOne, Unique } from 'typeorm'
+import { Column, Entity, Index, JoinColumn, ManyToOne, Unique } from 'typeorm'
 import { CourseEntity } from './course.entity'
 import { UserEntity } from './user.entity'
 
 @Entity('enrollments')
 @Unique(['userId', 'courseId'])
+@Index(['courseId'])
 export class EnrollmentEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -41,12 +47,12 @@ export class EnrollmentEntity
     eager: false,
   })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
-  user: UserEntity
+  user: IUserEntity
 
   @ApiProperty({ type: () => CourseEntity })
   @ManyToOne(() => CourseEntity, {
     eager: false,
   })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
-  course: CourseEntity
+  course: ICourseEntity
 }

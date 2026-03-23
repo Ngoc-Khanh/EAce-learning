@@ -1,0 +1,84 @@
+import { api } from '@/src/lib/services/api'
+import type { IGetCourseContentResponseDto } from '@/src/types/models'
+import { getServerAuth } from '@/src/lib/auth/session'
+import { CourseDetailClient } from './_components/course-detail-client'
+
+interface CourseDetail {
+  globalId: string
+  title: string
+  slug: string
+  description: string | null
+  thumbnail: string | null
+  price: number
+  level: string
+  category: { name: string; slug: string }
+  instructor: {
+    globalId: string
+    firstName: string
+    lastName: string
+    avatar: string | null
+  }
+}
+
+interface Review {
+  globalId: string
+  rating: number
+  comment: string | null
+  createdAt: string
+  user: {
+    globalId: string
+    firstName: string
+    lastName: string
+    avatar: string | null
+  }
+}
+
+interface ReviewsData {
+  reviews: Review[]
+  total: number
+  page: number
+  limit: number
+  averageRating: number
+  totalReviews: number
+}
+
+export default async function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
+  const auth = await getServerAuth()
+
+  const [courseRes, contentRes] = await Promise.all([
+    api.get<{ course: CourseDetail }>(`/eace-learning/courses/${slug}`),
+    api.get<IGetCourseContentResponseDto>(
+      `/eace-learning/courses/${slug}/content`,
+    ),
+  ])
+
+  const course = courseRes.success ? courseRes.data?.course ?? null : null
+  const sections = contentRes.success
+    ? contentRes.data?.sections ?? []
+    : []
+
+  let reviews: ReviewsData | null = null
+  if (course) {
+    const reviewsRes = await api.get<ReviewsData>(
+      `/eace-learning/reviews/courses/${course.globalId}`,
+    )
+    if (reviewsRes.success && reviewsRes.data) {
+      reviews = reviewsRes.data
+    }
+  }
+
+  return (
+    <CourseDetailClient
+      course={course}
+      sections={sections}
+      reviews={reviews}
+      token={auth?.token ?? null}
+      slug={slug}
+    />
+  )
+}

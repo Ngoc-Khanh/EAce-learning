@@ -1,14 +1,19 @@
-import { ICreateSectionBodyDto } from '@eace-learning/lib.types'
+import { UserRole } from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {
+  ICreateSectionCommand,
   ICreateSectionResult,
   ICreateSectionUseCase,
 } from 'src/application/contracts/section'
-import { CourseNotFoundException } from 'src/domain/exceptions'
+import {
+  CourseNotFoundException,
+  ForbiddenOwnershipException,
+} from 'src/domain/exceptions'
 import {
   ICourseRepository,
   ISectionRepository,
+  IUserRepository,
 } from 'src/domain/ports/repositories'
 
 @Injectable()
@@ -17,16 +22,30 @@ export class CreateSectionUseCase implements ICreateSectionUseCase {
     @Inject(ISectionRepository)
     private readonly sectionRepository: ISectionRepository,
     @Inject(ICourseRepository)
-    private readonly courseRepository: ICourseRepository
+    private readonly courseRepository: ICourseRepository,
+    @Inject(IUserRepository)
+    private readonly userRepository: IUserRepository
   ) {}
 
   public async handle(
-    command: ICreateSectionBodyDto
+    command: ICreateSectionCommand
   ): Promise<ICreateSectionResult> {
     const course = await this.courseRepository.findOneBy({
       globalId: command.courseGlobalId,
     })
     if (!course) throw new CourseNotFoundException(command.courseGlobalId)
+
+    // Verify ownership: lookup requester, admins bypass
+    const requester = await this.userRepository.findOneBy({
+      globalId: command.instructorGlobalId,
+    })
+    if (
+      requester &&
+      requester.role !== UserRole.ADMIN &&
+      course.instructorId !== requester.id
+    ) {
+      throw new ForbiddenOwnershipException('section')
+    }
 
     let order = command.order
     if (order === undefined) {

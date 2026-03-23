@@ -2,7 +2,8 @@ import { randomUUID } from 'crypto'
 import slugify from 'slugify'
 
 export function generateSlug(text: string): string {
-  const slug = slugify(text, {
+  const normalized = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const slug = slugify(normalized, {
     lower: true,
     strict: true,
     locale: 'vi',

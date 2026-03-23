@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import { getLocale } from 'next-intl/server'
 import { PublicEnvScript } from 'next-runtime-env'
 import { Geist, Geist_Mono } from 'next/font/google'
-import { Providers } from 'src/components/providers'
+import { Providers } from '@/src/components/providers'
 
 import '@workspace/ui/globals.css'
 
@@ -34,21 +34,20 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const locale = await getLocale()
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={cn(
-        'antialiased',
-        fontMono.variable,
-        'font-sans',
-        fontSans.variable
-      )}
-    >
+    <html lang={locale} className="h-full" suppressHydrationWarning>
       <head>
         <PublicEnvScript />
       </head>
 
-      <body>
+      <body
+        className={cn(
+          'antialiased',
+          fontMono.variable,
+          'font-sans',
+          fontSans.variable,
+          'color-scheme h-full select-auto'
+        )}
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -7,10 +7,9 @@ import { IUserEntity, UserRole, UserStatuses } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Exclude } from 'class-transformer'
 import { Mixin } from 'ts-mixer'
-import { Column, Entity, Index } from 'typeorm'
+import { Column, Entity } from 'typeorm'
 
 @Entity('users')
-@Index(['email', 'username'], { unique: true })
 export class UserEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -24,7 +23,7 @@ export class UserEntity
   username: string
 
   @ApiProperty()
-  @Column({ type: 'varchar', length: 255 })
+  @Column({ type: 'varchar', length: 255, unique: true })
   email: string
 
   @Exclude()

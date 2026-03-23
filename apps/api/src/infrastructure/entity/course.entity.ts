@@ -7,6 +7,8 @@ import {
   CourseLevels,
   CourseStatuses,
   ICourseEntity,
+  type ICategoryEntity,
+  type IUserEntity,
 } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { Mixin } from 'ts-mixer'
@@ -24,6 +26,9 @@ import { UserEntity } from './user.entity'
 
 @Entity('courses')
 @Index(['slug'], { unique: true })
+@Index(['status'])
+@Index(['categoryId'])
+@Index(['instructorId'])
 export class CourseEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -68,8 +73,8 @@ export class CourseEntity
   @ManyToOne(() => CategoryEntity, {
     eager: false,
   })
-  @JoinColumn({ name: 'category_id' })
-  category: CategoryEntity
+  @JoinColumn({ name: 'category_id', referencedColumnName: 'id' })
+  category: ICategoryEntity
 
   @ApiProperty()
   @Column({ name: 'instructor_id' })
@@ -80,7 +85,7 @@ export class CourseEntity
     eager: false,
   })
   @JoinColumn({ name: 'instructor_id', referencedColumnName: 'id' })
-  instructor: UserEntity
+  instructor: IUserEntity
 
   @ApiProperty({ type: () => [SectionEntity] })
   @OneToMany(() => SectionEntity, (section) => section.course, {

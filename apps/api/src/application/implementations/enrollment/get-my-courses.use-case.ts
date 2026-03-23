@@ -39,52 +39,64 @@ export class GetMyCoursesUseCase implements IGetMyCoursesUseCase {
       order: { createdAt: 'DESC' },
     })
 
-    const courses = await Promise.all(
-      enrollments.map(async (enrollment) => {
-        const course = enrollment.course as any
+    const courseIds = enrollments.map((e) => (e.course as any).id)
 
-        // Đếm tổng lessons trong course
-        const sections = await this.sectionRepository.find({
-          where: { courseId: course.id },
-          relations: ['lessons'],
-        })
-        const totalLessons = sections.reduce(
-          (sum: number, s: any) => sum + (s.lessons?.length ?? 0),
-          0
-        )
+    if (courseIds.length === 0) return { courses: [] }
 
-        // Đếm lessons đã hoàn thành
-        const allLessonIds = sections.flatMap(
-          (s: any) => s.lessons?.map((l: any) => l.id) ?? []
-        )
-        let completedLessons = 0
-        if (allLessonIds.length > 0) {
-          completedLessons = await this.lessonProgressRepository.count({
-            where: allLessonIds.map((lessonId: number) => ({
-              userId: user.id,
-              lessonId,
-              completed: true,
-            })),
-          })
-        }
+    // Batch: get all sections with lessons for all enrolled courses
+    const allSections = await this.sectionRepository.find({
+      where: courseIds.map((courseId: number) => ({ courseId })),
+      relations: ['lessons'],
+    })
 
-        const progress =
-          totalLessons > 0
-            ? Math.round((completedLessons / totalLessons) * 100)
-            : 0
+    // Build courseId → lessonIds map
+    const courseLessonMap = new Map<number, number[]>()
+    for (const section of allSections) {
+      const lessons = (section as any).lessons ?? []
+      const existing = courseLessonMap.get(section.courseId) ?? []
+      existing.push(...lessons.map((l: any) => l.id))
+      courseLessonMap.set(section.courseId, existing)
+    }
 
-        return {
-          globalId: course.globalId,
-          title: course.title,
-          slug: course.slug,
-          thumbnail: course.thumbnail,
-          progress,
-          totalLessons,
-          completedLessons,
-          enrolledAt: enrollment.createdAt,
-        }
+    // Batch: get all completed lesson progress for this user
+    const allLessonIds = [...courseLessonMap.values()].flat()
+    let completedSet = new Set<number>()
+    if (allLessonIds.length > 0) {
+      const completedProgress = await this.lessonProgressRepository.find({
+        where: allLessonIds.map((lessonId: number) => ({
+          userId: user.id,
+          lessonId,
+          completed: true,
+        })),
+        select: ['lessonId'],
       })
-    )
+      completedSet = new Set(completedProgress.map((p) => p.lessonId))
+    }
+
+    const courses = enrollments.map((enrollment) => {
+      const course = enrollment.course as any
+      const lessonIds = courseLessonMap.get(course.id) ?? []
+      const totalLessons = lessonIds.length
+      const completedLessons = lessonIds.filter((id) =>
+        completedSet.has(id)
+      ).length
+      const progress =
+        totalLessons > 0
+          ? Math.round((completedLessons / totalLessons) * 100)
+          : 0
+
+      return {
+        globalId: course.globalId,
+        title: course.title,
+        slug: course.slug,
+        thumbnail: course.thumbnail,
+        description: course.description ?? null,
+        progress,
+        totalLessons,
+        completedLessons,
+        enrolledAt: enrollment.createdAt,
+      }
+    })
 
     return { courses }
   }

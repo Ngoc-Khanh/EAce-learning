@@ -17,6 +17,7 @@ import {
 
 @Entity('categories')
 @Index(['slug'], { unique: true })
+@Index(['parentId'])
 export class CategoryEntity
   extends Mixin(
     PostgresBaseEntity,
@@ -50,9 +51,11 @@ export class CategoryEntity
     eager: false,
   })
   @JoinColumn({ name: 'parent_id', referencedColumnName: 'id' })
-  parent: CategoryEntity | null
+  parent: ICategoryEntity | null
 
   @ApiProperty({ type: () => [CategoryEntity] })
-  @OneToMany(() => CategoryEntity, (cat) => cat.parent, { eager: false })
-  children: CategoryEntity[]
+  @OneToMany(() => CategoryEntity, (cat) => cat.parent, {
+    eager: false,
+  })
+  children: ICategoryEntity[]
 }

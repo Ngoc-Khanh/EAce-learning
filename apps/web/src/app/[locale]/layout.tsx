@@ -1,9 +1,3 @@
-import * as React from 'react'
-
-export default function LocaleLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: LayoutProps<'/[locale]'>) {
   return <>{children}</>
 }

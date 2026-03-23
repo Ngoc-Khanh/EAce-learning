@@ -3,7 +3,9 @@
     "nav": {
       "home": "Trang chủ",
       "courses": "Khóa học",
-      "myCourses": "Khóa học của tôi"
+      "myCourses": "Khóa học của tôi",
+      "dashboard": "Bảng điều khiển",
+      "certificates": "Chứng chỉ"
     },
     "userMenu": {
       "profile": "Hồ sơ cá nhân",

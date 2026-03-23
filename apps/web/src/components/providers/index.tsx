@@ -3,7 +3,9 @@ import { getMessages } from 'next-intl/server'
 import { NuqsAdapter } from 'nuqs/adapters/next'
 import * as React from 'react'
 import { Toaster } from 'sonner'
+import { TanstackQueryInitializer } from './query-client'
 import { AuthSessionProvider } from './session'
+import { SocketProvider } from './socket'
 import { ThemeProvider } from './theme'
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -11,14 +13,18 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <AuthSessionProvider>
+      <ThemeProvider>
         <NuqsAdapter>
-          <ThemeProvider>
-            {children}
-            <Toaster richColors />
-          </ThemeProvider>
+          <TanstackQueryInitializer>
+            <AuthSessionProvider>
+              <SocketProvider>
+                {children}
+                <Toaster richColors />
+              </SocketProvider>
+            </AuthSessionProvider>
+          </TanstackQueryInitializer>
         </NuqsAdapter>
-      </AuthSessionProvider>
+      </ThemeProvider>
     </NextIntlClientProvider>
   )
 }

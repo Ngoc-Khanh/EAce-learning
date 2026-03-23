@@ -1,2 +1,5 @@
 export * from './get-profile.dto'
+export * from './get-users.dto'
 export * from './update-profile.dto'
+export * from './update-user-role.dto'
+export * from './update-user-status.dto'

@@ -1,2 +1,5 @@
 export * from './get-profile.use-case'
+export * from './get-users.use-case'
 export * from './update-profile.use-case'
+export * from './update-user-role.use-case'
+export * from './update-user-status.use-case'
