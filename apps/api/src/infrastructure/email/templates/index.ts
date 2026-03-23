@@ -1,4 +1,4 @@
-export { baseEmailLayout } from './base.layout'
+export { baseEmailLayout, EMAIL_COLORS } from './base.layout'
 export type { EmailLayoutOptions } from './base.layout'
 
 export {

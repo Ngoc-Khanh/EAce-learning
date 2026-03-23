@@ -3,14 +3,24 @@ import {
   IGetMyCertificatesResponseDto,
   IVerifyCertificateResponseDto,
 } from '@eace-learning/lib.types'
-import { Controller, Get, Inject, Param, UseGuards } from '@nestjs/common'
+import {
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Res,
+  UseGuards,
+} from '@nestjs/common'
 import {
   ApiBearerAuth,
   ApiOkResponse,
   ApiOperation,
+  ApiProduces,
   ApiTags,
 } from '@nestjs/swagger'
+import type { FastifyReply } from 'fastify'
 import {
+  IDownloadCertificateUseCase,
   IGetMyCertificatesUseCase,
   IVerifyCertificateUseCase,
 } from 'src/application/contracts/certificate'
@@ -27,7 +37,9 @@ export class CertificateController {
     @Inject(IGetMyCertificatesUseCase)
     private readonly getMyCertificatesUseCase: IGetMyCertificatesUseCase,
     @Inject(IVerifyCertificateUseCase)
-    private readonly verifyCertificateUseCase: IVerifyCertificateUseCase
+    private readonly verifyCertificateUseCase: IVerifyCertificateUseCase,
+    @Inject(IDownloadCertificateUseCase)
+    private readonly downloadCertificateUseCase: IDownloadCertificateUseCase
   ) {}
 
   @Get('me')
@@ -56,5 +68,23 @@ export class CertificateController {
       .succeed()
       .attach(result)
       .build()
+  }
+
+  @Get(':code/pdf')
+  @ApiOperation({ summary: 'Download certificate as PDF (public)' })
+  @ApiProduces('application/pdf')
+  public async downloadCertificatePdf(
+    @Param('code') code: string,
+    @Res() reply: FastifyReply
+  ): Promise<void> {
+    const result = await this.downloadCertificateUseCase.handle({ code })
+
+    reply
+      .header('Content-Type', 'application/pdf')
+      .header(
+        'Content-Disposition',
+        `attachment; filename="${result.fileName}"`
+      )
+      .send(result.pdfBuffer)
   }
 }

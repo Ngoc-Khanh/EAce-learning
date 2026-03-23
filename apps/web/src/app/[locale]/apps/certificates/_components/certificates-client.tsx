@@ -40,35 +40,26 @@ export function CertificatesClient({
     toast.success(t('codeCopied', { defaultValue: 'Code copied' }))
   }
 
-  const handleDownload = (cert: Certificate) => {
-    const content = [
-      '',
-      '    ╔═══════════════════════════════════════════════╗',
-      '    ║                                               ║',
-      '    ║         CERTIFICATE OF COMPLETION              ║',
-      '    ║                                               ║',
-      '    ╠═══════════════════════════════════════════════╣',
-      '    ║                                               ║',
-      `    ║  Course:  ${cert.course.title.padEnd(37)}║`,
-      `    ║  Issued:  ${new Date(cert.issuedAt).toLocaleDateString().padEnd(37)}║`,
-      `    ║  Code:    ${cert.code.padEnd(37)}║`,
-      '    ║                                               ║',
-      '    ║  Verify:  eace-learning.com/certificates/verify║',
-      '    ║                                               ║',
-      '    ╠═══════════════════════════════════════════════╣',
-      '    ║                                               ║',
-      '    ║              EAce Learning Platform            ║',
-      '    ║                                               ║',
-      '    ╚═══════════════════════════════════════════════╝',
-      '',
-    ].join('\n')
-    const blob = new Blob([content], { type: 'text/plain' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `certificate-${cert.code}.txt`
-    a.click()
-    URL.revokeObjectURL(url)
+  const handleDownload = async (cert: Certificate) => {
+    try {
+      const apiPrefix = process.env.NEXT_PUBLIC_API_PREFIX ?? ''
+      const res = await fetch(
+        `${apiPrefix}/api/eace-learning/certificates/${cert.code}/pdf`
+      )
+      if (!res.ok) {
+        toast.error(t('downloadError', { defaultValue: 'Failed to download' }))
+        return
+      }
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `certificate-${cert.code}.pdf`
+      a.click()
+      URL.revokeObjectURL(url)
+    } catch {
+      toast.error(t('downloadError', { defaultValue: 'Failed to download' }))
+    }
   }
 
   return (

@@ -1,4 +1,106 @@
-import { baseEmailLayout } from './base.layout'
+import { baseEmailLayout, EMAIL_COLORS as C } from './base.layout'
+
+/**
+ * Shared inline-style fragments mapped to the web design system.
+ *
+ * Button    → bg-primary, rounded-lg (10px), font-medium, text-sm, h-9
+ * Card      → bg-card, rounded-xl (14px), ring-1 ring-foreground/10
+ * Badge     → rounded-full, text-xs, font-medium
+ * Info box  → bg-secondary (--secondary), border-l-3 --primary
+ * Muted     → text-muted-foreground (--muted-foreground)
+ * Body      → --foreground, 15px, line-height 1.6
+ */
+
+/* ── Reusable style helpers ── */
+
+const btn = [
+  `display:inline-block`,
+  `padding:12px 32px`,
+  `background-color:${C.primary}`,
+  `color:${C.primaryFg}`,
+  `font-size:14px`,
+  `font-weight:500`,
+  `text-decoration:none`,
+  `border-radius:10px`,
+  `letter-spacing:-0.01em`,
+].join(';')
+
+const heading = [
+  `font-size:22px`,
+  `font-weight:600`,
+  `color:${C.fg}`,
+  `letter-spacing:-0.025em`,
+  `margin:0 0 6px`,
+].join(';')
+
+const sub = [
+  `font-size:14px`,
+  `color:${C.mutedFg}`,
+  `line-height:1.5`,
+  `margin:0 0 24px`,
+].join(';')
+
+const body = [
+  `font-size:14px`,
+  `color:${C.fg}`,
+  `line-height:1.65`,
+  `margin:0 0 20px`,
+].join(';')
+
+const muted = [
+  `font-size:13px`,
+  `color:${C.tertiary}`,
+  `line-height:1.5`,
+  `margin:0`,
+].join(';')
+
+const infoBox = [
+  `background:${C.secondary}`,
+  `border-left:3px solid ${C.primary}`,
+  `border-radius:10px`,
+  `padding:14px 18px`,
+  `margin:20px 0`,
+].join(';')
+
+const infoText = [
+  `font-size:13px`,
+  `color:${C.fg}`,
+  `line-height:1.55`,
+  `margin:0`,
+].join(';')
+
+const divider = [
+  `height:1px`,
+  `background:${C.accent}`,
+  `border:none`,
+  `margin:24px 0`,
+].join(';')
+
+const highlightCard = [
+  `background:${C.secondary}`,
+  `border:1px solid ${C.border}`,
+  `border-radius:14px`,
+  `padding:24px`,
+  `margin:24px 0`,
+  `text-align:center`,
+].join(';')
+
+const badge = (bg: string, fg: string) =>
+  `display:inline-block;padding:4px 14px;border-radius:9999px;font-size:12px;font-weight:500;background:${bg};color:${fg};`
+
+const stepIcon = [
+  `width:36px`,
+  `height:36px`,
+  `background:${C.secondary}`,
+  `border-radius:10px`,
+  `text-align:center`,
+  `vertical-align:middle`,
+  `font-size:17px`,
+  `line-height:36px`,
+].join(';')
+
+const stepTitle = `font-size:14px;font-weight:600;color:${C.fg};margin:0;`
+const stepDesc = `font-size:13px;color:${C.mutedFg};margin:2px 0 0;`
 
 // ─── Forgot Password ────────────────────────────────────────────────────────
 
@@ -12,28 +114,26 @@ export function forgotPasswordTemplate(data: ForgotPasswordData): string {
   return baseEmailLayout({
     preheader: 'Đặt lại mật khẩu tài khoản EAce Learning của bạn',
     body: `
-      <p class="greeting">Xin chào ${data.firstName},</p>
-      <p class="subtitle">Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</p>
+      <p style="${heading}">Xin ch&agrave;o ${data.firstName},</p>
+      <p style="${sub}">Ch&uacute;ng t&ocirc;i nhận được y&ecirc;u cầu đặt lại mật khẩu cho t&agrave;i khoản của bạn.</p>
 
-      <p class="text-body">
-        Nhấn vào nút bên dưới để tạo mật khẩu mới. Link này sẽ hết hạn sau <strong>15 phút</strong> vì lý do bảo mật.
+      <p style="${body}">
+        Nhấn v&agrave;o n&uacute;t b&ecirc;n dưới để tạo mật khẩu mới. Link n&agrave;y sẽ hết hạn sau <strong>15 ph&uacute;t</strong> v&igrave; l&yacute; do bảo mật.
       </p>
 
-      <div class="btn-wrapper">
-        <a href="${data.resetUrl}" class="btn-primary" target="_blank">
-          &#128274;&nbsp; Đặt lại mật khẩu
-        </a>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:24px 0 28px;">
+        <a href="${data.resetUrl}" class="cta-btn" style="${btn}" target="_blank">Đặt lại mật khẩu</a>
+      </td></tr></table>
+
+      <div style="${infoBox}">
+        <p style="${infoText}">Nếu bạn kh&ocirc;ng y&ecirc;u cầu đặt lại mật khẩu, h&atilde;y bỏ qua email n&agrave;y. T&agrave;i khoản của bạn vẫn an to&agrave;n.</p>
       </div>
 
-      <div class="info-box">
-        <p>&#9888;&#65039; Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này. Tài khoản của bạn vẫn an toàn.</p>
-      </div>
+      <hr style="${divider}" />
 
-      <div class="divider"></div>
-
-      <p class="text-muted">
-        Không nhấn được nút? Sao chép đường link sau vào trình duyệt:<br />
-        <a href="${data.resetUrl}" style="color:#5b5bd6;word-break:break-all;font-size:12px;">${data.resetUrl}</a>
+      <p style="${muted}">
+        Kh&ocirc;ng nhấn được n&uacute;t? Sao ch&eacute;p đường link sau v&agrave;o tr&igrave;nh duyệt:<br />
+        <a href="${data.resetUrl}" style="color:${C.primary};word-break:break-all;font-size:12px;">${data.resetUrl}</a>
       </p>
     `,
   })
@@ -50,68 +150,30 @@ export function welcomeTemplate(data: WelcomeData): string {
   return baseEmailLayout({
     preheader: `Chào mừng ${data.firstName} đến với EAce Learning!`,
     body: `
-      <p class="greeting">Chào mừng, ${data.firstName}! &#127881;</p>
-      <p class="subtitle">Tài khoản của bạn đã được tạo thành công.</p>
+      <p style="${heading}">Ch&agrave;o mừng, ${data.firstName}!</p>
+      <p style="${sub}">T&agrave;i khoản của bạn đ&atilde; được tạo th&agrave;nh c&ocirc;ng.</p>
 
-      <p class="text-body">
-        EAce Learning là nền tảng học trực tuyến với hàng trăm khóa học chất lượng cao.
-        Hãy bắt đầu hành trình học tập của bạn ngay hôm nay!
+      <p style="${body}">
+        EAce Learning l&agrave; nền tảng học trực tuyến với h&agrave;ng trăm kh&oacute;a học chất lượng cao.
+        H&atilde;y bắt đầu h&agrave;nh tr&igrave;nh học tập của bạn ngay h&ocirc;m nay.
       </p>
 
-      <div class="highlight-card">
-        <div class="highlight-value">&#9989;</div>
-        <div class="highlight-label">Tài khoản đã kích hoạt</div>
+      <div style="${highlightCard}">
+        <div style="font-size:28px;line-height:1;margin-bottom:6px;">&#9989;</div>
+        <div style="font-size:13px;color:${C.mutedFg};font-weight:500;">T&agrave;i khoản đ&atilde; k&iacute;ch hoạt</div>
       </div>
 
-      <p class="text-body">Dưới đây là một vài gợi ý để bắt đầu:</p>
+      <p style="${body}">Dưới đ&acirc;y l&agrave; gợi &yacute; để bắt đầu:</p>
 
       <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
-        <tr>
-          <td style="padding:10px 0;">
-            <table cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td style="width:36px;height:36px;background:#f0f0fa;border-radius:10px;text-align:center;vertical-align:middle;font-size:18px;">&#128218;</td>
-                <td style="padding-left:14px;">
-                  <div style="font-size:14px;font-weight:600;color:#1c1c1e;">Khám phá khóa học</div>
-                  <div style="font-size:13px;color:#6b6b76;">Tìm khóa học phù hợp với bạn</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;">
-            <table cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td style="width:36px;height:36px;background:#f0f0fa;border-radius:10px;text-align:center;vertical-align:middle;font-size:18px;">&#128100;</td>
-                <td style="padding-left:14px;">
-                  <div style="font-size:14px;font-weight:600;color:#1c1c1e;">Hoàn thiện hồ sơ</div>
-                  <div style="font-size:13px;color:#6b6b76;">Thêm ảnh đại diện và thông tin cá nhân</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;">
-            <table cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td style="width:36px;height:36px;background:#f0f0fa;border-radius:10px;text-align:center;vertical-align:middle;font-size:18px;">&#127942;</td>
-                <td style="padding-left:14px;">
-                  <div style="font-size:14px;font-weight:600;color:#1c1c1e;">Nhận chứng chỉ</div>
-                  <div style="font-size:13px;color:#6b6b76;">Hoàn thành khóa học để nhận chứng chỉ</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
+        ${_stepRow('&#128218;', 'Khám phá khóa học', 'Tìm khóa học phù hợp với mục tiêu của bạn')}
+        ${_stepRow('&#128100;', 'Hoàn thiện hồ sơ', 'Thêm ảnh đại diện và thông tin cá nhân')}
+        ${_stepRow('&#127942;', 'Nhận chứng chỉ', 'Hoàn thành khóa học để được cấp chứng chỉ')}
       </table>
 
-      <div class="btn-wrapper">
-        <a href="${data.loginUrl}" class="btn-primary" target="_blank">
-          &#128640;&nbsp; Bắt đầu học ngay
-        </a>
-      </div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:4px 0 8px;">
+        <a href="${data.loginUrl}" class="cta-btn" style="${btn}" target="_blank">Bắt đầu học ngay</a>
+      </td></tr></table>
     `,
   })
 }
@@ -131,39 +193,40 @@ export function courseCompletedTemplate(data: CourseCompletedData): string {
   return baseEmailLayout({
     preheader: `Chúc mừng! Bạn đã hoàn thành khóa học "${data.courseName}"`,
     body: `
-      <div style="text-align:center;margin-bottom:24px;">
-        <div style="font-size:56px;line-height:1;">&#127941;</div>
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:48px;line-height:1;">&#127941;</div>
       </div>
 
-      <p class="greeting" style="text-align:center;">Xuất sắc, ${data.firstName}!</p>
-      <p class="subtitle" style="text-align:center;">Bạn đã hoàn thành khóa học thành công.</p>
+      <p style="${heading}text-align:center;">Xuất sắc, ${data.firstName}!</p>
+      <p style="${sub}text-align:center;">Bạn đ&atilde; ho&agrave;n th&agrave;nh kh&oacute;a học th&agrave;nh c&ocirc;ng.</p>
 
-      <div class="highlight-card">
-        <div style="font-size:13px;color:#6b6b76;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Khóa học</div>
-        <div style="font-size:18px;font-weight:700;color:#1c1c1e;margin-bottom:16px;">${data.courseName}</div>
-        <div style="display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:13px;font-weight:600;padding:6px 16px;border-radius:20px;">
-          &#10003; Hoàn thành — ${data.completionDate}
+      <div style="${highlightCard}">
+        <div style="font-size:12px;color:${C.mutedFg};text-transform:uppercase;letter-spacing:0.08em;font-weight:500;margin-bottom:8px;">Kh&oacute;a học</div>
+        <div style="font-size:17px;font-weight:600;color:${C.fg};margin-bottom:14px;letter-spacing:-0.01em;">${data.courseName}</div>
+        <div style="${badge('#e8f5e9', '#16a34a')}">
+          &#10003;&ensp;Ho&agrave;n th&agrave;nh &mdash; ${data.completionDate}
         </div>
       </div>
 
-      <p class="text-body">
-        Chứng chỉ của bạn đã được cấp tự động. Bạn có thể xem, tải về, hoặc chia sẻ chứng chỉ bất cứ lúc nào.
+      <p style="${body}">
+        Chứng chỉ của bạn đ&atilde; được cấp tự động. Bạn c&oacute; thể xem, tải về, hoặc chia sẻ chứng chỉ bất cứ l&uacute;c n&agrave;o.
       </p>
 
-      <div class="info-box">
-        <p><strong>Mã chứng chỉ:</strong> <code style="background:#e5e5ea;padding:2px 8px;border-radius:4px;font-size:13px;font-family:monospace;color:#5b5bd6;">${data.certificateCode}</code></p>
+      <div style="${infoBox}">
+        <p style="${infoText}">
+          <strong>M&atilde; chứng chỉ:</strong>&ensp;
+          <code style="background:${C.accent};padding:3px 10px;border-radius:6px;font-size:13px;font-family:'Geist Mono',ui-monospace,monospace;color:${C.primary};letter-spacing:0.02em;">${data.certificateCode}</code>
+        </p>
       </div>
 
-      <div class="btn-wrapper">
-        <a href="${data.certificateUrl}" class="btn-primary" target="_blank">
-          &#128196;&nbsp; Xem chứng chỉ
-        </a>
-      </div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:24px 0 28px;">
+        <a href="${data.certificateUrl}" class="cta-btn" style="${btn}" target="_blank">Xem chứng chỉ</a>
+      </td></tr></table>
 
-      <div class="divider"></div>
+      <hr style="${divider}" />
 
-      <p class="text-muted" style="text-align:center;">
-        Tiếp tục hành trình học tập? <a href="${data.courseUrl}" style="color:#5b5bd6;">Khám phá thêm khóa học</a>
+      <p style="${muted}text-align:center;">
+        Tiếp tục h&agrave;nh tr&igrave;nh học tập?&ensp;<a href="${data.courseUrl}" style="color:${C.primary};text-decoration:none;font-weight:500;">Kh&aacute;m ph&aacute; th&ecirc;m kh&oacute;a học</a>
       </p>
     `,
   })
@@ -184,38 +247,44 @@ export function newCourseTemplate(data: NewCourseData): string {
   return baseEmailLayout({
     preheader: `Khóa học mới: "${data.courseName}" đã có trên EAce Learning`,
     body: `
-      <p class="greeting">Xin chào ${data.firstName},</p>
-      <p class="subtitle">Có một khóa học mới vừa được đăng tải mà bạn có thể sẽ quan tâm!</p>
+      <p style="${heading}">Xin ch&agrave;o ${data.firstName},</p>
+      <p style="${sub}">C&oacute; kh&oacute;a học mới vừa được đăng tải m&agrave; bạn c&oacute; thể quan t&acirc;m.</p>
 
-      <div style="background:#ffffff;border:1px solid #e8e8f0;border-radius:12px;overflow:hidden;margin:24px 0;">
-        <div style="background:linear-gradient(135deg, #5b5bd6 0%, #7c7ce0 100%);padding:24px;text-align:center;">
-          <div style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Khóa học mới</div>
-          <div style="font-size:20px;font-weight:700;color:#ffffff;">${data.courseName}</div>
-        </div>
-        <div style="padding:20px 24px;">
-          <table width="100%" cellpadding="0" cellspacing="0" border="0">
-            <tr>
-              <td style="padding:8px 0;">
-                <span style="font-size:13px;color:#6b6b76;">Giảng viên:</span>
-                <span style="font-size:14px;font-weight:600;color:#1c1c1e;float:right;">${data.instructorName}</span>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:8px 0;border-top:1px solid #f0f0f2;">
-                <span style="font-size:13px;color:#6b6b76;">Cấp độ:</span>
-                <span style="font-size:14px;font-weight:600;color:#1c1c1e;float:right;">${data.courseLevel}</span>
-              </td>
-            </tr>
-          </table>
-          <div style="margin-top:12px;font-size:14px;color:#3a3a42;line-height:1.55;">${data.courseDescription}</div>
-        </div>
-      </div>
+      <!-- Course card — rounded-xl (14px), ring-1 -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0;border-radius:14px;border:1px solid ${C.border};overflow:hidden;">
+        <!-- Header band — bg-primary -->
+        <tr>
+          <td style="background:${C.primary};padding:20px 24px;text-align:center;">
+            <div style="font-size:11px;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.1em;font-weight:500;margin-bottom:6px;">Kh&oacute;a học mới</div>
+            <div style="font-size:18px;font-weight:600;color:${C.primaryFg};letter-spacing:-0.01em;">${data.courseName}</div>
+          </td>
+        </tr>
+        <!-- Details — bg-card -->
+        <tr>
+          <td style="background:${C.card};padding:18px 24px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding:6px 0;font-size:13px;color:${C.mutedFg};">Giảng vi&ecirc;n</td>
+                <td style="padding:6px 0;font-size:14px;font-weight:500;color:${C.fg};text-align:right;">${data.instructorName}</td>
+              </tr>
+              <tr>
+                <td colspan="2" style="height:1px;background:${C.accent};font-size:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:6px 0;font-size:13px;color:${C.mutedFg};">Cấp độ</td>
+                <td style="padding:6px 0;text-align:right;">
+                  <span style="${badge(C.secondary, C.primary)}">${data.courseLevel}</span>
+                </td>
+              </tr>
+            </table>
+            <p style="font-size:13px;color:${C.mutedFg};line-height:1.55;margin:12px 0 0;">${data.courseDescription}</p>
+          </td>
+        </tr>
+      </table>
 
-      <div class="btn-wrapper">
-        <a href="${data.courseUrl}" class="btn-primary" target="_blank">
-          &#128214;&nbsp; Xem khóa học
-        </a>
-      </div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:8px 0 4px;">
+        <a href="${data.courseUrl}" class="cta-btn" style="${btn}" target="_blank">Xem kh&oacute;a học</a>
+      </td></tr></table>
     `,
   })
 }
@@ -234,39 +303,56 @@ export function enrollmentConfirmTemplate(data: EnrollmentConfirmData): string {
   return baseEmailLayout({
     preheader: `Bạn đã đăng ký thành công khóa học "${data.courseName}"`,
     body: `
-      <p class="greeting">Tuyệt vời, ${data.firstName}! &#128079;</p>
-      <p class="subtitle">Bạn đã đăng ký khóa học thành công.</p>
+      <p style="${heading}">Tuyệt vời, ${data.firstName}!</p>
+      <p style="${sub}">Bạn đ&atilde; đăng k&yacute; kh&oacute;a học th&agrave;nh c&ocirc;ng.</p>
 
-      <div class="highlight-card">
-        <div style="font-size:18px;font-weight:700;color:#1c1c1e;margin-bottom:16px;">${data.courseName}</div>
-        <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:280px;margin:0 auto;">
+      <div style="${highlightCard}">
+        <div style="font-size:17px;font-weight:600;color:${C.fg};margin-bottom:18px;letter-spacing:-0.01em;">${data.courseName}</div>
+        <table cellpadding="0" cellspacing="0" border="0" align="center">
           <tr>
-            <td style="text-align:center;padding:8px;">
-              <div style="font-size:24px;font-weight:700;color:#5b5bd6;">${data.totalLessons}</div>
-              <div style="font-size:12px;color:#6b6b76;">Bài học</div>
+            <td style="text-align:center;padding:0 20px;">
+              <div style="font-size:24px;font-weight:600;color:${C.primary};">${data.totalLessons}</div>
+              <div style="font-size:12px;color:${C.mutedFg};margin-top:2px;">B&agrave;i học</div>
             </td>
-            <td style="width:1px;background:#e5e5ea;"></td>
-            <td style="text-align:center;padding:8px;">
-              <div style="font-size:24px;font-weight:700;color:#5b5bd6;">0%</div>
-              <div style="font-size:12px;color:#6b6b76;">Tiến độ</div>
+            <td style="width:1px;height:32px;background:${C.border};font-size:0;"></td>
+            <td style="text-align:center;padding:0 20px;">
+              <div style="font-size:24px;font-weight:600;color:${C.primary};">0%</div>
+              <div style="font-size:12px;color:${C.mutedFg};margin-top:2px;">Tiến độ</div>
             </td>
           </tr>
         </table>
       </div>
 
-      <div class="info-box">
-        <p>&#128188; <strong>Giảng viên:</strong> ${data.instructorName}</p>
+      <div style="${infoBox}">
+        <p style="${infoText}"><strong>Giảng vi&ecirc;n:</strong>&ensp;${data.instructorName}</p>
       </div>
 
-      <p class="text-body">
-        Hãy bắt đầu ngay bài học đầu tiên để xây dựng nền tảng vững chắc. Bạn có thể học bất cứ lúc nào, ở bất cứ đâu!
+      <p style="${body}">
+        H&atilde;y bắt đầu ngay b&agrave;i học đầu ti&ecirc;n để x&acirc;y dựng nền tảng vững chắc. Bạn c&oacute; thể học bất cứ l&uacute;c n&agrave;o, ở bất cứ đ&acirc;u.
       </p>
 
-      <div class="btn-wrapper">
-        <a href="${data.courseUrl}" class="btn-primary" target="_blank">
-          &#9654;&#65039;&nbsp; Bắt đầu học
-        </a>
-      </div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:8px 0 4px;">
+        <a href="${data.courseUrl}" class="cta-btn" style="${btn}" target="_blank">Bắt đầu học</a>
+      </td></tr></table>
     `,
   })
+}
+
+// ─── Private helpers ────────────────────────────────────────────────────────
+
+function _stepRow(icon: string, title: string, desc: string): string {
+  return `
+    <tr>
+      <td style="padding:8px 0;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%">
+          <tr>
+            <td class="step-icon" style="${stepIcon}">${icon}</td>
+            <td style="padding-left:14px;">
+              <p style="${stepTitle}">${title}</p>
+              <p style="${stepDesc}">${desc}</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>`
 }
