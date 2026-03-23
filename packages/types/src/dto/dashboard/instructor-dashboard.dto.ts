@@ -20,4 +20,8 @@ export interface IInstructorDashboardResponseDto {
     userName: string
     createdAt: Date
   }[]
+  enrollmentTrend: {
+    date: string
+    count: number
+  }[]
 }
