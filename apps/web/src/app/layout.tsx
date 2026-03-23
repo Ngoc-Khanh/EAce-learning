@@ -1,9 +1,9 @@
+import { Providers } from '@/src/components/providers'
 import { cn } from '@workspace/ui/lib/utils'
 import { Metadata } from 'next'
 import { getLocale } from 'next-intl/server'
 import { PublicEnvScript } from 'next-runtime-env'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Providers } from '@/src/components/providers'
+import { Bricolage_Grotesque, Geist_Mono } from 'next/font/google'
 
 import '@workspace/ui/globals.css'
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   manifest: `/manifest.json`,
 }
 
-const fontSans = Geist({
+const fontSans = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-sans',
 })

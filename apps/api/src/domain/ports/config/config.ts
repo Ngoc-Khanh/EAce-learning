@@ -9,6 +9,9 @@ export interface IConfig {
   redis: {
     default: string
   }
+  cloudinary: {
+    default: string
+  }
   jwt: {
     secret: string
     expiresIn: number

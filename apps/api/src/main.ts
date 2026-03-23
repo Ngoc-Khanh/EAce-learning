@@ -1,12 +1,14 @@
 import { IAppContext } from '@eace-learning/lib.common/modules'
+import multipart from '@fastify/multipart'
 import { NestFactory } from '@nestjs/core'
 import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
+
 import { AppModule } from './app.module'
 import { IConfig } from './domain/ports/config'
-import { SocketIoAdapter } from './infrastructure/adapter/socket-io.adapter'
+import { SocketIoAdapter } from './infrastructure/adapter'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
@@ -15,11 +17,22 @@ async function bootstrap() {
     { bufferLogs: true }
   )
 
+  // Register plugins
+  const fastifyInstance = app.getHttpAdapter().getInstance()
+  await fastifyInstance.register(multipart as any, {
+    limits: {
+      fileSize: 500 * 1024 * 1024, // 500MB cho video
+    },
+  })
+
+  // App context
   const appContext = app.get<IAppContext>(IAppContext)
   appContext.setApp(app)
 
+  // Config
   const config = app.get<IConfig>(IConfig)
 
+  // CORS
   const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:3000')
     .split(',')
     .map((o) => o.trim())
@@ -31,8 +44,10 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 
+  // WebSocket
   app.useWebSocketAdapter(new SocketIoAdapter(app))
 
+  // Graceful shutdown
   app.enableShutdownHooks()
 
   await app.listen(config.port, '0.0.0.0')

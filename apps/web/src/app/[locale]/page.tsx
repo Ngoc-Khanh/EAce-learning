@@ -33,7 +33,7 @@ export default async function Home() {
           scale={1.5}
           brightness={1}
           color1="#f7f7f7"
-          color2="#e100ff"
+          color2="#a0a0a0"
           noiseFrequency={2.5}
           noiseAmplitude={1}
           bandHeight={0.5}

@@ -15,6 +15,7 @@ import { EntityModule } from './entity/entity.module'
 import { NotificationModule } from './notification/notification.module'
 import { PersistenceModule } from './persistence/persistence.module'
 import { RepositoryModule } from './repository/repository.module'
+import { UploadModule } from './upload/upload.module'
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { RepositoryModule } from './repository/repository.module'
     EntityModule,
     PersistenceModule,
     RepositoryModule,
+    UploadModule,
     NotificationModule,
     EmailModule,
     ShellModule.forRoot(true),

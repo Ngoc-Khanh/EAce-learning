@@ -12,6 +12,7 @@ import { QuizModule } from './quiz/quiz.module'
 import { ReviewModule } from './review/review.module'
 import { SampleModule } from './sample/sample.module'
 import { SectionModule } from './section/section.module'
+import { UploadModule } from './upload/upload.module'
 import { UserModule } from './user/user.module'
 
 @Module({
@@ -30,6 +31,7 @@ import { UserModule } from './user/user.module'
     DashboardModule,
     NotificationModule,
     CertificateModule,
+    UploadModule,
   ],
 })
 export class ApiModule {}

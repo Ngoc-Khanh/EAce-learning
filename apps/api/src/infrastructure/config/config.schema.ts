@@ -4,6 +4,7 @@ interface IConfigSchema {
   PORT: number
   DATABASE_URI: string
   REDIS_URI: string
+  CLOUDINARY_URI: string
   DOCUMENT_STORE_URI: string
   JWT_SECRET: string
   JWT_EXPIRES_IN: number
@@ -21,6 +22,9 @@ export const ConfigSchema = Joi.object<IConfigSchema>({
     .required(),
   REDIS_URI: Joi.string()
     .uri({ scheme: ['redis'] })
+    .required(),
+  CLOUDINARY_URI: Joi.string()
+    .uri({ scheme: ['cloudinary'] })
     .required(),
   DOCUMENT_STORE_URI: Joi.string().uri().required(),
   JWT_SECRET: Joi.string().min(32).required(),

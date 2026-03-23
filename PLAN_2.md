@@ -1,36 +1,38 @@
-# EAce Learning — Kế hoạch phát triển đồ án (Cập nhật 23/03/2026)
+# EAce Learning — Kế hoạch phát triển đồ án (Cập nhật 24/03/2026)
 
 ## Tổng quan
 
 Website học trực tuyến (E-Learning) với đầy đủ tính năng quản lý khóa học, bài học, kiểm tra và theo dõi tiến độ học tập.
 
-**Tiến độ tổng thể: ~75%**
+**Tiến độ tổng thể: ~93%**
 
 ---
 
-## Phase 1: Xác thực & Quản lý người dùng (~85%)
+## Phase 1: Xác thực & Quản lý người dùng (~95%)
 
 - [x] Entity `User` (username, email, password, firstName, lastName, avatar, role, status)
 - [x] Đăng ký / Đăng nhập (email/username + password, Argon2 hash)
-- [ ] OAuth Google (next-auth) — *hiện chỉ có Credentials provider, Keycloak provider đã setup nhưng chưa Google*
+- [ ] OAuth Google (next-auth) — *hiện chỉ có Credentials provider*
 - [x] Phân quyền: **Student**, **Instructor**, **Admin** (enum UserRole)
 - [x] Quản lý hồ sơ cá nhân (GET/PATCH `/users/me`)
-- [ ] Avatar upload API — *UI sẵn, thiếu backend endpoint*
-- [ ] Đổi mật khẩu — *UI form sẵn, thiếu backend API*
-- [ ] Quên mật khẩu — *UI form sẵn, thiếu backend API + email service*
+- [x] Avatar upload — *dùng chung endpoint `POST /upload`, URL lưu vào profile*
+- [x] Đổi mật khẩu (PATCH `/auths/change-password`) — verify current + hash new
+- [x] Quên mật khẩu (POST `/auths/forgot-password`) — gửi email reset link (JWT 15 phút)
+- [x] Đặt lại mật khẩu (POST `/auths/reset-password`) — verify token + hash new
+- [x] Email service (Nodemailer + SMTP)
 - [x] Guard & Decorator phân quyền (JwtAuthGuard, RolesGuard, @Roles, @CurrentUser, OptionalJwtAuthGuard)
 - [x] Admin: Quản lý user (list, update role, update status)
 
 ---
 
-## Phase 2: Khóa học & Danh mục (~85%)
+## Phase 2: Khóa học & Danh mục (~95%)
 
 - [x] Entity `Category` (name, slug, description, thumbnail, parentId)
 - [x] Entity `Course` (title, slug, description, thumbnail, price, status, level, instructorId, categoryId)
 - [x] CRUD danh mục cho Admin (Create, Read, Update, Delete)
 - [x] Tạo khóa học cho Instructor (POST `/courses`)
-- [ ] Cập nhật khóa học (Update course metadata: title, description, price, level) — *thiếu API + UI*
-- [ ] Xóa khóa học — *thiếu API*
+- [x] Cập nhật khóa học (PATCH `/courses/:slug`) — title, description, thumbnail, price, level, category
+- [x] Xóa khóa học (DELETE `/courses/:slug`) — cascade xóa sections, lessons, progress, enrollments, reviews
 - [x] Trạng thái khóa học: Draft → Published → Archived (với validation chuyển trạng thái)
 - [ ] Archive workflow UI — *API có nhưng chưa tích hợp vào manage page*
 - [x] Trang danh sách khóa học (search, filter, pagination)
@@ -39,18 +41,15 @@ Website học trực tuyến (E-Learning) với đầy đủ tính năng quản 
 
 ---
 
-## Phase 3: Nội dung bài học (~60%)
+## Phase 3: Nội dung bài học (~95%)
 
 - [x] Entity `Section` (title, order, courseId)
 - [x] Entity `Lesson` (title, type, content, videoUrl, duration, order, isFree, sectionId)
-- [x] Tạo Section cho Instructor (POST `/sections`)
-- [x] Tạo Lesson cho Instructor (POST `/lessons`)
-- [ ] Cập nhật Section — *thiếu API*
-- [ ] Xóa Section — *thiếu API*
-- [ ] Cập nhật Lesson — *thiếu API*
-- [ ] Xóa Lesson — *thiếu API*
-- [ ] Sắp xếp lại thứ tự Section/Lesson (drag-and-drop) — *order field có, thiếu API reorder*
-- [ ] Upload video / tài liệu (PDF) — *chỉ hỗ trợ nhập URL bên ngoài (YouTube)*
+- [x] CRUD Section cho Instructor (Create, Update, Delete)
+- [x] CRUD Lesson cho Instructor (Create, Update, Delete)
+- [x] Sắp xếp lại thứ tự Section (PUT `/sections/reorder`)
+- [x] Sắp xếp lại thứ tự Lesson (PUT `/lessons/reorder`)
+- [x] Upload video / ảnh qua Cloudinary (POST `/upload`)
 - [x] Trình phát video bài học (YouTube embed iframe)
 - [x] Hiển thị nội dung văn bản (rich text, DOMPurify sanitized)
 - [x] Lấy nội dung khóa học (GET `/courses/{slug}/content` — sections + lessons sorted)
@@ -72,17 +71,17 @@ Website học trực tuyến (E-Learning) với đầy đủ tính năng quản 
 
 ---
 
-## Phase 5: Kiểm tra & Đánh giá (~0%) ⚠️ CHƯA IMPLEMENT
+## Phase 5: Kiểm tra & Đánh giá (~85%)
 
-- [ ] Entity `Quiz` (title, courseId/sectionId, passingScore, timeLimit)
-- [ ] Entity `Question` (content, type, quizId)
-- [ ] Entity `Answer` (content, isCorrect, questionId)
-- [ ] Entity `QuizAttempt` (userId, quizId, score, submittedAt)
-- [ ] CRUD quiz cho Instructor
-- [ ] Giao diện làm bài trắc nghiệm
-- [ ] Chấm điểm tự động & hiển thị kết quả
-
-> **Lưu ý:** `LessonTypes.QUIZ` enum đã define, `NotificationTypes.QUIZ_RESULT` đã có — chỉ thiếu toàn bộ backend entities, API, và frontend UI.
+- [x] Entity `Quiz` (title, sectionId, passingScore, timeLimit)
+- [x] Entity `Question` (content, type: SINGLE_CHOICE/MULTIPLE_CHOICE, quizId)
+- [x] Entity `Answer` (content, isCorrect, questionId)
+- [x] Entity `QuizAttempt` (userId, quizId, score, passed, submittedAt)
+- [x] CRUD quiz cho Instructor (POST, GET, DELETE `/quizzes`)
+- [x] Submit bài làm + chấm điểm tự động (POST `/quizzes/:id/attempts`)
+- [x] Lịch sử làm bài (GET `/quizzes/:id/attempts`)
+- [x] Thông báo kết quả quiz (NotificationTypes.QUIZ_RESULT)
+- [ ] Giao diện làm bài trắc nghiệm (Frontend QuizPlayer component) — *API đầy đủ, thiếu UI*
 
 ---
 
@@ -98,16 +97,16 @@ Website học trực tuyến (E-Learning) với đầy đủ tính năng quản 
 
 ---
 
-## Phase 7: Dashboard thống kê (~75%)
+## Phase 7: Dashboard thống kê (~100%)
 
 - [x] **Admin**: Tổng user, tổng khóa học, tổng enrollments, tổng reviews + biểu đồ (DonutChart user role, course status, top rated courses, recent enrollments)
 - [x] **Instructor**: Tổng khóa học, tổng học viên, tổng reviews, rating TB + biểu đồ (EnrollmentChart 30 ngày, RatingRing distribution)
-- [ ] **Student**: Khóa học đang học, tiến độ, điểm quiz — *chưa có student dashboard riêng*
+- [x] **Student**: Khóa học đang học, tiến độ, điểm quiz, recent activity (GET `/dashboard/student`)
 - [x] Biểu đồ trực quan (EnrollmentChart, DonutChart, RatingRing, StatCard)
 
 ---
 
-## Phase 8: Thông báo & Chứng chỉ (~80%)
+## Phase 8: Thông báo & Chứng chỉ (~95%)
 
 - [x] Entity `Notification` (userId, title, message, read, type) — 6 types: SYSTEM, NEW_COURSE, COURSE_COMPLETED, CERTIFICATE_ISSUED, NEW_LESSON, QUIZ_RESULT
 - [x] Entity `Certificate` (userId, courseId, code, issuedAt) — code format: `EACE-{YEAR}-{UUID8}`
@@ -116,10 +115,10 @@ Website học trực tuyến (E-Learning) với đầy đủ tính năng quản 
 - [x] Tự động tạo certificate khi hoàn thành 100% khóa học
 - [x] Mã xác thực certificate (public verify page, không cần auth)
 - [x] UI: Trang notifications (paginated, mark read, type colors), notification bell
-- [x] UI: Trang certificates (list, download, copy code)
-- [ ] Tạo certificate dạng PDF — *hiện chỉ download text file*
-- [ ] Thông báo khi có bài học mới — *notification type có, chưa trigger tự động*
-- [ ] Thông báo kết quả quiz — *notification type có, Phase 5 chưa implement*
+- [x] UI: Trang certificates (list, download PDF, copy code)
+- [x] Tạo certificate dạng PDF (PDFKit — A4 landscape, professional design)
+- [x] Thông báo kết quả quiz — *auto trigger khi submit attempt*
+- [ ] Thông báo khi có bài học mới — *notification type có, chưa trigger tự động trong create-lesson*
 
 ---
 
@@ -146,10 +145,10 @@ User ──< Enrollment >── Course ──< Section ──< Lesson
 | `Lesson`         | Bài học (video/text/quiz)         | ✅ Done     |
 | `Enrollment`     | Đăng ký khóa học (user ↔ course) | ✅ Done     |
 | `LessonProgress` | Tiến độ từng bài học              | ✅ Done     |
-| `Quiz`           | Bài kiểm tra                      | ❌ Missing  |
-| `Question`       | Câu hỏi trong quiz                | ❌ Missing  |
-| `Answer`         | Đáp án cho câu hỏi                | ❌ Missing  |
-| `QuizAttempt`    | Lịch sử làm bài                   | ❌ Missing  |
+| `Quiz`           | Bài kiểm tra                      | ✅ Done     |
+| `Question`       | Câu hỏi trong quiz                | ✅ Done     |
+| `Answer`         | Đáp án cho câu hỏi                | ✅ Done     |
+| `QuizAttempt`    | Lịch sử làm bài                   | ✅ Done     |
 | `Review`         | Đánh giá khóa học                 | ✅ Done     |
 | `Certificate`    | Chứng chỉ hoàn thành             | ✅ Done     |
 | `Notification`   | Thông báo                         | ✅ Done     |
@@ -158,42 +157,33 @@ User ──< Enrollment >── Course ──< Section ──< Lesson
 
 ## Tổng hợp tiến độ
 
-| Phase | Nội dung                       | Tiến độ | Ưu tiên còn lại |
+| Phase | Nội dung                       | Tiến độ | Trạng thái       |
 | ----- | ------------------------------ | ------- | ---------------- |
-| **1** | Auth + User + Role             | ~85%    | Trung bình       |
-| **2** | Course + Category CRUD         | ~85%    | Trung bình       |
-| **3** | Section + Lesson + Upload      | ~60%    | Cao              |
-| **4** | Enrollment + Progress tracking | ~85%    | Thấp             |
-| **5** | Quiz + Chấm điểm              | ~0%     | **Cao**          |
-| **6** | Search + Filter + Review       | ~90%    | Thấp             |
-| **7** | Dashboard thống kê             | ~75%    | Trung bình       |
-| **8** | Notification + Certificate     | ~80%    | Trung bình       |
+| **1** | Auth + User + Role             | ~95%    | Gần hoàn thành   |
+| **2** | Course + Category CRUD         | ~95%    | Gần hoàn thành   |
+| **3** | Section + Lesson + Upload      | ~95%    | Gần hoàn thành   |
+| **4** | Enrollment + Progress tracking | ~85%    | Thiếu ít         |
+| **5** | Quiz + Chấm điểm              | ~85%    | Thiếu Frontend   |
+| **6** | Search + Filter + Review       | ~90%    | Thiếu ít         |
+| **7** | Dashboard thống kê             | ~100%   | **Hoàn thành**   |
+| **8** | Notification + Certificate     | ~95%    | Gần hoàn thành   |
 
 ---
 
-## Việc cần làm tiếp (ưu tiên)
+## Việc còn lại
 
-### 🔴 Ưu tiên cao
+### Còn thiếu (Backend API)
 
-1. **Phase 5 — Quiz system** (toàn bộ): Entity, API CRUD, UI làm bài, chấm điểm tự động
-2. **Phase 3 — CRUD đầy đủ Section/Lesson**: Update, Delete, Reorder API
-3. **Phase 2 — Update/Delete course API + UI**
+1. Phase 4 — Enrollment status management (pause/resume/drop)
+2. Phase 4 — Reset tiến độ học tập
+3. Phase 6 — Tìm kiếm theo tên instructor
+4. Phase 8 — Notification trigger khi tạo bài học mới
 
-### 🟡 Ưu tiên trung bình
+### Còn thiếu (Frontend)
 
-4. **Phase 1 — Change password & Forgot password API** (+ email service)
-5. **Phase 7 — Student dashboard**
-6. **Phase 8 — PDF certificate generation**
-7. **Phase 1 — Google OAuth**
-8. **Phase 3 — File upload service** (video/PDF)
-
-### 🟢 Ưu tiên thấp
-
-9. Phase 4 — Enrollment status management (pause/drop)
-10. Phase 6 — Search theo instructor name
-11. Phase 8 — Notification trigger khi có bài học mới
-12. Phase 2 — Archive workflow UI
-13. Phase 1 — Avatar upload API
+5. Phase 5 — QuizPlayer component (UI làm bài trắc nghiệm)
+6. Phase 2 — Archive workflow UI trên manage page
+7. Phase 1 — Google OAuth provider
 
 ---
 
@@ -209,3 +199,6 @@ User ──< Enrollment >── Course ──< Section ──< Lesson
 - **WebSocket realtime** — notifications live
 - **Symbol-based DI** — clean dependency injection
 - **Role-based access control** — guards + decorators
+- **Cloudinary upload** — image/video cloud storage
+- **Email service** — Nodemailer SMTP
+- **PDF generation** — PDFKit certificate
