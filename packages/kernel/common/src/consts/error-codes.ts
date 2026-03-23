@@ -29,6 +29,9 @@ export enum ErrorCodes {
 
   CERTIFICATE_NOT_FOUND = 0x4a_01,
 
+  QUIZ_NOT_FOUND = 0x5a_01,
+  QUIZ_ALREADY_ATTEMPTED = 0x5a_02,
+
   UNKNOWN_ERROR = 0xff_00,
   BAD_REQUEST = 0xff_01,
   SIGNATURE_MISMATCH = 0xff_02,

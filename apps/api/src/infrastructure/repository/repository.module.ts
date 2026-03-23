@@ -1,5 +1,6 @@
 import { Global, Module } from '@nestjs/common'
 import {
+  IAnswerRepository,
   ICategoryRepository,
   ICertificateRepository,
   ICourseRepository,
@@ -7,11 +8,15 @@ import {
   ILessonProgressRepository,
   ILessonRepository,
   INotificationRepository,
+  IQuestionRepository,
+  IQuizAttemptRepository,
+  IQuizRepository,
   IReviewRepository,
   ISampleRepository,
   ISectionRepository,
   IUserRepository,
 } from 'src/domain/ports/repositories'
+import { AnswerRepository } from './answer.repository'
 import { CategoryRepository } from './category.repository'
 import { CertificateRepository } from './certificate.repository'
 import { CourseRepository } from './course.repository'
@@ -19,6 +24,9 @@ import { EnrollmentRepository } from './enrollment.repositort'
 import { LessonProgressRepository } from './lesson-progress.repository'
 import { LessonRepository } from './lesson.repository'
 import { NotificationRepository } from './notification.repository'
+import { QuestionRepository } from './question.repository'
+import { QuizAttemptRepository } from './quiz-attempt.repository'
+import { QuizRepository } from './quiz.repository'
 import { ReviewRepository } from './review.repository'
 import { SampleRepository } from './sample.repository'
 import { SectionRepository } from './section.repository'
@@ -38,6 +46,10 @@ import { UserRepository } from './user.repository'
     { provide: IReviewRepository, useClass: ReviewRepository },
     { provide: INotificationRepository, useClass: NotificationRepository },
     { provide: ICertificateRepository, useClass: CertificateRepository },
+    { provide: IQuizRepository, useClass: QuizRepository },
+    { provide: IQuestionRepository, useClass: QuestionRepository },
+    { provide: IAnswerRepository, useClass: AnswerRepository },
+    { provide: IQuizAttemptRepository, useClass: QuizAttemptRepository },
   ],
   exports: [
     ISampleRepository,
@@ -51,6 +63,10 @@ import { UserRepository } from './user.repository'
     IReviewRepository,
     INotificationRepository,
     ICertificateRepository,
+    IQuizRepository,
+    IQuestionRepository,
+    IAnswerRepository,
+    IQuizAttemptRepository,
   ],
 })
 export class RepositoryModule {}
