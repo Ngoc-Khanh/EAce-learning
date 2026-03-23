@@ -18,9 +18,9 @@ import {
   COURSES_ROUTE,
   LOGIN_ROUTE,
   VERIFY_CERTIFICATE_ROUTE,
-} from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+} from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 
 interface Certificate {
   globalId: string
@@ -37,7 +37,7 @@ export default function CertificatesPage() {
   const t = useTranslations('certificate')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const token = (session?.user as any)?.accessToken
+  const token = session?.user?.accessToken
 
   const [certificates, setCertificates] = useState<Certificate[]>([])
   const [isLoading, setIsLoading] = useState(true)

@@ -18,9 +18,9 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { COURSE_DETAIL_ROUTE, LESSON_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+import { COURSE_DETAIL_ROUTE, LESSON_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 
 interface LessonDetail {
   globalId: string
@@ -73,7 +73,7 @@ export default function LessonPage() {
   const slug = params.slug as string
   const lessonId = params.lessonId as string
   const { data: session } = useSession()
-  const token = (session?.user as any)?.accessToken
+  const token = session?.user?.accessToken
 
   const [lesson, setLesson] = useState<LessonDetail | null>(null)
   const [sections, setSections] = useState<Section[]>([])

@@ -70,7 +70,11 @@
     "communityDesc": "Thảo luận với các thành viên nhóm, người đóng góp và nhà phát triển trên các kênh khác nhau.",
     "courseNotFound": "Không tìm thấy khoá học",
     "unenroll": "Huỷ đăng ký",
-    "cancel": "Huỷ"
+    "cancel": "Huỷ",
+    "price": "Giá",
+    "allPrice": "Tất cả",
+    "freeOnly": "Miễn phí",
+    "paidOnly": "Trả phí"
   },
   "dashboard": {
     "title": "Bảng điều khiển",

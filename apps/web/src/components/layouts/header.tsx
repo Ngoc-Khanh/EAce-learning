@@ -28,7 +28,7 @@ import { useTheme } from 'next-themes'
 import { usePathname as useNextPathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
-import { useSocketContext } from 'src/components/providers/socket'
+import { useSocketContext } from '@/src/components/providers/socket'
 import {
   CERTIFICATES_ROUTE,
   COURSES_ROUTE,
@@ -39,9 +39,9 @@ import {
   PROFILE_ROUTE,
   REGISTER_ROUTE,
   ROOT_ROUTE,
-} from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { type Locale, localeOptions } from 'src/lib/i18n/consts'
+} from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { type Locale, localeOptions } from '@/src/lib/i18n/consts'
 
 export function Header() {
   const t = useTranslations('layout')
@@ -112,7 +112,7 @@ export function Header() {
           )}
           {user &&
             ['admin', 'instructor'].includes(
-              ((user as any).role as string)?.toLowerCase()
+              user.role?.toLowerCase()
             ) && (
               <Link
                 href={DASHBOARD_ROUTE}

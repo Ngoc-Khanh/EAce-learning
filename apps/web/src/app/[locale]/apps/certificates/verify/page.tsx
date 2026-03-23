@@ -13,7 +13,7 @@ import { Input } from '@workspace/ui/components/input'
 import { Award, CheckCircle2, XCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { api } from 'src/lib/services/api'
+import { api } from '@/src/lib/services/api'
 
 interface VerifyResult {
   valid: boolean

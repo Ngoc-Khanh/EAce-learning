@@ -16,16 +16,16 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { DASHBOARD_ROUTE, LOGIN_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+import { DASHBOARD_ROUTE, LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 
 export default function CreateCategoryPage() {
   const t = useTranslations('dashboard')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const token = (session?.user as any)?.accessToken
-  const role = ((session?.user as any)?.role as string)?.toLowerCase()
+  const token = session?.user?.accessToken
+  const role = session?.user?.role?.toLowerCase()
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {

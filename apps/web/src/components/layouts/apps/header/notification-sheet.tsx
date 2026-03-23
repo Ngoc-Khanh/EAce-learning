@@ -46,7 +46,7 @@ function NotificationItem({
   notification: Notification
   onRead: (globalId: string) => void
 }) {
-  const config = typeConfig[notification.type] || typeConfig.SYSTEM
+  const config = typeConfig[notification.type] ?? typeConfig.SYSTEM!
   const Icon = config.icon
 
   const timeAgo = getTimeAgo(notification.createdAt)

@@ -1,29 +1,34 @@
 'use client'
 
+import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
+import type {
+  IAdminDashboardResponseDto,
+  IInstructorDashboardResponseDto,
+} from '@/src/types/models'
+import { UserRole } from '@/src/types/models'
+import {
+  DASHBOARD_CREATE_CATEGORY_ROUTE,
+  DASHBOARD_CREATE_COURSE_ROUTE,
+} from '@/src/lib/consts/routes'
 import { Button } from '@workspace/ui/components/button'
 import { Plus } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import {
-  DASHBOARD_CREATE_CATEGORY_ROUTE,
-  DASHBOARD_CREATE_COURSE_ROUTE,
-  LOGIN_ROUTE,
-} from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
 import { DashboardContent } from './_components/dashboard-content'
 
 export default function DashboardPage() {
   const t = useTranslations('dashboard')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const token = (session?.user as any)?.accessToken
-  const role = ((session?.user as any)?.role as string)?.toLowerCase()
+  const token = session?.user?.accessToken
+  const role = session?.user?.role?.toLowerCase()
 
-  const [adminData, setAdminData] = useState<any>(null)
-  const [instructorData, setInstructorData] = useState<any>(null)
+  const [adminData, setAdminData] = useState<IAdminDashboardResponseDto | null>(null)
+  const [instructorData, setInstructorData] = useState<IInstructorDashboardResponseDto | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -36,16 +41,16 @@ export default function DashboardPage() {
     const fetchDashboard = async () => {
       setIsLoading(true)
       try {
-        if (role === 'admin') {
+        if (role === UserRole.ADMIN.toLowerCase()) {
           const [adminRes, instrRes] = await Promise.all([
-            api.get<any>('/eace-learning/dashboard/admin', { token }),
-            api.get<any>('/eace-learning/dashboard/instructor', { token }),
+            api.get<IAdminDashboardResponseDto>('/eace-learning/dashboard/admin', { token }),
+            api.get<IInstructorDashboardResponseDto>('/eace-learning/dashboard/instructor', { token }),
           ])
           if (adminRes.success && adminRes.data) setAdminData(adminRes.data)
           if (instrRes.success && instrRes.data)
             setInstructorData(instrRes.data)
-        } else if (role === 'instructor') {
-          const res = await api.get<any>(
+        } else if (role === UserRole.INSTRUCTOR.toLowerCase()) {
+          const res = await api.get<IInstructorDashboardResponseDto>(
             '/eace-learning/dashboard/instructor',
             { token }
           )
@@ -61,11 +66,11 @@ export default function DashboardPage() {
   if (isLoading)
     return <p className="p-8 text-muted-foreground">{t('title')}...</p>
 
-  if (role !== 'admin' && role !== 'instructor') {
+  if (role !== UserRole.ADMIN.toLowerCase() && role !== UserRole.INSTRUCTOR.toLowerCase()) {
     return (
       <div className="flex items-center justify-center py-16">
         <p className="text-muted-foreground">
-          You do not have permission to view this page.
+          {t('noPermission', { defaultValue: 'You do not have permission to view this page.' })}
         </p>
       </div>
     )
@@ -76,7 +81,7 @@ export default function DashboardPage() {
       <div className="mb-8 flex items-center justify-between">
         <h1 className="text-3xl font-bold">{t('title')}</h1>
         <div className="flex gap-2">
-          {role === 'admin' && (
+          {role === UserRole.ADMIN.toLowerCase() && (
             <Button asChild variant="outline" size="sm">
               <Link href={DASHBOARD_CREATE_CATEGORY_ROUTE}>
                 <Plus className="mr-1 size-4" />

@@ -10,23 +10,11 @@ import {
 import { cn } from '@workspace/ui/lib/utils'
 import { BookOpen, ExternalLink, MoreHorizontal, Trash2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Link } from 'src/lib/i18n'
-
-export type Course = {
-  globalId: string
-  title: string
-  slug: string
-  thumbnail: string | null
-  progress: number
-  totalLessons: number
-  completedLessons: number
-  enrolledAt: string
-  description?: string | null
-  category?: { name: string; slug: string }
-}
+import type { MyCourse } from '@/src/types/models'
+import { Link } from '@/src/lib/i18n'
 
 type CourseCardProps = {
-  course: Course
+  course: MyCourse
 }
 
 const getProgressColor = (progress: number) => {
@@ -71,7 +59,7 @@ const CourseCard = ({ course }: CourseCardProps) => {
           </div>
           <div className="mt-0.5 flex items-center gap-1 text-[10px] leading-4 font-medium text-text-tertiary">
             <span className="truncate">
-              {course.completedLessons}/{course.totalLessons} bài học
+              {course.completedLessons}/{course.totalLessons} {t('lessons')}
             </span>
             <span className="text-text-quaternary">·</span>
             <span className="truncate">

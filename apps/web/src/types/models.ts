@@ -1,0 +1,84 @@
+// Re-export enums from shared types package
+export {
+  CourseLevels,
+  CourseStatuses,
+  NotificationTypes,
+  UserRole,
+  UserStatuses,
+} from '@eace-learning/lib.types'
+
+// Re-export DTOs that can be used directly for API calls
+export type {
+  IAdminDashboardResponseDto,
+  ICreateCourseBodyDto,
+  ICreateCourseResponseDto,
+  ICreateReviewBodyDto,
+  IEnrollCourseBodyDto,
+  IGetCourseContentResponseDto,
+  IGetMyCoursesResponseDto,
+  IInstructorDashboardResponseDto,
+  IUpdateProfileParamsDto,
+  IUpdateProfileResponseDto,
+} from '@eace-learning/lib.types'
+
+// ---------------------------------------------------------------------------
+// Frontend-specific types (adapted from shared types for JSON serialization)
+// ---------------------------------------------------------------------------
+
+/** Category subset used across components (explore, my-courses, filters) */
+export type Category = {
+  globalId: string
+  name: string
+  slug: string
+}
+
+/** Course in public explore listing */
+export type ExploreCourse = {
+  globalId: string
+  title: string
+  slug: string
+  description: string | null
+  thumbnail: string | null
+  price: number
+  level: string
+  status: string
+  category: { name: string; slug: string }
+  instructor: { firstName: string; lastName: string }
+}
+
+/** User's enrolled course */
+export type MyCourse = {
+  globalId: string
+  title: string
+  slug: string
+  thumbnail: string | null
+  progress: number
+  totalLessons: number
+  completedLessons: number
+  enrolledAt: string
+  description?: string | null
+  category?: { name: string; slug: string }
+}
+
+/** Notification item (JSON-serialized dates) */
+export type Notification = {
+  globalId: string
+  title: string
+  message: string
+  type: string
+  read: boolean
+  readAt: string | null
+  createdAt: string
+}
+
+/** User profile */
+export type UserProfile = {
+  globalId: string
+  username: string
+  email: string
+  firstName: string
+  lastName: string
+  avatar: string | null
+  role: string
+  status: string
+}

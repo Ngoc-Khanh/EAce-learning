@@ -13,9 +13,9 @@ import {
 } from 'lucide-react'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { LESSON_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+import { LESSON_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 
 interface CourseDetail {
   globalId: string

@@ -1,5 +1,6 @@
 'use client'
 
+import type { Category } from '@/src/types/models'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -10,12 +11,7 @@ import {
 } from '@workspace/ui/components/dropdown-menu'
 import { cn } from '@workspace/ui/lib/utils'
 import { ChevronDown, Tag, X } from 'lucide-react'
-
-type Category = {
-  globalId: string
-  name: string
-  slug: string
-}
+import { useTranslations } from 'next-intl'
 
 type CategoryFilterProps = {
   value: string[]
@@ -28,6 +24,8 @@ const CategoryFilter = ({
   onChange,
   categories,
 }: CategoryFilterProps) => {
+  const t = useTranslations('courses')
+
   const toggle = (slug: string, checked: boolean) => {
     onChange(checked ? [...value, slug] : value.filter((v) => v !== slug))
   }
@@ -48,7 +46,7 @@ const CategoryFilter = ({
         >
           <Tag className="size-3.5" />
           {value.length === 0 ? (
-            <span>Tất cả danh mục</span>
+            <span>{t('allCategories')}</span>
           ) : value.length === 1 ? (
             <span className="max-w-24 truncate">{selectedNames[0]}</span>
           ) : (
@@ -73,7 +71,7 @@ const CategoryFilter = ({
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-44" align="end">
-        <DropdownMenuLabel>Danh mục</DropdownMenuLabel>
+        <DropdownMenuLabel>{t('category')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {categories.map((cat) => (
           <DropdownMenuCheckboxItem
@@ -87,7 +85,7 @@ const CategoryFilter = ({
         ))}
         {categories.length === 0 && (
           <div className="px-2 py-3 text-center text-[13px] text-muted-foreground">
-            Không có danh mục
+            {t('noCategories', { defaultValue: 'No categories' })}
           </div>
         )}
       </DropdownMenuContent>

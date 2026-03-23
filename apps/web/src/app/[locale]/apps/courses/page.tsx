@@ -1,243 +1,196 @@
 'use client'
 
-import { Button } from '@workspace/ui/components/button'
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@workspace/ui/components/card'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@workspace/ui/components/select'
-import { Input } from '@workspace/ui/components/input'
-import { BookOpen, Search } from 'lucide-react'
+import { ExploreSidebar } from '@/src/components/layouts/apps/courses/explore-sidebar'
+import { COURSE_DETAIL_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { useExploreCoursesStore } from '@/src/stores/explore-courses'
+import { CourseLevels } from '@/src/types/models'
+import { cn } from '@workspace/ui/lib/utils'
+import { BookOpen, Loader2, Search, User } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
-import { COURSE_DETAIL_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+import { useEffect } from 'react'
 
-interface Course {
-  globalId: string
-  title: string
-  slug: string
-  thumbnail: string | null
-  price: number
-  level: string
-  status: string
-  category: { name: string; slug: string }
-  instructor: { firstName: string; lastName: string }
-}
-
-interface Category {
-  globalId: string
-  name: string
-  slug: string
-}
-
-interface CoursesData {
-  courses: Course[]
-  total: number
-  page: number
-  limit: number
+const levelConfig: Record<string, { bg: string; text: string; border: string; dot: string }> = {
+  [CourseLevels.BEGINNER]: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20', dot: 'bg-emerald-400' },
+  [CourseLevels.INTERMEDIATE]: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20', dot: 'bg-amber-400' },
+  [CourseLevels.ADVANCED]: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/20', dot: 'bg-rose-400' },
 }
 
 export default function CoursesPage() {
   const t = useTranslations('courses')
-  const [data, setData] = useState<CoursesData | null>(null)
-  const [categories, setCategories] = useState<Category[]>([])
-  const [search, setSearch] = useState('')
-  const [level, setLevel] = useState('')
-  const [categorySlug, setCategorySlug] = useState('')
-  const [page, setPage] = useState(1)
-  const [isLoading, setIsLoading] = useState(true)
+
+  const {
+    courses,
+    isLoading,
+    page,
+    totalPages,
+    search,
+    categorySlug,
+    level,
+    priceRange,
+    setSearch,
+    setPage,
+    fetchCourses,
+    fetchCategories,
+  } = useExploreCoursesStore()
 
   useEffect(() => {
-    api
-      .get<{ categories: Category[] }>('/eace-learning/categories')
-      .then((res) => {
-        if (res.success && res.data) setCategories(res.data.categories)
-      })
-  }, [])
+    fetchCategories()
+  }, [fetchCategories])
 
-  const fetchCourses = async () => {
-    setIsLoading(true)
-    try {
-      const params = new URLSearchParams()
-      params.set('page', page.toString())
-      params.set('limit', '12')
-      if (search) params.set('search', search)
-      if (level && level !== 'all') params.set('level', level)
-      if (categorySlug && categorySlug !== 'all')
-        params.set('categorySlug', categorySlug)
+  // Debounce search
+  useEffect(() => {
+    const timer = setTimeout(() => fetchCourses(), 500)
+    return () => clearTimeout(timer)
+  }, [search])
 
-      const res = await api.get<CoursesData>(`/eace-learning/courses?${params}`)
-      if (res.success && res.data) {
-        setData(res.data)
-      }
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
+  // Fetch on filter/page change
   useEffect(() => {
     fetchCourses()
-  }, [page, level, categorySlug])
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    setPage(1)
-    fetchCourses()
-  }
-
-  const totalPages = data ? Math.ceil(data.total / data.limit) : 0
+  }, [page, categorySlug, level])
 
   const formatPrice = (price: number) =>
-    price > 0
-      ? `${Math.round(price).toLocaleString('vi-VN')}đ`
-      : t('free')
+    price > 0 ? `${Math.round(price).toLocaleString('vi-VN')}đ` : t('free')
+
+  // Client-side price filter (API doesn't support it)
+  const filteredCourses = courses.filter((course) => {
+    if (priceRange === 'free') return course.price === 0
+    if (priceRange === 'paid') return course.price > 0
+    return true
+  })
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="mb-8 text-3xl font-bold">{t('title')}</h1>
-
-      {/* Filters */}
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row">
-        <form onSubmit={handleSearch} className="flex flex-1 gap-2">
-          <Input
-            placeholder={t('search')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <Button type="submit">
-            <Search className="mr-2 size-4" />
-            {t('searchBtn')}
-          </Button>
-        </form>
-        <Select
-          value={categorySlug}
-          onValueChange={(val) => {
-            setCategorySlug(val)
-            setPage(1)
-          }}
-        >
-          <SelectTrigger className="w-48">
-            <SelectValue placeholder={t('category')} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t('allCategories')}</SelectItem>
-            {categories.map((cat) => (
-              <SelectItem key={cat.globalId} value={cat.slug}>
-                {cat.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          value={level}
-          onValueChange={(val) => {
-            setLevel(val)
-            setPage(1)
-          }}
-        >
-          <SelectTrigger className="w-48">
-            <SelectValue placeholder={t('level')} />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t('allLevels')}</SelectItem>
-            <SelectItem value="beginner">{t('beginner')}</SelectItem>
-            <SelectItem value="intermediate">{t('intermediate')}</SelectItem>
-            <SelectItem value="advanced">{t('advanced')}</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
-      {/* Course Grid */}
-      {isLoading ? (
-        <p className="text-muted-foreground">{t('loading')}</p>
-      ) : (
-        <>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {data?.courses.map((course) => (
-              <Link
-                key={course.globalId}
-                href={COURSE_DETAIL_ROUTE(course.slug)}
-              >
-                <Card className="h-full transition-shadow hover:shadow-lg">
-                  <div className="aspect-video w-full overflow-hidden rounded-t-lg bg-muted">
-                    {course.thumbnail ? (
-                      <img
-                        src={course.thumbnail}
-                        alt={course.title}
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex size-full items-center justify-center text-muted-foreground">
-                        <BookOpen className="size-10" />
-                      </div>
-                    )}
-                  </div>
-                  <CardHeader className="pb-2">
-                    <div className="text-xs text-muted-foreground">
-                      {course.category.name}
-                    </div>
-                    <CardTitle className="line-clamp-2 text-lg">
-                      {course.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pb-2">
-                    <p className="text-sm text-muted-foreground">
-                      {course.instructor.firstName} {course.instructor.lastName}
-                    </p>
-                  </CardContent>
-                  <CardFooter className="flex items-center justify-between">
-                    <span className="font-bold text-primary">
-                      {formatPrice(course.price)}
-                    </span>
-                    <span className="rounded-full bg-muted px-2 py-1 text-xs capitalize">
-                      {t(course.level as any)}
-                    </span>
-                  </CardFooter>
-                </Card>
-              </Link>
-            ))}
+    <>
+      <ExploreSidebar />
+      <div className="relative flex min-w-0 shrink-0 grow flex-col overflow-y-auto bg-background">
+        {/* Header: search only (categories moved to sidebar) */}
+        <div className="sticky top-0 z-10 flex items-center justify-between bg-background px-8 pt-4 pb-2">
+          <h2 className="text-lg font-semibold text-foreground">
+            {t('title')}
+          </h2>
+          <div className="relative w-50 shrink-0">
+            <Search className="absolute top-1/2 left-2 size-4 -translate-y-1/2 text-text-tertiary" />
+            <input
+              className="w-full rounded-lg border border-transparent bg-input py-1.75 pr-3 pl-7 text-sm text-foreground outline-none placeholder:text-text-tertiary hover:border-border-hover focus:border-primary focus:shadow-xs"
+              placeholder={t('search')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
+        </div>
 
-          {totalPages > 1 && (
-            <div className="mt-8 flex items-center justify-center gap-2">
-              <Button
-                variant="outline"
-                disabled={page <= 1}
-                onClick={() => setPage(page - 1)}
-              >
-                {t('prev')}
-              </Button>
-              <span className="text-sm text-muted-foreground">
-                {t('page', { page, total: totalPages })}
-              </span>
-              <Button
-                variant="outline"
-                disabled={page >= totalPages}
-                onClick={() => setPage(page + 1)}
-              >
-                {t('next')}
-              </Button>
+        {/* Content */}
+        <div className="grow px-8 pt-2 pb-8">
+          {isLoading ? (
+            <div className="flex items-center justify-center py-16">
+              <Loader2 className="size-5 animate-spin text-muted-foreground" />
             </div>
-          )}
+          ) : filteredCourses.length === 0 ? (
+            <div className="flex flex-col items-center justify-center gap-3 py-16">
+              <BookOpen className="size-8 text-text-quaternary" />
+              <p className="text-sm text-text-tertiary">{t('noResults')}</p>
+            </div>
+          ) : (
+            <>
+              <nav className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                {filteredCourses.map((course) => (
+                  <Link
+                    key={course.globalId}
+                    href={COURSE_DETAIL_ROUTE(course.slug)}
+                    className="group relative col-span-1 flex cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-card pb-2 transition-all duration-200 hover:shadow-lg"
+                  >
+                    {/* Header: icon + title + category */}
+                    <div className="flex h-16.5 shrink-0 items-center gap-3 px-3.5 pt-3.5 pb-3">
+                      <div className="relative shrink-0">
+                        <div className="flex size-10 items-center justify-center overflow-hidden rounded-xl bg-secondary">
+                          {course.thumbnail ? (
+                            <img
+                              src={course.thumbnail}
+                              alt={course.title}
+                              className="size-full object-cover"
+                            />
+                          ) : (
+                            <BookOpen className="size-5 text-muted-foreground" />
+                          )}
+                        </div>
+                        {(() => {
+                          const lc = levelConfig[course.level]
+                          return (
+                            <span
+                              className={cn(
+                                'absolute -right-1 -bottom-1 flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[9px] leading-none font-semibold',
+                                lc
+                                  ? `${lc.bg} ${lc.text} ${lc.border}`
+                                  : 'border-border bg-card text-text-tertiary'
+                              )}
+                            >
+                              <span className={cn('size-1.5 rounded-full', lc?.dot || 'bg-text-tertiary')} />
+                              {t(course.level.toLowerCase() as 'beginner' | 'intermediate' | 'advanced')}
+                            </span>
+                          )
+                        })()}
+                      </div>
+                      <div className="w-0 grow">
+                        <div className="truncate text-sm leading-5 font-semibold text-foreground">
+                          {course.title}
+                        </div>
+                        <div className="text-[10px] leading-4.5 font-medium text-text-tertiary">
+                          {course.category.name}
+                        </div>
+                      </div>
+                    </div>
 
-          {data?.courses.length === 0 && (
-            <p className="py-12 text-center text-muted-foreground">
-              {t('noResults')}
-            </p>
+                    {/* Description */}
+                    <div className="h-22.5 px-3.5 text-xs leading-normal text-text-tertiary">
+                      <p className="line-clamp-4 group-hover:line-clamp-2">
+                        {course.description}
+                      </p>
+                    </div>
+
+                    {/* Hover overlay */}
+                    <div className="absolute right-0 bottom-0 left-0 hidden bg-linear-to-t from-card from-60% to-transparent p-3.5 pt-8 group-hover:flex">
+                      <div className="flex w-full items-center justify-between">
+                        <span className="flex items-center gap-1 text-xs text-text-tertiary">
+                          <User className="size-3" />
+                          {course.instructor.firstName}{' '}
+                          {course.instructor.lastName}
+                        </span>
+                        <span className="text-sm font-bold text-primary">
+                          {formatPrice(course.price)}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </nav>
+
+              {totalPages > 1 && (
+                <div className="mt-8 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage(page - 1)}
+                    className="h-8 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {t('prev')}
+                  </button>
+                  <span className="text-sm text-text-tertiary tabular-nums">
+                    {t('page', { page, total: totalPages })}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={page >= totalPages}
+                    onClick={() => setPage(page + 1)}
+                    className="h-8 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    {t('next')}
+                  </button>
+                </div>
+              )}
+            </>
           )}
-        </>
-      )}
-    </div>
+        </div>
+      </div>
+    </>
   )
 }

@@ -3,6 +3,12 @@
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
 import { DASHBOARD_MANAGE_COURSE_ROUTE } from '@/src/lib/consts/routes'
 import { useRouter } from '@/src/lib/i18n/routing'
+import { api } from '@/src/lib/services/api'
+import type {
+  Category,
+  ICreateCourseResponseDto,
+} from '@/src/types/models'
+import { CourseLevels } from '@/src/types/models'
 import { Button } from '@workspace/ui/components/button'
 import {
   Dialog,
@@ -26,15 +32,8 @@ import { GraduationCap, Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { api } from 'src/lib/services/api'
 
-interface Category {
-  globalId: string
-  name: string
-  slug: string
-}
-
-interface CreateCourseDialogProps {
+type CreateCourseDialogProps = {
   open: boolean
   onClose: () => void
   onSuccess?: () => void
@@ -55,7 +54,7 @@ const CreateCourseDialog = ({
   const [description, setDescription] = useState('')
   const [thumbnail, setThumbnail] = useState('')
   const [price, setPrice] = useState('0')
-  const [level, setLevel] = useState('')
+  const [level, setLevel] = useState<CourseLevels | ''>('')
   const [categoryGlobalId, setCategoryGlobalId] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -89,11 +88,7 @@ const CreateCourseDialog = ({
 
     setIsSubmitting(true)
     try {
-      const res = await api.post<{
-        globalId: string
-        title: string
-        slug: string
-      }>(
+      const res = await api.post<ICreateCourseResponseDto>(
         '/eace-learning/courses',
         {
           title,
@@ -148,7 +143,9 @@ const CreateCourseDialog = ({
               id="course-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ví dụ: Khóa học NestJS từ cơ bản đến nâng cao"
+              placeholder={t('courseTitlePlaceholder', {
+                defaultValue: 'e.g. NestJS Course from Basic to Advanced',
+              })}
               autoFocus
             />
           </div>
@@ -174,16 +171,16 @@ const CreateCourseDialog = ({
               <Label className="text-[13px]">
                 {t('courseLevel')} <span className="text-destructive">*</span>
               </Label>
-              <Select value={level} onValueChange={setLevel}>
+              <Select value={level} onValueChange={(v) => setLevel(v as CourseLevels)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('courseLevel')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="BEGINNER">{tc('beginner')}</SelectItem>
-                  <SelectItem value="INTERMEDIATE">
+                  <SelectItem value={CourseLevels.BEGINNER}>{tc('beginner')}</SelectItem>
+                  <SelectItem value={CourseLevels.INTERMEDIATE}>
                     {tc('intermediate')}
                   </SelectItem>
-                  <SelectItem value="ADVANCED">{tc('advanced')}</SelectItem>
+                  <SelectItem value={CourseLevels.ADVANCED}>{tc('advanced')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

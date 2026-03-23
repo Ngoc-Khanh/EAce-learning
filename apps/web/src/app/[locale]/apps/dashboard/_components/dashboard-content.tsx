@@ -1,5 +1,11 @@
 'use client'
 
+import { DASHBOARD_MANAGE_COURSE_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import type {
+  IAdminDashboardResponseDto,
+  IInstructorDashboardResponseDto,
+} from '@/src/types/models'
 import { Badge } from '@workspace/ui/components/badge'
 import {
   Card,
@@ -16,54 +22,6 @@ import {
 } from '@workspace/ui/components/tabs'
 import { BookOpen, GraduationCap, Settings, Star, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { DASHBOARD_MANAGE_COURSE_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-
-interface AdminDashboard {
-  totalUsers: number
-  totalCourses: number
-  totalEnrollments: number
-  totalReviews: number
-  usersByRole: { role: string; count: number }[]
-  coursesByStatus: { status: string; count: number }[]
-  recentEnrollments: {
-    globalId: string
-    userName: string
-    courseTitle: string
-    enrolledAt: string
-  }[]
-  topRatedCourses: {
-    globalId: string
-    title: string
-    slug: string
-    averageRating: number
-    totalReviews: number
-  }[]
-}
-
-interface InstructorDashboard {
-  totalCourses: number
-  totalStudents: number
-  totalReviews: number
-  averageRating: number
-  courses: {
-    globalId: string
-    title: string
-    slug: string
-    status: string
-    totalEnrollments: number
-    averageRating: number
-    totalReviews: number
-  }[]
-  recentReviews: {
-    globalId: string
-    rating: number
-    comment: string | null
-    courseTitle: string
-    userName: string
-    createdAt: string
-  }[]
-}
 
 function StatCard({
   title,
@@ -89,7 +47,7 @@ function StatCard({
   )
 }
 
-function AdminDashboardView({ data }: { data: AdminDashboard }) {
+function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
   const t = useTranslations('dashboard')
 
   return (
@@ -223,7 +181,7 @@ function AdminDashboardView({ data }: { data: AdminDashboard }) {
   )
 }
 
-function InstructorDashboardView({ data }: { data: InstructorDashboard }) {
+function InstructorDashboardView({ data }: { data: IInstructorDashboardResponseDto }) {
   const t = useTranslations('dashboard')
 
   return (
@@ -367,8 +325,8 @@ export function DashboardContent({
   instructorData,
 }: {
   role: string
-  adminData: AdminDashboard | null
-  instructorData: InstructorDashboard | null
+  adminData: IAdminDashboardResponseDto | null
+  instructorData: IInstructorDashboardResponseDto | null
 }) {
   const t = useTranslations('dashboard')
 

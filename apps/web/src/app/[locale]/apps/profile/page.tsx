@@ -1,5 +1,10 @@
 'use client'
 
+import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { useRouter } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
+import type { UserProfile } from '@/src/types/models'
+import { UserRole, UserStatuses } from '@/src/types/models'
 import {
   Avatar,
   AvatarFallback,
@@ -27,20 +32,6 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import * as React from 'react'
 import { toast } from 'sonner'
-import { LOGIN_ROUTE } from 'src/lib/consts/routes'
-import { useRouter } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
-
-interface UserProfile {
-  globalId: string
-  username: string
-  email: string
-  firstName: string
-  lastName: string
-  avatar: string | null
-  role: string
-  status: string
-}
 
 export default function ProfilePage() {
   const t = useTranslations('auth.profile')
@@ -59,7 +50,7 @@ export default function ProfilePage() {
   const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
   const [avatarPreview, setAvatarPreview] = React.useState<string | null>(null)
 
-  const token = (session?.user as any)?.accessToken as string | undefined
+  const token = session?.user?.accessToken
 
   React.useEffect(() => {
     if (status === 'unauthenticated') {
@@ -268,7 +259,7 @@ export default function ProfilePage() {
                     <Label>{t('role')}</Label>
                     <Input
                       value={tr(
-                        profile.role as 'STUDENT' | 'INSTRUCTOR' | 'ADMIN'
+                        profile.role as UserRole
                       )}
                       disabled
                       className="bg-muted"
@@ -278,7 +269,7 @@ export default function ProfilePage() {
                     <Label>{t('status')}</Label>
                     <Input
                       value={ts(
-                        profile.status as 'ACTIVE' | 'INACTIVE' | 'BANNED'
+                        profile.status as UserStatuses
                       )}
                       disabled
                       className="bg-muted"

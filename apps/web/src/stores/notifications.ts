@@ -1,15 +1,8 @@
 import { api } from '@/src/lib/services/api'
+import type { Notification } from '@/src/types/models'
 import { create } from 'zustand'
 
-export interface Notification {
-  globalId: string
-  title: string
-  message: string
-  type: string
-  read: boolean
-  readAt: string | null
-  createdAt: string
-}
+export type { Notification }
 
 interface NotificationsResponse {
   notifications: Notification[]

@@ -7,9 +7,9 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { useSocketContext } from 'src/components/providers/socket'
-import { LOGIN_ROUTE } from 'src/lib/consts/routes'
-import { api } from 'src/lib/services/api'
+import { useSocketContext } from '@/src/components/providers/socket'
+import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { api } from '@/src/lib/services/api'
 
 interface Notification {
   globalId: string
@@ -47,7 +47,7 @@ export default function NotificationsPage() {
   const t = useTranslations('notification')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const token = (session?.user as any)?.accessToken
+  const token = session?.user?.accessToken
 
   const { lastNotification } = useSocketContext()
   const [data, setData] = useState<NotificationsData | null>(null)

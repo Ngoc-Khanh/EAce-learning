@@ -1,36 +1,37 @@
 'use client'
 
+import { LESSON_ROUTE, LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
+import type {
+  ICreateReviewBodyDto,
+  IEnrollCourseBodyDto,
+  IGetCourseContentResponseDto,
+} from '@/src/types/models'
+import { CourseLevels } from '@/src/types/models'
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@workspace/ui/components/accordion'
-import { Badge } from '@workspace/ui/components/badge'
-import { Button } from '@workspace/ui/components/button'
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@workspace/ui/components/card'
 import { Separator } from '@workspace/ui/components/separator'
 import { Textarea } from '@workspace/ui/components/textarea'
+import { cn } from '@workspace/ui/lib/utils'
 import {
   BookOpen,
   Clock,
-  Play,
-  Star,
   FileText,
   HelpCircle,
+  Loader2,
+  Play,
+  Star,
+  User,
 } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { LESSON_ROUTE, LOGIN_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
 
 interface CourseDetail {
   globalId: string
@@ -47,22 +48,6 @@ interface CourseDetail {
     lastName: string
     avatar: string | null
   }
-}
-
-interface Lesson {
-  globalId: string
-  title: string
-  duration: number
-  order: number
-  type: string
-  isFree: boolean
-}
-
-interface Section {
-  globalId: string
-  title: string
-  order: number
-  lessons: Lesson[]
 }
 
 interface Review {
@@ -87,10 +72,18 @@ interface ReviewsData {
   totalReviews: number
 }
 
+type Section = IGetCourseContentResponseDto['sections'][number]
+
 const lessonTypeIcon = {
   video: Play,
   text: FileText,
   quiz: HelpCircle,
+}
+
+const levelColors: Record<string, string> = {
+  [CourseLevels.BEGINNER]: 'bg-emerald-500/15 text-emerald-500',
+  [CourseLevels.INTERMEDIATE]: 'bg-amber-500/15 text-amber-500',
+  [CourseLevels.ADVANCED]: 'bg-rose-500/15 text-rose-500',
 }
 
 export default function CourseDetailPage() {
@@ -98,7 +91,7 @@ export default function CourseDetailPage() {
   const params = useParams()
   const slug = params.slug as string
   const { data: session } = useSession()
-  const token = (session?.user as any)?.accessToken
+  const token = session?.user?.accessToken
 
   const [course, setCourse] = useState<CourseDetail | null>(null)
   const [sections, setSections] = useState<Section[]>([])
@@ -106,27 +99,31 @@ export default function CourseDetailPage() {
   const [enrolling, setEnrolling] = useState(false)
   const [enrolled, setEnrolled] = useState(false)
   const [message, setMessage] = useState('')
+  const [isLoading, setIsLoading] = useState(true)
 
-  // Review form
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [submittingReview, setSubmittingReview] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
-      const [courseRes, contentRes] = await Promise.all([
-        api.get<{ course: CourseDetail }>(`/eace-learning/courses/${slug}`),
-        api.get<{ sections: Section[] }>(
-          `/eace-learning/courses/${slug}/content`
-        ),
-      ])
-      if (courseRes.success && courseRes.data) {
-        setCourse(courseRes.data.course)
-        // Fetch reviews
-        fetchReviews(courseRes.data.course.globalId)
-      }
-      if (contentRes.success && contentRes.data) {
-        setSections(contentRes.data.sections)
+      setIsLoading(true)
+      try {
+        const [courseRes, contentRes] = await Promise.all([
+          api.get<{ course: CourseDetail }>(`/eace-learning/courses/${slug}`),
+          api.get<IGetCourseContentResponseDto>(
+            `/eace-learning/courses/${slug}/content`
+          ),
+        ])
+        if (courseRes.success && courseRes.data) {
+          setCourse(courseRes.data.course)
+          fetchReviews(courseRes.data.course.globalId)
+        }
+        if (contentRes.success && contentRes.data) {
+          setSections(contentRes.data.sections)
+        }
+      } finally {
+        setIsLoading(false)
       }
     }
     fetchData()
@@ -143,11 +140,8 @@ export default function CourseDetailPage() {
     if (!token || !course) return
     setEnrolling(true)
     try {
-      const res = await api.post(
-        '/eace-learning/enrollments',
-        { courseGlobalId: course.globalId },
-        { token }
-      )
+      const body: IEnrollCourseBodyDto = { courseGlobalId: course.globalId }
+      const res = await api.post('/eace-learning/enrollments', body, { token })
       if (res.success) {
         setEnrolled(true)
         setMessage(t('enrollSuccess'))
@@ -169,15 +163,12 @@ export default function CourseDetailPage() {
     if (!token || !course) return
     setSubmittingReview(true)
     try {
-      const res = await api.post(
-        '/eace-learning/reviews',
-        {
-          courseGlobalId: course.globalId,
-          rating,
-          comment: comment || null,
-        },
-        { token }
-      )
+      const body: ICreateReviewBodyDto = {
+        courseGlobalId: course.globalId,
+        rating,
+        comment: comment || null,
+      }
+      const res = await api.post('/eace-learning/reviews', body, { token })
       if (res.success) {
         setComment('')
         fetchReviews(course.globalId)
@@ -198,114 +189,158 @@ export default function CourseDetailPage() {
     (sum, s) => sum + s.lessons.reduce((ls, l) => ls + l.duration, 0),
     0
   )
-
-  // Get first lesson for "Start learning" link
   const firstLesson = sections[0]?.lessons[0]
 
-  if (!course)
-    return <p className="p-8 text-muted-foreground">{t('loading')}</p>
+  const formatPrice = (price: number) =>
+    price > 0 ? `${Math.round(price).toLocaleString('vi-VN')}đ` : t('free')
+
+  if (isLoading) {
+    return (
+      <div className="flex grow items-center justify-center bg-background">
+        <Loader2 className="size-5 animate-spin text-muted-foreground" />
+      </div>
+    )
+  }
+
+  if (!course) {
+    return (
+      <div className="flex grow items-center justify-center bg-background">
+        <p className="text-sm text-text-tertiary">{t('noResults')}</p>
+      </div>
+    )
+  }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-        {/* Main content */}
-        <div className="lg:col-span-2">
-          <div className="mb-2 text-sm text-muted-foreground">
-            {course.category.name}
-          </div>
-          <h1 className="mb-4 text-3xl font-bold">{course.title}</h1>
-          <p className="mb-2 text-muted-foreground">
-            {t('instructor')}: {course.instructor.firstName}{' '}
-            {course.instructor.lastName}
-          </p>
-          <div className="mb-6 flex flex-wrap gap-3 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <BookOpen className="size-4" />
-              {totalLessons} {t('lessons')}
+    <div className="flex grow flex-col overflow-y-auto bg-background">
+      {/* Content */}
+      <div className="grow px-8 py-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {/* Main */}
+          <div className="lg:col-span-2">
+            {/* Category */}
+            <span className="text-xs font-medium text-text-tertiary">
+              {course.category.name}
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="size-4" />
-              {formatDuration(totalDuration)} {t('totalDuration')}
-            </span>
-            <Badge variant="secondary" className="capitalize">
-              {t(course.level as any)}
-            </Badge>
-            {reviews && reviews.totalReviews > 0 && (
+
+            {/* Title */}
+            <h1 className="mt-1 text-2xl font-bold text-foreground">
+              {course.title}
+            </h1>
+
+            {/* Instructor */}
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <User className="size-3.5" />
+              {t('instructor')}: {course.instructor.firstName}{' '}
+              {course.instructor.lastName}
+            </p>
+
+            {/* Meta */}
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-text-tertiary">
               <span className="flex items-center gap-1">
-                <Star className="size-4 fill-yellow-400 text-yellow-400" />
-                {reviews.averageRating} ({reviews.totalReviews})
+                <BookOpen className="size-3.5" />
+                {totalLessons} {t('lessons')}
               </span>
-            )}
-          </div>
-
-          {course.description && (
-            <div className="mb-8">
-              <h2 className="mb-2 text-xl font-semibold">{t('description')}</h2>
-              <p className="whitespace-pre-wrap text-muted-foreground">
-                {course.description}
-              </p>
+              <span className="flex items-center gap-1">
+                <Clock className="size-3.5" />
+                {formatDuration(totalDuration)} {t('totalDuration')}
+              </span>
+              <span
+                className={cn(
+                  'rounded-md px-2 py-0.5 text-xs font-medium',
+                  levelColors[course.level] ||
+                    'bg-secondary text-muted-foreground'
+                )}
+              >
+                {t(course.level.toLowerCase() as 'beginner' | 'intermediate' | 'advanced')}
+              </span>
+              {reviews && reviews.totalReviews > 0 && (
+                <span className="flex items-center gap-1">
+                  <Star className="size-3.5 fill-yellow-400 text-yellow-400" />
+                  {reviews.averageRating} ({reviews.totalReviews})
+                </span>
+              )}
             </div>
-          )}
 
-          {/* Course content */}
-          <h2 className="mb-4 text-xl font-semibold">{t('courseContent')}</h2>
-          <Accordion type="multiple" className="mb-8 w-full">
-            {sections.map((section) => (
-              <AccordionItem key={section.globalId} value={section.globalId}>
-                <AccordionTrigger>
-                  <div className="flex items-center gap-2">
-                    <span>{section.title}</span>
-                    <span className="text-xs text-muted-foreground">
-                      ({t('lessonCount', { count: section.lessons.length })})
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <ul className="space-y-1">
-                    {section.lessons.map((lesson) => {
-                      const Icon =
-                        lessonTypeIcon[
-                          lesson.type as keyof typeof lessonTypeIcon
-                        ] ?? Play
-                      return (
-                        <li
-                          key={lesson.globalId}
-                          className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-muted"
-                        >
-                          <div className="flex items-center gap-2">
-                            <Icon className="size-4 text-muted-foreground" />
-                            <span>{lesson.title}</span>
-                            {lesson.isFree && (
-                              <Badge
-                                variant="outline"
-                                className="text-green-600"
-                              >
-                                Free
-                              </Badge>
-                            )}
-                          </div>
-                          <span className="text-sm text-muted-foreground">
-                            {formatDuration(lesson.duration)}
-                          </span>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+            {/* Description */}
+            {course.description && (
+              <div className="mt-6">
+                <h2 className="mb-2 text-lg font-semibold text-foreground">
+                  {t('description')}
+                </h2>
+                <p className="text-sm leading-relaxed whitespace-pre-wrap text-muted-foreground">
+                  {course.description}
+                </p>
+              </div>
+            )}
 
-          {/* Reviews */}
-          <Separator className="my-8" />
-          <h2 className="mb-4 text-xl font-semibold">{t('review')}</h2>
+            {/* Course content */}
+            <div className="mt-8">
+              <h2 className="mb-3 text-lg font-semibold text-foreground">
+                {t('courseContent')}
+              </h2>
+              <Accordion type="multiple" className="w-full">
+                {sections.map((section) => (
+                  <AccordionItem
+                    key={section.globalId}
+                    value={section.globalId}
+                  >
+                    <AccordionTrigger>
+                      <div className="flex items-center gap-2">
+                        <span>{section.title}</span>
+                        <span className="text-xs text-text-tertiary">
+                          ({t('lessonCount', { count: section.lessons.length })}
+                          )
+                        </span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <ul className="space-y-1">
+                        {section.lessons.map((lesson) => {
+                          const Icon =
+                            lessonTypeIcon[
+                              lesson.type.toLowerCase() as keyof typeof lessonTypeIcon
+                            ] ?? Play
+                          return (
+                            <li
+                              key={lesson.globalId}
+                              className="flex items-center justify-between rounded-lg px-3 py-2 hover:bg-accent"
+                            >
+                              <div className="flex items-center gap-2">
+                                <Icon className="size-4 text-text-tertiary" />
+                                <span className="text-sm text-foreground">
+                                  {lesson.title}
+                                </span>
+                                {lesson.isFree && (
+                                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-500">
+                                    {t('free')}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-xs text-text-tertiary tabular-nums">
+                                {formatDuration(lesson.duration)}
+                              </span>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
 
-          {/* Write review */}
-          {token && enrolled && (
-            <Card className="mb-6">
-              <CardContent className="space-y-4 pt-6">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium">{t('rating')}:</span>
+            {/* Reviews */}
+            <Separator className="my-8" />
+            <h2 className="mb-4 text-lg font-semibold text-foreground">
+              {t('review')}
+            </h2>
+
+            {token && enrolled && (
+              <div className="mb-6 rounded-xl border border-border bg-card p-4">
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="text-sm font-medium text-foreground">
+                    {t('rating')}:
+                  </span>
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
@@ -313,7 +348,12 @@ export default function CourseDetailPage() {
                       onClick={() => setRating(star)}
                     >
                       <Star
-                        className={`size-5 ${star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'}`}
+                        className={cn(
+                          'size-5',
+                          star <= rating
+                            ? 'fill-yellow-400 text-yellow-400'
+                            : 'text-text-quaternary'
+                        )}
                       />
                     </button>
                   ))}
@@ -322,38 +362,51 @@ export default function CourseDetailPage() {
                   placeholder={t('reviewPlaceholder')}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
+                  className="mb-3 resize-none"
+                  rows={3}
                 />
-                <Button
+                <button
+                  type="button"
                   onClick={handleSubmitReview}
                   disabled={submittingReview}
+                  className="h-8 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
                 >
-                  {t('submitReview')}
-                </Button>
-              </CardContent>
-            </Card>
-          )}
+                  {submittingReview ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    t('submitReview')
+                  )}
+                </button>
+              </div>
+            )}
 
-          {/* Reviews list */}
-          {reviews && reviews.reviews.length > 0 ? (
-            <div className="space-y-4">
-              {reviews.reviews.map((review) => (
-                <Card key={review.globalId}>
-                  <CardContent className="pt-6">
+            {reviews && reviews.reviews.length > 0 ? (
+              <div className="space-y-3">
+                {reviews.reviews.map((review) => (
+                  <div
+                    key={review.globalId}
+                    className="rounded-xl border border-border bg-card p-4"
+                  >
                     <div className="mb-2 flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">
+                        <span className="text-sm font-medium text-foreground">
                           {review.user.firstName} {review.user.lastName}
                         </span>
                         <div className="flex">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <Star
                               key={star}
-                              className={`size-4 ${star <= review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'}`}
+                              className={cn(
+                                'size-3.5',
+                                star <= review.rating
+                                  ? 'fill-yellow-400 text-yellow-400'
+                                  : 'text-text-quaternary'
+                              )}
                             />
                           ))}
                         </div>
                       </div>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-[11px] text-text-tertiary">
                         {new Date(review.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -362,79 +415,96 @@ export default function CourseDetailPage() {
                         {review.comment}
                       </p>
                     )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t('noReviews')}</p>
-          )}
-        </div>
-
-        {/* Sidebar */}
-        <div>
-          <Card className="sticky top-20">
-            {course.thumbnail && (
-              <img
-                src={course.thumbnail}
-                alt={course.title}
-                className="aspect-video w-full rounded-t-lg object-cover"
-              />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm text-text-tertiary">{t('noReviews')}</p>
             )}
-            <CardHeader>
-              <CardTitle className="text-2xl text-primary">
-                {course.price > 0
-                  ? `${Math.round(course.price).toLocaleString('vi-VN')}đ`
-                  : t('free')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {message && (
-                <p className="text-sm text-green-600">{message}</p>
+          </div>
+
+          {/* Sidebar card */}
+          <div>
+            <div className="sticky top-16 rounded-xl border border-border bg-card p-5">
+              {course.thumbnail && (
+                <img
+                  src={course.thumbnail}
+                  alt={course.title}
+                  className="mb-4 aspect-video w-full rounded-lg object-cover"
+                />
               )}
+              <div className="mb-4 text-2xl font-bold text-primary">
+                {formatPrice(course.price)}
+              </div>
+
+              {message && (
+                <p className="mb-3 text-sm text-emerald-500">{message}</p>
+              )}
+
               {!token ? (
-                <Button asChild className="w-full" size="lg">
-                  <Link href={LOGIN_ROUTE}>{t('loginToEnroll')}</Link>
-                </Button>
+                <Link
+                  href={LOGIN_ROUTE}
+                  className="flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  {t('loginToEnroll')}
+                </Link>
               ) : enrolled ? (
                 firstLesson ? (
-                  <Button asChild className="w-full" size="lg">
-                    <Link href={LESSON_ROUTE(slug, firstLesson.globalId)}>
-                      {t('startLearning')}
-                    </Link>
-                  </Button>
+                  <Link
+                    href={LESSON_ROUTE(slug, firstLesson.globalId)}
+                    className="flex h-10 w-full items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    {t('startLearning')}
+                  </Link>
                 ) : (
-                  <Button disabled className="w-full" size="lg">
+                  <button
+                    type="button"
+                    disabled
+                    className="h-10 w-full rounded-lg bg-secondary text-sm font-medium text-muted-foreground"
+                  >
                     {t('enrolled')}
-                  </Button>
+                  </button>
                 )
               ) : (
-                <Button
-                  className="w-full"
-                  size="lg"
+                <button
+                  type="button"
                   onClick={handleEnroll}
                   disabled={enrolling}
+                  className="h-10 w-full rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
                 >
                   {enrolling ? t('enrolling') : t('enrollNow')}
-                </Button>
+                </button>
               )}
-              <Separator />
-              <div className="space-y-2 text-sm text-muted-foreground">
-                <div className="flex justify-between">
+
+              <Separator className="my-4" />
+
+              <div className="space-y-2.5 text-sm">
+                <div className="flex justify-between text-muted-foreground">
                   <span>{t('lessons')}</span>
-                  <span>{totalLessons}</span>
+                  <span className="text-foreground tabular-nums">
+                    {totalLessons}
+                  </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between text-muted-foreground">
                   <span>{t('totalDuration')}</span>
-                  <span>{formatDuration(totalDuration)}</span>
+                  <span className="text-foreground tabular-nums">
+                    {formatDuration(totalDuration)}
+                  </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex justify-between text-muted-foreground">
                   <span>{t('level')}</span>
-                  <span className="capitalize">{t(course.level as any)}</span>
+                  <span
+                    className={cn(
+                      'rounded-md px-2 py-0.5 text-xs font-medium',
+                      levelColors[course.level] || 'text-foreground'
+                    )}
+                  >
+                    {t(course.level.toLowerCase() as 'beginner' | 'intermediate' | 'advanced')}
+                  </span>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       </div>
     </div>

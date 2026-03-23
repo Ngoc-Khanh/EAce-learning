@@ -1,24 +1,10 @@
-import { type Course } from '@/src/components/pages/apps/my-courses/course-card'
 import { api } from '@/src/lib/services/api'
+import type { Category, MyCourse } from '@/src/types/models'
 import { create } from 'zustand'
-
-interface Category {
-  globalId: string
-  name: string
-  slug: string
-}
-
-interface MyCoursesResponse {
-  courses: Course[]
-}
-
-interface CategoriesResponse {
-  categories: Category[]
-}
 
 interface MyCoursesState {
   // Data
-  courses: Course[]
+  courses: MyCourse[]
   categories: Category[]
   isLoading: boolean
 
@@ -52,7 +38,7 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
   fetchCourses: async (token) => {
     set({ isLoading: true })
     try {
-      const res = await api.get<MyCoursesResponse>(
+      const res = await api.get<{ courses: MyCourse[] }>(
         '/eace-learning/enrollments/my-courses',
         { token },
       )
@@ -66,7 +52,9 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
 
   fetchCategories: async () => {
     if (get().categories.length > 0) return
-    const res = await api.get<CategoriesResponse>('/eace-learning/categories')
+    const res = await api.get<{ categories: Category[] }>(
+      '/eace-learning/categories',
+    )
     if (res.success && res.data) {
       set({ categories: res.data.categories })
     }

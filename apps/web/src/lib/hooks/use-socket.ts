@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react'
 import { useEffect, useRef, useState } from 'react'
 import { io, Socket } from 'socket.io-client'
-import { api } from 'src/lib/services/api'
+import { api } from '@/src/lib/services/api'
 
 export interface SocketNotification {
   globalId: string
@@ -20,7 +20,7 @@ const SOCKET_URL =
 
 export function useSocket() {
   const { data: session } = useSession()
-  const token = (session?.user as any)?.accessToken
+  const token = session?.user?.accessToken
   const socketRef = useRef<Socket | null>(null)
 
   const [unreadCount, setUnreadCount] = useState(0)

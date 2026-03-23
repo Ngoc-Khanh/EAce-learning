@@ -1,5 +1,12 @@
 'use client'
 
+import {
+  DASHBOARD_MANAGE_COURSE_ROUTE,
+  DASHBOARD_ROUTE,
+  LOGIN_ROUTE,
+} from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 import { Button } from '@workspace/ui/components/button'
 import {
   Card,
@@ -23,13 +30,6 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import {
-  DASHBOARD_MANAGE_COURSE_ROUTE,
-  DASHBOARD_ROUTE,
-  LOGIN_ROUTE,
-} from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
 
 interface Category {
   globalId: string
@@ -42,8 +42,8 @@ export default function CreateCoursePage() {
   const tc = useTranslations('courses')
   const { data: session, status } = useSession()
   const router = useRouter()
-  const token = (session?.user as any)?.accessToken
-  const role = ((session?.user as any)?.role as string)?.toLowerCase()
+  const token = session?.user?.accessToken
+  const role = session?.user?.role?.toLowerCase()
 
   const [categories, setCategories] = useState<Category[]>([])
   const [level, setLevel] = useState('')
@@ -84,7 +84,11 @@ export default function CreateCoursePage() {
 
     setIsSubmitting(true)
     try {
-      const res = await api.post<{ globalId: string; title: string; slug: string }>(
+      const res = await api.post<{
+        globalId: string
+        title: string
+        slug: string
+      }>(
         '/eace-learning/courses',
         { title, description, thumbnail, price, level, categoryGlobalId },
         { token }

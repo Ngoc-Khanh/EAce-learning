@@ -38,9 +38,9 @@ import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { DASHBOARD_ROUTE, LOGIN_ROUTE } from 'src/lib/consts/routes'
-import { Link } from 'src/lib/i18n'
-import { api } from 'src/lib/services/api'
+import { DASHBOARD_ROUTE, LOGIN_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 
 interface Lesson {
   globalId: string
@@ -77,8 +77,8 @@ export default function ManageCoursePage() {
   const router = useRouter()
   const params = useParams()
   const slug = params.slug as string
-  const token = (session?.user as any)?.accessToken
-  const role = ((session?.user as any)?.role as string)?.toLowerCase()
+  const token = session?.user?.accessToken
+  const role = session?.user?.role?.toLowerCase()
 
   const [course, setCourse] = useState<CourseDetail | null>(null)
   const [sections, setSections] = useState<Section[]>([])

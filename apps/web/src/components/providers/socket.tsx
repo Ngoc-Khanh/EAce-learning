@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext } from 'react'
-import { type SocketNotification, useSocket } from 'src/lib/hooks/use-socket'
+import { type SocketNotification, useSocket } from '@/src/lib/hooks/use-socket'
 
 interface SocketContextValue {
   unreadCount: number
