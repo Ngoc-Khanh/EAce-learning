@@ -1,3 +1,6 @@
 export * from './create-lesson.use-case'
+export * from './delete-lesson.use-case'
 export * from './get-course-content.use-case'
 export * from './get-lesson.use-case'
+export * from './reorder-lessons.use-case'
+export * from './update-lesson.use-case'
