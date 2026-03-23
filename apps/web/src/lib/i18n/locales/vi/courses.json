@@ -56,6 +56,11 @@
       "notStarted": "Chưa bắt đầu",
       "completed": "Hoàn thành"
     },
+    "status": {
+      "draft": "Nháp",
+      "published": "Đã xuất bản",
+      "archived": "Đã lưu trữ"
+    },
     "createCourse": "Tạo khoá học",
     "createNew": "Tạo mới",
     "fromTemplate": "Tạo từ mẫu",

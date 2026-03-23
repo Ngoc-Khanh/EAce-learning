@@ -56,6 +56,11 @@
       "notStarted": "Not Started",
       "completed": "Completed"
     },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
     "createCourse": "Create Course",
     "createNew": "Create New",
     "fromTemplate": "From Template",

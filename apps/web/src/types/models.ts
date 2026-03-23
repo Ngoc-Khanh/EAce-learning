@@ -60,6 +60,17 @@ export type MyCourse = {
   category?: { name: string; slug: string }
 }
 
+/** Instructor/Admin's created course (for management view) */
+export type CreatedCourse = {
+  globalId: string
+  title: string
+  slug: string
+  status: string
+  totalEnrollments: number
+  averageRating: number
+  totalReviews: number
+}
+
 /** Notification item (JSON-serialized dates) */
 export type Notification = {
   globalId: string

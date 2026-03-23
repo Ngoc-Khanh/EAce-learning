@@ -1,10 +1,12 @@
 import { api } from '@/src/lib/services/api'
-import type { Category, MyCourse } from '@/src/types/models'
+import type { Category, CreatedCourse, MyCourse } from '@/src/types/models'
+import type { IInstructorDashboardResponseDto } from '@/src/types/models'
 import { create } from 'zustand'
 
 interface MyCoursesState {
   // Data
   courses: MyCourse[]
+  createdCourses: CreatedCourse[]
   categories: Category[]
   isLoading: boolean
 
@@ -18,11 +20,13 @@ interface MyCoursesState {
   setSearchKeywords: (keywords: string) => void
   setSelectedCategories: (categories: string[]) => void
   fetchCourses: (token: string) => Promise<void>
+  fetchCreatedCourses: (token: string) => Promise<void>
   fetchCategories: () => Promise<void>
 }
 
 export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
   courses: [],
+  createdCourses: [],
   categories: [],
   isLoading: true,
 
@@ -47,6 +51,16 @@ export const useMyCoursesStore = create<MyCoursesState>((set, get) => ({
       }
     } finally {
       set({ isLoading: false })
+    }
+  },
+
+  fetchCreatedCourses: async (token) => {
+    const res = await api.get<IInstructorDashboardResponseDto>(
+      '/eace-learning/dashboard/instructor',
+      { token },
+    )
+    if (res.success && res.data) {
+      set({ createdCourses: res.data.courses })
     }
   },
 
