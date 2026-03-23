@@ -1,6 +1,7 @@
 'use client'
 
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
+import { useTabParam } from '@/src/lib/hooks/use-tab-param'
 import { useMyCoursesStore } from '@/src/stores/my-courses'
 import { CourseStatuses, UserRole } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
@@ -75,10 +76,8 @@ const MyCoursesList = () => {
     createdCourses,
     categories,
     isLoading,
-    activeTab,
     searchKeywords,
     selectedCategories,
-    setActiveTab,
     setSearchKeywords,
     setSelectedCategories,
     fetchCourses,
@@ -91,6 +90,7 @@ const MyCoursesList = () => {
   )
 
   const tabs = canCreate ? instructorTabs : studentTabs
+  const [activeTab, setActiveTab] = useTabParam<string>('all')
 
   useEffect(() => {
     fetchCategories()

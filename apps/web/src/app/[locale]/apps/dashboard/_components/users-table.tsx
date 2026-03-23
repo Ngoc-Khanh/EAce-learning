@@ -48,6 +48,7 @@ import {
   User,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { parseAsInteger, parseAsString, useQueryState } from 'nuqs'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -102,12 +103,22 @@ export function UsersTable({ token }: { token: string }) {
 
   const [data, setData] = useState<UserRow[]>([])
   const [isLoading, setIsLoading] = useState(true)
-  const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [total, setTotal] = useState(0)
   const [search, setSearch] = useState('')
-  const [roleFilter, setRoleFilter] = useState('')
-  const [statusFilter, setStatusFilter] = useState('')
+
+  const [page, setPage] = useQueryState(
+    'up',
+    parseAsInteger.withDefault(1).withOptions({ shallow: true, history: 'replace' }),
+  )
+  const [roleFilter, setRoleFilter] = useQueryState(
+    'ur',
+    parseAsString.withDefault('').withOptions({ shallow: true, history: 'replace' }),
+  )
+  const [statusFilter, setStatusFilter] = useQueryState(
+    'us',
+    parseAsString.withDefault('').withOptions({ shallow: true, history: 'replace' }),
+  )
 
   const fetchUsers = useCallback(async () => {
     setIsLoading(true)

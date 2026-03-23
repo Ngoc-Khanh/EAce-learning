@@ -16,23 +16,31 @@ interface ExploreCoursesState {
   page: number
   totalPages: number
   isLoading: boolean
-  error: string | null
 
-  // Filters
+  // Filters (multi-select)
   search: string
-  categorySlug: string
-  level: string
-  priceRange: 'all' | 'free' | 'paid'
+  categorySlugs: string[]
+  levels: string[]
+  priceMin: number
+  priceMax: number
+  minRating: number | null
 
   // Actions
   setSearch: (search: string) => void
-  setCategorySlug: (slug: string) => void
-  setLevel: (level: string) => void
-  setPriceRange: (range: 'all' | 'free' | 'paid') => void
+  toggleCategory: (slug: string) => void
+  toggleLevel: (level: string) => void
+  setPriceRange: (min: number, max: number) => void
+  setMinRating: (rating: number | null) => void
   setPage: (page: number) => void
   fetchCourses: () => Promise<void>
   fetchCategories: () => Promise<void>
+  resetFilters: () => void
 }
+
+const PRICE_MIN = 0
+const PRICE_MAX = 10_000_000
+
+export { PRICE_MIN, PRICE_MAX }
 
 export const useExploreCoursesStore = create<ExploreCoursesState>(
   (set, get) => ({
@@ -42,32 +50,59 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
     page: 1,
     totalPages: 0,
     isLoading: true,
-    error: null,
 
     search: '',
-    categorySlug: '',
-    level: '',
-    priceRange: 'all',
+    categorySlugs: [],
+    levels: [],
+    priceMin: PRICE_MIN,
+    priceMax: PRICE_MAX,
+    minRating: null,
 
     setSearch: (search) => set({ search, page: 1 }),
-    setCategorySlug: (slug) => set({ categorySlug: slug, page: 1 }),
-    setLevel: (level) => set({ level, page: 1 }),
-    setPriceRange: (range) => set({ priceRange: range, page: 1 }),
+    toggleCategory: (slug) =>
+      set((s) => ({
+        categorySlugs: s.categorySlugs.includes(slug)
+          ? s.categorySlugs.filter((c) => c !== slug)
+          : [...s.categorySlugs, slug],
+        page: 1,
+      })),
+    toggleLevel: (level) =>
+      set((s) => ({
+        levels: s.levels.includes(level)
+          ? s.levels.filter((l) => l !== level)
+          : [...s.levels, level],
+        page: 1,
+      })),
+    setPriceRange: (min, max) =>
+      set({ priceMin: min, priceMax: max, page: 1 }),
+    setMinRating: (rating) => set({ minRating: rating, page: 1 }),
     setPage: (page) => set({ page }),
+    resetFilters: () =>
+      set({
+        search: '',
+        categorySlugs: [],
+        levels: [],
+        priceMin: PRICE_MIN,
+        priceMax: PRICE_MAX,
+        minRating: null,
+        page: 1,
+      }),
 
     fetchCourses: async () => {
-      const { page, search, categorySlug, level } = get()
-      set({ isLoading: true, error: null })
+      const { page, search, categorySlugs, levels } = get()
+      set({ isLoading: true })
       try {
         const params = new URLSearchParams()
         params.set('page', page.toString())
         params.set('limit', '12')
         if (search) params.set('search', search)
-        if (categorySlug) params.set('categorySlug', categorySlug)
-        if (level) params.set('level', level)
+        // API only supports single categorySlug - send first selected
+        if (categorySlugs.length === 1) params.set('categorySlug', categorySlugs[0]!)
+        // API only supports single level - send first selected
+        if (levels.length === 1) params.set('level', levels[0]!)
 
         const res = await api.get<CoursesData>(
-          `/eace-learning/courses?${params}`
+          `/eace-learning/courses?${params}`,
         )
         if (res.success && res.data) {
           set({
@@ -75,11 +110,7 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
             total: res.data.total,
             totalPages: Math.ceil(res.data.total / 12),
           })
-        } else {
-          set({ error: res.message?.[0] ?? 'Failed to load courses' })
         }
-      } catch {
-        set({ error: 'Failed to load courses' })
       } finally {
         set({ isLoading: false })
       }
@@ -88,11 +119,11 @@ export const useExploreCoursesStore = create<ExploreCoursesState>(
     fetchCategories: async () => {
       if (get().categories.length > 0) return
       const res = await api.get<{ categories: Category[] }>(
-        '/eace-learning/categories'
+        '/eace-learning/categories',
       )
       if (res.success && res.data) {
         set({ categories: res.data.categories })
       }
     },
-  })
+  }),
 )

@@ -41,7 +41,8 @@ import {
   Star,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { parseAsString, useQueryState } from 'nuqs'
+import { useEffect, useState } from 'react'
 
 type Course = IInstructorDashboardResponseDto['courses'][number]
 
@@ -80,6 +81,10 @@ export function CoursesTable({ data }: { data: Course[] }) {
 
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
+  const [statusParam, setStatusParam] = useQueryState(
+    'cs',
+    parseAsString.withDefault('').withOptions({ shallow: true, history: 'replace' }),
+  )
 
   const maxEnrollments = Math.max(...data.map((c) => c.totalEnrollments), 1)
 
@@ -223,6 +228,13 @@ export function CoursesTable({ data }: { data: Course[] }) {
     initialState: { pagination: { pageSize: 10 } },
   })
 
+  // Sync URL param → table filter on mount
+  useEffect(() => {
+    if (statusParam) {
+      table.getColumn('status')?.setFilterValue(statusParam)
+    }
+  }, [])
+
   return (
     <div>
       {/* Toolbar */}
@@ -241,16 +253,15 @@ export function CoursesTable({ data }: { data: Course[] }) {
         {/* Status filter pills */}
         <div className="flex gap-1">
           {['', 'PUBLISHED', 'DRAFT'].map((status) => {
-            const current =
-              (table.getColumn('status')?.getFilterValue() as string) ?? ''
-            const isActive = current === status
+            const isActive = statusParam === status
             return (
               <button
                 key={status}
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  setStatusParam(status)
                   table.getColumn('status')?.setFilterValue(status || undefined)
-                }
+                }}
                 className={cn(
                   'h-7 rounded-md px-2.5 text-[11px] font-medium transition-colors',
                   isActive
