@@ -1,9 +1,9 @@
 'use client'
 
-import { useTabParam } from '@/src/lib/hooks/use-tab-param'
 import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
-import { type Locale, locales } from '@/src/lib/i18n/consts'
+import { useTabParam } from '@/src/lib/hooks/use-tab-param'
 import { useRouter } from '@/src/lib/i18n'
+import { type Locale, locales } from '@/src/lib/i18n/consts'
 import { usePathname } from '@/src/lib/i18n/routing'
 import { api } from '@/src/lib/services/api'
 import type { UserProfile } from '@/src/types/models'
@@ -47,8 +47,7 @@ const roleBadgeColor: Record<string, string> = {
     'bg-blue-500/10 text-blue-500 dark:bg-blue-400/10 dark:text-blue-400',
   INSTRUCTOR:
     'bg-amber-500/10 text-amber-500 dark:bg-amber-400/10 dark:text-amber-400',
-  ADMIN:
-    'bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-400',
+  ADMIN: 'bg-rose-500/10 text-rose-500 dark:bg-rose-400/10 dark:text-rose-400',
 }
 
 const statusDot: Record<string, string> = {
@@ -759,9 +758,17 @@ function NotificationsTab() {
   }
 
   const items = [
-    { key: 'email' as const, title: t('emailNotif'), desc: t('emailNotifDesc') },
+    {
+      key: 'email' as const,
+      title: t('emailNotif'),
+      desc: t('emailNotifDesc'),
+    },
     { key: 'push' as const, title: t('pushNotif'), desc: t('pushNotifDesc') },
-    { key: 'course' as const, title: t('courseNotif'), desc: t('courseNotifDesc') },
+    {
+      key: 'course' as const,
+      title: t('courseNotif'),
+      desc: t('courseNotifDesc'),
+    },
   ]
 
   return (
@@ -790,7 +797,7 @@ function NotificationsTab() {
                 className={cn(
                   'pointer-events-none inline-block size-4 rounded-full bg-white shadow-sm ring-0 transition-transform',
                   prefs[key]
-                    ? 'translate-x-[18px] translate-y-0.5'
+                    ? 'translate-x-4.5 translate-y-0.5'
                     : 'translate-x-0.5 translate-y-0.5'
                 )}
               />

@@ -6,16 +6,16 @@ export default function RootNotFound() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4">
       {/* Background grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-size-[64px_64px]" />
 
       {/* Radial glow */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[128px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 size-150 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[128px]" />
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* 404 number */}
         <div className="relative mb-6">
-          <span className="text-[160px] leading-none font-black tracking-tighter text-foreground/[0.03] sm:text-[200px]">
+          <span className="text-[160px] leading-none font-black tracking-tighter text-foreground/3 sm:text-[200px]">
             404
           </span>
         </div>
@@ -48,7 +48,7 @@ export default function RootNotFound() {
       </div>
 
       {/* Bottom line */}
-      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-linear-to-r from-transparent via-border to-transparent" />
 
       {/* Floating particles */}
       {[

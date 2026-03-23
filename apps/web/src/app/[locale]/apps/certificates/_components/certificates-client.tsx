@@ -5,7 +5,6 @@ import {
   VERIFY_CERTIFICATE_ROUTE,
 } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n'
-import { cn } from '@workspace/ui/lib/utils'
 import {
   Award,
   BookOpen,
@@ -121,7 +120,7 @@ export function CertificatesClient({
 
                 {/* Content */}
                 <div className="p-4">
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-text-quaternary">
+                  <p className="mb-1 text-[10px] font-semibold tracking-widest text-text-quaternary uppercase">
                     {t('certificateOf', {
                       defaultValue: 'Certificate of Completion',
                     })}
