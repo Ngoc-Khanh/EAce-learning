@@ -6,6 +6,7 @@ import {
   ICreateReviewUseCase,
 } from 'src/application/contracts/review'
 import {
+  CannotReviewOwnCourseException,
   CourseNotFoundException,
   NotEnrolledException,
   UserNotFoundException,
@@ -43,6 +44,11 @@ export class CreateReviewUseCase implements ICreateReviewUseCase {
       globalId: command.courseGlobalId,
     })
     if (!course) throw new CourseNotFoundException(command.courseGlobalId)
+
+    // Cannot review own course
+    if (course.instructorId === user.id) {
+      throw new CannotReviewOwnCourseException()
+    }
 
     // Phải enroll mới được review
     const enrollment = await this.enrollmentRepository.findOneBy({

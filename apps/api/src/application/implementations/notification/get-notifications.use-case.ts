@@ -28,8 +28,8 @@ export class GetNotificationsUseCase implements IGetNotificationsUseCase {
     })
     if (!user) throw new UserNotFoundException(command.userGlobalId)
 
-    const page = command.page ?? 1
-    const limit = command.limit ?? 20
+    const page = Math.max(command.page ?? 1, 1)
+    const limit = Math.min(Math.max(command.limit ?? 20, 1), 100)
 
     const [notifications, total] =
       await this.notificationRepository.findAndCount({

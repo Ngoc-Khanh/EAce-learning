@@ -54,7 +54,7 @@ export class DashboardController {
   }
 
   @Get('instructor')
-  @Roles(UserRole.INSTRUCTOR)
+  @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
   @ApiOperation({ summary: 'Get instructor dashboard statistics' })
   @ApiOkResponse({ type: InstructorDashboardResponseDto })
   public async getInstructorDashboard(

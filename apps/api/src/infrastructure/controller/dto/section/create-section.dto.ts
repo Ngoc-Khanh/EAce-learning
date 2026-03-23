@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  MaxLength,
   MinLength,
 } from 'class-validator'
 
@@ -15,6 +16,7 @@ export class CreateSectionBodyDto implements ICreateSectionBodyDto {
   @ApiProperty({ example: 'Chương 1: Giới thiệu NestJS' })
   @IsString()
   @MinLength(1)
+  @MaxLength(255)
   title: string
 
   @ApiProperty({ required: false })

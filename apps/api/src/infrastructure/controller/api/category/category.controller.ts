@@ -1,6 +1,21 @@
 import { ResponseDto } from '@eace-learning/lib.common/dto'
-import { IGetCategoriesResponseDto, UserRole } from '@eace-learning/lib.types'
-import { Body, Controller, Get, Inject, Post, UseGuards } from '@nestjs/common'
+import {
+  IDeleteCategoryResponseDto,
+  IGetCategoriesResponseDto,
+  IUpdateCategoryResponseDto,
+  UserRole,
+} from '@eace-learning/lib.types'
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Inject,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common'
 import {
   ApiBearerAuth,
   ApiOkResponse,
@@ -9,13 +24,18 @@ import {
 } from '@nestjs/swagger'
 import {
   ICreateCategoryUseCase,
+  IDeleteCategoryUseCase,
   IGetCategoriesUseCase,
+  IUpdateCategoryUseCase,
 } from 'src/application/contracts/category'
 import { JwtAuthGuard, Roles, RolesGuard } from 'src/infrastructure/auth'
 import {
   CreateCategoryBodyDto,
   CreateCategoryResponseDto,
+  DeleteCategoryResponseDto,
   GetCategoriesResponseDto,
+  UpdateCategoryBodyDto,
+  UpdateCategoryResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Category')
@@ -25,7 +45,11 @@ export class CategoryController {
     @Inject(ICreateCategoryUseCase)
     private readonly createCategoryUseCase: ICreateCategoryUseCase,
     @Inject(IGetCategoriesUseCase)
-    private readonly getCategoriesUseCase: IGetCategoriesUseCase
+    private readonly getCategoriesUseCase: IGetCategoriesUseCase,
+    @Inject(IUpdateCategoryUseCase)
+    private readonly updateCategoryUseCase: IUpdateCategoryUseCase,
+    @Inject(IDeleteCategoryUseCase)
+    private readonly deleteCategoryUseCase: IDeleteCategoryUseCase
   ) {}
 
   @Get()
@@ -52,6 +76,44 @@ export class CategoryController {
     const result = await this.createCategoryUseCase.handle(body)
 
     return ResponseDto.create<CreateCategoryResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Patch(':globalId')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Update a category (Admin only)' })
+  @ApiOkResponse({ type: UpdateCategoryResponseDto })
+  public async updateCategory(
+    @Param('globalId') globalId: string,
+    @Body() body: UpdateCategoryBodyDto
+  ): Promise<ResponseDto<UpdateCategoryResponseDto>> {
+    const result = await this.updateCategoryUseCase.handle({
+      globalId,
+      ...body,
+    })
+
+    return ResponseDto.create<IUpdateCategoryResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Delete(':globalId')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Delete a category (Admin only)' })
+  @ApiOkResponse({ type: DeleteCategoryResponseDto })
+  public async deleteCategory(
+    @Param('globalId') globalId: string
+  ): Promise<ResponseDto<DeleteCategoryResponseDto>> {
+    const result = await this.deleteCategoryUseCase.handle({ globalId })
+
+    return ResponseDto.create<IDeleteCategoryResponseDto>()
       .succeed()
       .attach(result)
       .build()

@@ -49,35 +49,55 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
         averageRating: 0,
         courses: [],
         recentReviews: [],
+        enrollmentTrend: [],
       }
     }
 
-    // Thống kê từng course
-    const coursesWithStats = await Promise.all(
-      courses.map(async (course) => {
-        const totalEnrollments = await this.enrollmentRepository.count({
-          where: { courseId: course.id },
-        })
+    // Batch query enrollment counts per course (single query instead of N)
+    const enrollmentCounts = await this.enrollmentRepository
+      .createQueryBuilder('enrollment')
+      .select('enrollment.course_id', 'courseId')
+      .addSelect('COUNT(enrollment.id)', 'count')
+      .where('enrollment.course_id IN (:...courseIds)', { courseIds })
+      .groupBy('enrollment.course_id')
+      .getRawMany()
 
-        const reviewStats = await this.reviewRepository
-          .createQueryBuilder('review')
-          .select('AVG(review.rating)', 'avg')
-          .addSelect('COUNT(review.id)', 'count')
-          .where('review.course_id = :courseId', { courseId: course.id })
-          .getRawOne()
-
-        return {
-          globalId: course.globalId,
-          title: course.title,
-          slug: course.slug,
-          status: course.status,
-          totalEnrollments,
-          averageRating:
-            Math.round(parseFloat(reviewStats?.avg ?? '0') * 10) / 10,
-          totalReviews: parseInt(reviewStats?.count ?? '0', 10),
-        }
-      })
+    const enrollmentMap = new Map(
+      enrollmentCounts.map((r: any) => [
+        parseInt(r.courseId, 10),
+        parseInt(r.count, 10),
+      ])
     )
+
+    // Batch query review stats per course (single query instead of N)
+    const reviewStatsBatch = await this.reviewRepository
+      .createQueryBuilder('review')
+      .select('review.course_id', 'courseId')
+      .addSelect('AVG(review.rating)', 'avg')
+      .addSelect('COUNT(review.id)', 'count')
+      .where('review.course_id IN (:...courseIds)', { courseIds })
+      .groupBy('review.course_id')
+      .getRawMany()
+
+    const reviewMap = new Map(
+      reviewStatsBatch.map((r: any) => [
+        parseInt(r.courseId, 10),
+        {
+          avg: Math.round(parseFloat(r.avg ?? '0') * 10) / 10,
+          count: parseInt(r.count ?? '0', 10),
+        },
+      ])
+    )
+
+    const coursesWithStats = courses.map((course) => ({
+      globalId: course.globalId,
+      title: course.title,
+      slug: course.slug,
+      status: course.status,
+      totalEnrollments: enrollmentMap.get(course.id) ?? 0,
+      averageRating: reviewMap.get(course.id)?.avg ?? 0,
+      totalReviews: reviewMap.get(course.id)?.count ?? 0,
+    }))
 
     // Tổng students và reviews
     const totalStudents = coursesWithStats.reduce(
@@ -93,6 +113,32 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
         ? coursesWithStats.reduce((sum, c) => sum + c.averageRating, 0) /
             coursesWithStats.filter((c) => c.averageRating > 0).length || 0
         : 0
+
+    // Enrollment trend (last 30 days)
+    const thirtyDaysAgo = new Date()
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+
+    const enrollmentTrendRaw = await this.enrollmentRepository
+      .createQueryBuilder('enrollment')
+      .select("TO_CHAR(enrollment.created_at, 'YYYY-MM-DD')", 'date')
+      .addSelect('COUNT(enrollment.id)', 'count')
+      .where('enrollment.course_id IN (:...courseIds)', { courseIds })
+      .andWhere('enrollment.created_at >= :since', { since: thirtyDaysAgo })
+      .groupBy("TO_CHAR(enrollment.created_at, 'YYYY-MM-DD')")
+      .orderBy('date', 'ASC')
+      .getRawMany()
+
+    // Fill in missing days with 0
+    const enrollmentTrend: { date: string; count: number }[] = []
+    const now = new Date()
+    for (let d = new Date(thirtyDaysAgo); d <= now; d.setDate(d.getDate() + 1)) {
+      const dateStr = d.toISOString().split('T')[0]
+      const found = enrollmentTrendRaw.find((r: any) => r.date === dateStr)
+      enrollmentTrend.push({
+        date: dateStr,
+        count: found ? parseInt(found.count, 10) : 0,
+      })
+    }
 
     // Reviews gần đây
     const recentReviews = await this.reviewRepository
@@ -118,6 +164,7 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
         userName: `${r.user.firstName} ${r.user.lastName}`,
         createdAt: r.createdAt,
       })),
+      enrollmentTrend,
     }
   }
 }

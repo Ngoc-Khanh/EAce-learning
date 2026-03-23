@@ -1,3 +1,4 @@
+import { UserStatuses } from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt'
 import * as argon2 from 'argon2'
@@ -6,7 +7,10 @@ import {
   ILoginResult,
   ILoginUseCase,
 } from 'src/application/contracts/auth'
-import { InvalidCredentialsException } from 'src/domain/exceptions'
+import {
+  InvalidCredentialsException,
+  UserBannedException,
+} from 'src/domain/exceptions'
 import { IUserRepository } from 'src/domain/ports/repositories'
 
 @Injectable()
@@ -26,6 +30,14 @@ export class LoginUseCase implements ILoginUseCase {
 
     const isPasswordValid = await argon2.verify(user.password, command.password)
     if (!isPasswordValid) throw new InvalidCredentialsException()
+
+    // Block banned/inactive users from logging in
+    if (
+      user.status === UserStatuses.BANNED ||
+      user.status === UserStatuses.INACTIVE
+    ) {
+      throw new UserBannedException()
+    }
 
     const accessToken = this.jwtService.sign({
       sub: user.globalId,

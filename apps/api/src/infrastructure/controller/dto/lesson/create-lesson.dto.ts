@@ -10,6 +10,8 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  MaxLength,
+  Min,
   MinLength,
 } from 'class-validator'
 
@@ -17,26 +19,31 @@ export class CreateLessonBodyDto implements ICreateLessonBodyDto {
   @ApiProperty({ example: 'Bài 1: Cài đặt môi trường' })
   @IsString()
   @MinLength(1)
+  @MaxLength(255)
   title: string
 
   @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
+  @MaxLength(100000)
   content?: string | null
 
   @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
+  @MaxLength(2048)
   videoUrl?: string | null
 
   @ApiProperty({ required: false, example: 600 })
   @IsOptional()
   @IsNumber()
+  @Min(0)
   duration?: number
 
   @ApiProperty({ required: false })
   @IsOptional()
   @IsNumber()
+  @Min(0)
   order?: number
 
   @ApiProperty({ enum: LessonTypes, example: LessonTypes.VIDEO })

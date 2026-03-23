@@ -9,6 +9,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  MaxLength,
   Min,
   MinLength,
 } from 'class-validator'
@@ -17,16 +18,19 @@ export class CreateCourseBodyDto implements ICreateCourseBodyDto {
   @ApiProperty({ example: 'Khóa học NestJS từ cơ bản đến nâng cao' })
   @IsString()
   @MinLength(1)
+  @MaxLength(255)
   title: string
 
   @ApiProperty({ required: false, example: 'Học NestJS với các dự án thực tế' })
   @IsOptional()
   @IsString()
+  @MaxLength(5000)
   description?: string | null
 
   @ApiProperty({ required: false })
   @IsOptional()
   @IsString()
+  @MaxLength(2048)
   thumbnail?: string | null
 
   @ApiProperty({ example: 299000 })

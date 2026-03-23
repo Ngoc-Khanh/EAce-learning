@@ -106,49 +106,50 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
     const courseProgress =
       totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0
 
-    // === TỰ ĐỘNG TẠO CERTIFICATE + NOTIFICATION KHI HOÀN THÀNH 100% ===
+    // Auto-create certificate + notification when course is 100% complete
     if (courseProgress === 100) {
-      // Kiểm tra đã có certificate chưa (tránh tạo trùng)
-      const existingCert = await this.certificateRepository.findOneBy({
-        userId: user.id,
-        courseId: section.courseId,
-      })
-
-      if (!existingCert) {
-        // Lấy thông tin course để dùng trong notification
-        const courseEntity = await this.enrollmentRepository.findOne({
-          where: { userId: user.id, courseId: section.courseId },
-          relations: ['course'],
-        })
-        const courseTitle = courseEntity?.course?.title ?? 'course'
-
-        // Tạo certificate
-        const code = `EACE-${new Date().getFullYear()}-${randomUUID().slice(0, 8).toUpperCase()}`
-        await this.certificateRepository.save({
-          globalId: randomUUID(),
+      try {
+        // Check if certificate already exists (prevent duplicates)
+        const existingCert = await this.certificateRepository.findOneBy({
           userId: user.id,
           courseId: section.courseId,
-          code,
-          issuedAt: new Date(),
         })
 
-        // Tạo notification — hoàn thành khóa học
-        await this.notificationService.create({
-          userGlobalId: user.globalId,
-          userId: user.id,
-          title: 'Chúc mừng! Bạn đã hoàn thành khóa học',
-          message: `Bạn đã hoàn thành khóa học "${courseTitle}". Chứng chỉ của bạn đã sẵn sàng với mã: ${code}`,
-          type: NotificationTypes.COURSE_COMPLETED,
-        })
+        if (!existingCert) {
+          const courseEntity = await this.enrollmentRepository.findOne({
+            where: { userId: user.id, courseId: section.courseId },
+            relations: ['course'],
+          })
+          const courseTitle = courseEntity?.course?.title ?? 'course'
 
-        // Tạo notification — chứng chỉ đã cấp
-        await this.notificationService.create({
-          userGlobalId: user.globalId,
-          userId: user.id,
-          title: 'Chứng chỉ đã được cấp',
-          message: `Chứng chỉ cho khóa học "${courseTitle}" đã được cấp. Mã xác thực: ${code}`,
-          type: NotificationTypes.CERTIFICATE_ISSUED,
-        })
+          const code = `EACE-${new Date().getFullYear()}-${randomUUID().slice(0, 8).toUpperCase()}`
+          await this.certificateRepository.save({
+            globalId: randomUUID(),
+            userId: user.id,
+            courseId: section.courseId,
+            code,
+            issuedAt: new Date(),
+          })
+
+          await this.notificationService.create({
+            userGlobalId: user.globalId,
+            userId: user.id,
+            title: 'Chúc mừng! Bạn đã hoàn thành khóa học',
+            message: `Bạn đã hoàn thành khóa học "${courseTitle}". Chứng chỉ của bạn đã sẵn sàng với mã: ${code}`,
+            type: NotificationTypes.COURSE_COMPLETED,
+          })
+
+          await this.notificationService.create({
+            userGlobalId: user.globalId,
+            userId: user.id,
+            title: 'Chứng chỉ đã được cấp',
+            message: `Chứng chỉ cho khóa học "${courseTitle}" đã được cấp. Mã xác thực: ${code}`,
+            type: NotificationTypes.CERTIFICATE_ISSUED,
+          })
+        }
+      } catch {
+        // Gracefully handle race condition (unique constraint violation)
+        // Certificate was already created by a concurrent request
       }
     }
 

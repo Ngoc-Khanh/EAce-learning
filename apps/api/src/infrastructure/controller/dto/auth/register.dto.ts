@@ -4,31 +4,36 @@ import {
 } from '@eace-learning/lib.types'
 import { Match } from '@eace-learning/lib.common/decorators'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsEmail, IsString, MinLength } from 'class-validator'
+import { IsEmail, IsString, MaxLength, MinLength } from 'class-validator'
 
 export class RegisterBodysDto implements IRegisterBodysDto {
   @ApiProperty({ example: 'johndoe' })
   @IsString()
   @MinLength(3)
+  @MaxLength(50)
   username: string
 
   @ApiProperty({ example: 'user@example.com' })
   @IsEmail()
+  @MaxLength(255)
   email: string
 
   @ApiProperty({ example: 'John' })
   @IsString()
   @MinLength(1)
+  @MaxLength(100)
   firstName: string
 
   @ApiProperty({ example: 'Doe' })
   @IsString()
   @MinLength(1)
+  @MaxLength(100)
   lastName: string
 
   @ApiProperty({ example: 'password123' })
   @IsString()
   @MinLength(6)
+  @MaxLength(128)
   password: string
 
   @ApiProperty({ example: 'password123' })

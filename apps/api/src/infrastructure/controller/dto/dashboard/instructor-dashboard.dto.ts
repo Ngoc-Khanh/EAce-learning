@@ -62,4 +62,10 @@ export class InstructorDashboardResponseDto implements IInstructorDashboardRespo
 
   @ApiProperty({ type: [InstructorRecentReviewDto] })
   recentReviews: InstructorRecentReviewDto[]
+
+  @ApiProperty({
+    type: [Object],
+    example: [{ date: '2026-03-01', count: 5 }],
+  })
+  enrollmentTrend: { date: string; count: number }[]
 }

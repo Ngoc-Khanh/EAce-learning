@@ -18,6 +18,6 @@ export const ConfigSchema = Joi.object<IConfigSchema>({
     .uri({ scheme: ['redis'] })
     .required(),
   DOCUMENT_STORE_URI: Joi.string().uri().required(),
-  JWT_SECRET: Joi.string().required(),
+  JWT_SECRET: Joi.string().min(32).required(),
   JWT_EXPIRES_IN: Joi.number().default(3600),
 })

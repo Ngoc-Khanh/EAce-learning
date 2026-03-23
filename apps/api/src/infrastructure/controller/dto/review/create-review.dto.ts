@@ -3,7 +3,15 @@ import {
   ICreateReviewResponseDto,
 } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsInt, IsOptional, IsString, IsUUID, Max, Min } from 'class-validator'
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Max,
+  MaxLength,
+  Min,
+} from 'class-validator'
 
 export class CreateReviewBodyDto implements ICreateReviewBodyDto {
   @ApiProperty({ example: 'uuid-of-course' })
@@ -19,6 +27,7 @@ export class CreateReviewBodyDto implements ICreateReviewBodyDto {
   @ApiProperty({ required: false, example: 'Khóa học rất hay và dễ hiểu!' })
   @IsOptional()
   @IsString()
+  @MaxLength(5000)
   comment?: string | null
 }
 

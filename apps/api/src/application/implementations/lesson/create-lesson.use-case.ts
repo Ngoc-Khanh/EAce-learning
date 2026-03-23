@@ -1,3 +1,4 @@
+import { UserRole } from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {
@@ -5,10 +6,15 @@ import {
   ICreateLessonResult,
   ICreateLessonUseCase,
 } from 'src/application/contracts/lesson'
-import { SectionNotFoundException } from 'src/domain/exceptions'
 import {
+  ForbiddenOwnershipException,
+  SectionNotFoundException,
+} from 'src/domain/exceptions'
+import {
+  ICourseRepository,
   ILessonRepository,
   ISectionRepository,
+  IUserRepository,
 } from 'src/domain/ports/repositories'
 
 @Injectable()
@@ -17,7 +23,11 @@ export class CreateLessonUseCase implements ICreateLessonUseCase {
     @Inject(ILessonRepository)
     private readonly lessonRepository: ILessonRepository,
     @Inject(ISectionRepository)
-    private readonly sectionRepository: ISectionRepository
+    private readonly sectionRepository: ISectionRepository,
+    @Inject(ICourseRepository)
+    private readonly courseRepository: ICourseRepository,
+    @Inject(IUserRepository)
+    private readonly userRepository: IUserRepository
   ) {}
 
   public async handle(
@@ -27,6 +37,22 @@ export class CreateLessonUseCase implements ICreateLessonUseCase {
       globalId: command.sectionGlobalId,
     })
     if (!section) throw new SectionNotFoundException(command.sectionGlobalId)
+
+    // Verify ownership: lookup requester, admins bypass
+    const course = await this.courseRepository.findOneBy({
+      id: section.courseId,
+    })
+    const requester = await this.userRepository.findOneBy({
+      globalId: command.instructorGlobalId,
+    })
+    if (
+      requester &&
+      requester.role !== UserRole.ADMIN &&
+      course &&
+      course.instructorId !== requester.id
+    ) {
+      throw new ForbiddenOwnershipException('lesson')
+    }
 
     let order = command.order
     if (order === undefined) {

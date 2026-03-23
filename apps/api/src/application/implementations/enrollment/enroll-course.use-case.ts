@@ -1,3 +1,4 @@
+import { CourseStatuses } from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {
@@ -7,7 +8,9 @@ import {
 } from 'src/application/contracts/enrollment'
 import {
   AlreadyEnrolledException,
+  CannotEnrollOwnCourseException,
   CourseNotFoundException,
+  CourseNotPublishedException,
   UserNotFoundException,
 } from 'src/domain/exceptions'
 import {
@@ -39,6 +42,16 @@ export class EnrollCourseUseCase implements IEnrollCourseUseCase {
       globalId: command.courseGlobalId,
     })
     if (!course) throw new CourseNotFoundException(command.courseGlobalId)
+
+    // Cannot enroll in unpublished courses
+    if (course.status !== CourseStatuses.PUBLISHED) {
+      throw new CourseNotPublishedException()
+    }
+
+    // Cannot enroll in own course
+    if (course.instructorId === user.id) {
+      throw new CannotEnrollOwnCourseException()
+    }
 
     const existing = await this.enrollmentRepository.findOneBy({
       userId: user.id,
