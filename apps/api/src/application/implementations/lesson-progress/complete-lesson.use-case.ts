@@ -121,6 +121,7 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
             relations: ['course'],
           })
           const courseTitle = courseEntity?.course?.title ?? 'course'
+          const courseSlug = (courseEntity?.course as any)?.slug
 
           const code = `EACE-${new Date().getFullYear()}-${randomUUID().slice(0, 8).toUpperCase()}`
           await this.certificateRepository.save({
@@ -137,6 +138,7 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
             title: 'Chúc mừng! Bạn đã hoàn thành khóa học',
             message: `Bạn đã hoàn thành khóa học "${courseTitle}". Chứng chỉ của bạn đã sẵn sàng với mã: ${code}`,
             type: NotificationTypes.COURSE_COMPLETED,
+            link: courseSlug ? `/apps/courses/${courseSlug}` : null,
           })
 
           await this.notificationService.create({
@@ -145,6 +147,7 @@ export class CompleteLessonUseCase implements ICompleteLessonUseCase {
             title: 'Chứng chỉ đã được cấp',
             message: `Chứng chỉ cho khóa học "${courseTitle}" đã được cấp. Mã xác thực: ${code}`,
             type: NotificationTypes.CERTIFICATE_ISSUED,
+            link: courseSlug ? `/apps/courses/${courseSlug}` : null,
           })
         }
       } catch {

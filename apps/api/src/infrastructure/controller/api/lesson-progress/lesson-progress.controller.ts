@@ -2,10 +2,12 @@ import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   ICompleteLessonResponseDto,
   IGetCourseProgressResponseDto,
+  IResetProgressResponseDto,
 } from '@eace-learning/lib.types'
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Inject,
   Param,
@@ -21,11 +23,14 @@ import {
 import {
   ICompleteLessonUseCase,
   IGetCourseProgressUseCase,
+  IResetProgressUseCase,
 } from 'src/application/contracts/lesson-progress'
 import { CurrentUser, JwtAuthGuard } from 'src/infrastructure/auth'
 import {
   CompleteLessonBodyDto,
   CompleteLessonResponseDto,
+  ResetProgressBodyDto,
+  ResetProgressResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Lesson Progress')
@@ -37,7 +42,9 @@ export class LessonProgressController {
     @Inject(ICompleteLessonUseCase)
     private readonly completeLessonUseCase: ICompleteLessonUseCase,
     @Inject(IGetCourseProgressUseCase)
-    private readonly getCourseProgressUseCase: IGetCourseProgressUseCase
+    private readonly getCourseProgressUseCase: IGetCourseProgressUseCase,
+    @Inject(IResetProgressUseCase)
+    private readonly resetProgressUseCase: IResetProgressUseCase
   ) {}
 
   @Post('/complete')
@@ -68,6 +75,23 @@ export class LessonProgressController {
       userGlobalId,
     })
     return ResponseDto.create<IGetCourseProgressResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Delete('/courses/:courseGlobalId/reset')
+  @ApiOperation({ summary: 'Reset all progress for a course' })
+  @ApiOkResponse({ type: ResetProgressResponseDto })
+  public async resetProgress(
+    @Param('courseGlobalId') courseGlobalId: string,
+    @CurrentUser('globalId') userGlobalId: string
+  ): Promise<ResponseDto<IResetProgressResponseDto>> {
+    const result = await this.resetProgressUseCase.handle({
+      courseGlobalId,
+      userGlobalId,
+    })
+    return ResponseDto.create<IResetProgressResponseDto>()
       .succeed()
       .attach(result)
       .build()

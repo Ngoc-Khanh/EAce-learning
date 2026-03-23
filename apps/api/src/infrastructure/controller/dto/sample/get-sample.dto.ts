@@ -14,6 +14,6 @@ export class GetSampleParamsDto implements IGetSampleParamsDto {
 }
 
 export class GetSampleResponseDto implements IGetSampleResponseDto {
-  @ApiProperty({ type: [SampleEntity] })
-  sample: ISampleEntity[]
+  @ApiProperty({ type: SampleEntity })
+  sample: ISampleEntity
 }

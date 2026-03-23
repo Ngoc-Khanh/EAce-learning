@@ -22,6 +22,7 @@ export class NotificationService implements INotificationService {
       title: notification.title,
       message: notification.message,
       type: notification.type,
+      link: notification.link ?? null,
       read: false,
       readAt: null,
     })
@@ -31,6 +32,7 @@ export class NotificationService implements INotificationService {
       title: notificationRepo.title,
       message: notificationRepo.message,
       type: notificationRepo.type,
+      link: notificationRepo.link,
       read: false,
       readAt: null,
       createdAt: notificationRepo.createdAt,

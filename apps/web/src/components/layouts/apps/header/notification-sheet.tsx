@@ -25,6 +25,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect } from 'react'
 import { useSocketContext } from '@/src/components/providers/socket'
+import { useRouter } from '@/src/lib/i18n/routing'
 import { toast } from 'sonner'
 
 const typeConfig: Record<
@@ -42,18 +43,25 @@ const typeConfig: Record<
 function NotificationItem({
   notification,
   onRead,
+  onNavigate,
 }: {
   notification: Notification
   onRead: (globalId: string) => void
+  onNavigate: (link: string) => void
 }) {
   const config = typeConfig[notification.type] ?? typeConfig.SYSTEM!
   const Icon = config.icon
 
   const timeAgo = getTimeAgo(notification.createdAt)
 
+  function handleClick() {
+    if (!notification.read) onRead(notification.globalId)
+    if (notification.link) onNavigate(notification.link)
+  }
+
   return (
     <div
-      onClick={() => !notification.read && onRead(notification.globalId)}
+      onClick={handleClick}
       className={cn(
         'flex cursor-pointer gap-3 border-b border-border px-4 py-3 transition-colors hover:bg-accent',
         !notification.read && 'bg-primary/5',
@@ -109,6 +117,7 @@ export function NotificationSheet() {
   const t = useTranslations('notification')
   const { userInfo } = useAppContext()
   const { lastNotification } = useSocketContext()
+  const router = useRouter()
 
   const {
     notifications,
@@ -144,6 +153,14 @@ export function NotificationSheet() {
       markAsRead(userInfo.accessToken, globalId)
     },
     [userInfo.accessToken, markAsRead],
+  )
+
+  const handleNavigate = useCallback(
+    (link: string) => {
+      setOpen(false)
+      router.push(link)
+    },
+    [router, setOpen],
   )
 
   const handleMarkAllRead = () => {
@@ -203,6 +220,7 @@ export function NotificationSheet() {
                   key={n.globalId}
                   notification={n}
                   onRead={handleRead}
+                  onNavigate={handleNavigate}
                 />
               ))}
               {hasMore && (

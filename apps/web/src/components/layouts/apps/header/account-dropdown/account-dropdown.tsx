@@ -15,7 +15,11 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from '@workspace/ui/components/alert-dialog'
-import { Avatar, AvatarFallback } from '@workspace/ui/components/avatar'
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@workspace/ui/components/avatar'
 import { Button } from '@workspace/ui/components/button'
 import {
   DropdownMenu,
@@ -41,7 +45,15 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useState } from 'react'
 
-function UserAvatar({ name, ring = false }: { name: string; ring?: boolean }) {
+function UserAvatar({
+  name,
+  avatar,
+  ring = false,
+}: {
+  name: string
+  avatar?: string | null
+  ring?: boolean
+}) {
   const initials = name
     .split(' ')
     .map((n) => n[0])
@@ -55,6 +67,7 @@ function UserAvatar({ name, ring = false }: { name: string; ring?: boolean }) {
         ring ? 'ring-2 ring-green-500 ring-offset-2 ring-offset-card' : ''
       }
     >
+      {avatar && <AvatarImage src={avatar} />}
       <AvatarFallback className="bg-primary text-xs font-medium text-primary-foreground">
         {initials}
       </AvatarFallback>
@@ -139,7 +152,7 @@ export function AccountDropdown() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative size-9 rounded-full p-0">
-            <UserAvatar name={userInfo.name} ring />
+            <UserAvatar name={userInfo.name} avatar={userInfo.avatar} ring />
           </Button>
         </DropdownMenuTrigger>
 
@@ -153,7 +166,7 @@ export function AccountDropdown() {
                   {userInfo.email}
                 </p>
               </div>
-              <UserAvatar name={userInfo.name} />
+              <UserAvatar name={userInfo.name} avatar={userInfo.avatar} />
             </div>
           </DropdownMenuLabel>
 

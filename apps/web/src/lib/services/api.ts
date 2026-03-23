@@ -20,17 +20,34 @@ async function request<T>(
 
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...customHeaders as Record<string, string>,
+    ...(customHeaders as Record<string, string>),
   }
 
-  if (token) {
-    headers['Authorization'] = `Bearer ${token}`
-  }
+  if (token) headers['Authorization'] = `Bearer ${token}`
 
   const res = await fetch(`${API_PREFIX}${path}`, {
     headers,
     body: body ? JSON.stringify(body) : undefined,
     ...rest,
+  })
+
+  const json: ApiResponse<T> = await res.json()
+  return json
+}
+
+async function uploadFile<T>(
+  path: string,
+  formData: FormData,
+  options: { token?: string } = {}
+): Promise<ApiResponse<T>> {
+  const headers: Record<string, string> = {}
+
+  if (options.token) headers['Authorization'] = `Bearer ${options.token}`
+
+  const res = await fetch(`${API_PREFIX}${path}`, {
+    method: 'POST',
+    headers,
+    body: formData,
   })
 
   const json: ApiResponse<T> = await res.json()
@@ -47,6 +64,12 @@ export const api = {
   patch: <T>(path: string, body?: unknown, opts?: RequestOptions) =>
     request<T>(path, { ...opts, method: 'PATCH', body }),
 
+  put: <T>(path: string, body?: unknown, opts?: RequestOptions) =>
+    request<T>(path, { ...opts, method: 'PUT', body }),
+
   delete: <T>(path: string, opts?: RequestOptions) =>
     request<T>(path, { ...opts, method: 'DELETE' }),
+
+  upload: <T>(path: string, formData: FormData, opts?: { token?: string }) =>
+    uploadFile<T>(path, formData, opts),
 }

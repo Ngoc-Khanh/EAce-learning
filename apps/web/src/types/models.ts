@@ -2,6 +2,7 @@
 export {
   CourseLevels,
   CourseStatuses,
+  LessonTypes,
   NotificationTypes,
   UserRole,
   UserStatuses,
@@ -17,6 +18,7 @@ export type {
   IGetCourseContentResponseDto,
   IGetMyCoursesResponseDto,
   IInstructorDashboardResponseDto,
+  IStudentDashboardResponseDto,
   IUpdateProfileParamsDto,
   IUpdateProfileResponseDto,
 } from '@eace-learning/lib.types'
@@ -79,6 +81,7 @@ export type Notification = {
   title: string
   message: string
   type: string
+  link: string | null
   read: boolean
   readAt: string | null
   createdAt: string

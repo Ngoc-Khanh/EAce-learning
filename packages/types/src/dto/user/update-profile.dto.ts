@@ -1,5 +1,5 @@
 export interface IUpdateProfileParamsDto {
-  firtName?: string
+  firstName?: string
   lastName?: string
   avatar?: string | null
 }

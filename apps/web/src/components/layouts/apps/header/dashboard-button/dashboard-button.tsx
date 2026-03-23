@@ -7,7 +7,7 @@ import { cn } from '@workspace/ui/lib/utils'
 import { LayoutDashboard } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-const ALLOWED_ROLES = ['ADMIN', 'INSTRUCTOR']
+const ALLOWED_ROLES = ['ADMIN', 'INSTRUCTOR', 'STUDENT']
 
 export function DashboardButton() {
   const { userInfo } = useAppContext()

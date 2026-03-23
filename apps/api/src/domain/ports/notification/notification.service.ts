@@ -6,6 +6,7 @@ export interface ICreateNotification {
   title: string
   message: string
   type: NotificationTypes
+  link?: string | null
 }
 
 export interface INotificationService {

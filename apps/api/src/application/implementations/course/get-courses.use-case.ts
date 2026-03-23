@@ -61,9 +61,10 @@ export class GetCoursesUseCase implements IGetCoursesUseCase {
       qb.andWhere('course.level = :level', { level: command.level })
 
     if (command.search)
-      qb.andWhere('course.title ILIKE :search', {
-        search: `%${command.search}%`,
-      })
+      qb.andWhere(
+        '(course.title ILIKE :search OR instructor.first_name ILIKE :search OR instructor.last_name ILIKE :search)',
+        { search: `%${command.search}%` }
+      )
 
     qb.orderBy('course.createdAt', 'DESC')
       .skip((page - 1) * limit)

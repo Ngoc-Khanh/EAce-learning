@@ -1,18 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common'
-import PDFDocument = require('pdfkit')
+import { join } from 'path'
 import {
   IDownloadCertificateCommand,
   IDownloadCertificateResult,
   IDownloadCertificateUseCase,
 } from 'src/application/contracts/certificate'
+import { IConfig } from 'src/domain/ports/config'
 import { CertificateNotFoundException } from 'src/domain/exceptions'
 import { ICertificateRepository } from 'src/domain/ports/repositories'
+import PDFDocument = require('pdfkit')
 
 @Injectable()
 export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
   public constructor(
     @Inject(ICertificateRepository)
-    private readonly certificateRepository: ICertificateRepository
+    private readonly certificateRepository: ICertificateRepository,
+    @Inject(IConfig)
+    private readonly config: IConfig
   ) {}
 
   public async handle(
@@ -32,11 +36,14 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
     )
     const code = certificate.code
 
+    const verifyUrl = `${this.config.app.frontendUrl}/apps/certificates/verify?code=${code}`
+
     const pdfBuffer = await this.generatePdf(
       studentName,
       courseTitle,
       issuedDate,
-      code
+      code,
+      verifyUrl
     )
 
     return {
@@ -49,7 +56,8 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
     studentName: string,
     courseTitle: string,
     issuedDate: string,
-    code: string
+    code: string,
+    verifyUrl: string
   ): Promise<Buffer> {
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({
@@ -62,6 +70,11 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc.on('data', (chunk: Buffer) => chunks.push(chunk))
       doc.on('end', () => resolve(Buffer.concat(chunks)))
       doc.on('error', reject)
+
+      // Register fonts that support Vietnamese
+      const fontsDir = join(__dirname, '..', '..', '..', 'assets', 'fonts')
+      doc.registerFont('Roboto', join(fontsDir, 'Roboto-Regular.ttf'))
+      doc.registerFont('Roboto-Bold', join(fontsDir, 'Roboto-Bold.ttf'))
 
       const width = doc.page.width
       const height = doc.page.height
@@ -84,7 +97,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(14)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('EACE LEARNING PLATFORM', 0, 70, {
           align: 'center',
           width,
@@ -93,7 +106,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(36)
         .fillColor('#1e3a5f')
-        .font('Helvetica-Bold')
+        .font('Roboto-Bold')
         .text('CERTIFICATE', 0, 100, {
           align: 'center',
           width,
@@ -102,7 +115,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(16)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('OF COMPLETION', 0, 145, {
           align: 'center',
           width,
@@ -122,7 +135,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(13)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('This is to certify that', 0, 200, {
           align: 'center',
           width,
@@ -132,7 +145,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(30)
         .fillColor('#1e3a5f')
-        .font('Helvetica-Bold')
+        .font('Roboto-Bold')
         .text(studentName, 0, 230, {
           align: 'center',
           width,
@@ -152,7 +165,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(13)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('has successfully completed the course', 0, 285, {
           align: 'center',
           width,
@@ -162,7 +175,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(22)
         .fillColor('#2563eb')
-        .font('Helvetica-Bold')
+        .font('Roboto-Bold')
         .text(courseTitle, 80, 315, {
           align: 'center',
           width: width - 160,
@@ -175,19 +188,19 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(11)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('Date of Issue', 120, footerY, { align: 'left' })
       doc
         .fontSize(13)
         .fillColor('#1e3a5f')
-        .font('Helvetica-Bold')
+        .font('Roboto-Bold')
         .text(issuedDate, 120, footerY + 18, { align: 'left' })
 
       // Certificate code
       doc
         .fontSize(11)
         .fillColor('#6b7280')
-        .font('Helvetica')
+        .font('Roboto')
         .text('Certificate Code', width - 300, footerY, {
           align: 'right',
           width: 180,
@@ -195,7 +208,7 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(13)
         .fillColor('#1e3a5f')
-        .font('Helvetica-Bold')
+        .font('Roboto-Bold')
         .text(code, width - 300, footerY + 18, {
           align: 'right',
           width: 180,
@@ -213,9 +226,9 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
       doc
         .fontSize(9)
         .fillColor('#9ca3af')
-        .font('Helvetica')
+        .font('Roboto')
         .text(
-          `Verify this certificate at: eace-learning.com/certificates/verify?code=${code}`,
+          `Verify this certificate at: ${verifyUrl}`,
           0,
           footerY + 70,
           { align: 'center', width }

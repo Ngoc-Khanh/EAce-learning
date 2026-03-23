@@ -14,6 +14,7 @@ export interface INotificationPayload {
   title: string
   message: string
   type: NotificationTypes
+  link: string | null
   read: boolean
   readAt: Date | null
   createdAt: Date

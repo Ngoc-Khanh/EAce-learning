@@ -28,6 +28,7 @@ import {
 import { Link } from '@/src/lib/i18n'
 import { api } from '@/src/lib/services/api'
 import { toast } from 'sonner'
+import { QuizPlayer } from './_components/quiz-player'
 
 interface LessonDetail {
   globalId: string
@@ -414,8 +415,13 @@ export default function LessonPage() {
             </button>
           </div>
 
+          {/* Quiz content */}
+          {lesson.type.toUpperCase() === 'QUIZ' && lesson.content && (
+            <QuizPlayer quizGlobalId={lesson.content} token={token} />
+          )}
+
           {/* Text content */}
-          {lesson.content && (
+          {lesson.type.toUpperCase() !== 'QUIZ' && lesson.content && (
             <div className="prose prose-neutral dark:prose-invert max-w-none text-sm leading-relaxed">
               <div
                 className="whitespace-pre-wrap"

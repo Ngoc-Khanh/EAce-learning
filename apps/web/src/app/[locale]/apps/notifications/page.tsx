@@ -16,6 +16,7 @@ interface Notification {
   title: string
   message: string
   type: string
+  link: string | null
   read: boolean
   readAt: string | null
   createdAt: string
@@ -116,6 +117,7 @@ export default function NotificationsPage() {
               className={`cursor-pointer transition-colors ${!notification.read ? 'border-primary/50 bg-primary/5' : ''}`}
               onClick={() => {
                 if (!notification.read) handleMarkRead(notification.globalId)
+                if (notification.link) router.push(notification.link)
               }}
             >
               <CardContent className="flex items-start gap-3 pt-4">
