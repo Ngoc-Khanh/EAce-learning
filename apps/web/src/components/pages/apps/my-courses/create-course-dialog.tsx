@@ -1,7 +1,7 @@
 'use client'
 
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
-import { DASHBOARD_MANAGE_COURSE_ROUTE } from '@/src/lib/consts/routes'
+import { MY_COURSES_MANAGE_ROUTE } from '@/src/lib/consts/routes'
 import { useRouter } from '@/src/lib/i18n/routing'
 import { api } from '@/src/lib/services/api'
 import type {
@@ -105,7 +105,7 @@ const CreateCourseDialog = ({
         resetForm()
         onClose()
         onSuccess?.()
-        router.push(DASHBOARD_MANAGE_COURSE_ROUTE(res.data.slug))
+        router.push(MY_COURSES_MANAGE_ROUTE(res.data.slug))
       } else {
         toast.error(res.message?.[0] || 'Error')
       }

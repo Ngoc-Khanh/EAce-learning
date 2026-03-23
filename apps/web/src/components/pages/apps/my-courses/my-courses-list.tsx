@@ -87,7 +87,7 @@ const MyCoursesList = () => {
   } = useMyCoursesStore()
 
   const canCreate = [UserRole.ADMIN, UserRole.INSTRUCTOR].includes(
-    userInfo.role as UserRole,
+    userInfo.role as UserRole
   )
 
   const tabs = canCreate ? instructorTabs : studentTabs
@@ -98,9 +98,7 @@ const MyCoursesList = () => {
 
   useEffect(() => {
     fetchCourses(userInfo.accessToken)
-    if (canCreate) {
-      fetchCreatedCourses(userInfo.accessToken)
-    }
+    if (canCreate) fetchCreatedCourses(userInfo.accessToken)
   }, [fetchCourses, fetchCreatedCourses, userInfo.accessToken, canCreate])
 
   const filteredCreatedCourses = canCreate
@@ -109,8 +107,7 @@ const MyCoursesList = () => {
           !searchKeywords ||
           course.title.toLowerCase().includes(searchKeywords.toLowerCase())
 
-        const matchesTab =
-          activeTab === 'all' || course.status === activeTab
+        const matchesTab = activeTab === 'all' || course.status === activeTab
 
         return matchesSearch && matchesTab
       })
@@ -166,7 +163,7 @@ const MyCoursesList = () => {
               className={cn(
                 'mr-1 flex h-8 cursor-pointer items-center rounded-lg border-[0.5px] border-transparent px-3 py-1.75 text-[13px] leading-4.5 font-medium text-muted-foreground hover:bg-accent',
                 activeTab === tab.value &&
-                  'border-border bg-accent text-foreground shadow-xs',
+                  'border-border bg-accent text-foreground shadow-xs'
               )}
             >
               {tab.icon}

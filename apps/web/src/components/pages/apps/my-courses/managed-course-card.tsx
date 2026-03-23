@@ -1,6 +1,6 @@
 'use client'
 
-import { DASHBOARD_MANAGE_COURSE_ROUTE } from '@/src/lib/consts/routes'
+import { MY_COURSES_MANAGE_ROUTE } from '@/src/lib/consts/routes'
 import type { CreatedCourse } from '@/src/types/models'
 import { CourseStatuses } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
@@ -25,7 +25,7 @@ const ManagedCourseCard = ({ course }: ManagedCourseCardProps) => {
 
   return (
     <Link
-      href={DASHBOARD_MANAGE_COURSE_ROUTE(course.slug)}
+      href={MY_COURSES_MANAGE_ROUTE(course.slug)}
       className="group relative col-span-1 inline-flex h-40 cursor-pointer flex-col rounded-xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-border-hover hover:bg-popover hover:shadow-[0_8px_24px_rgba(0,0,0,0.4)]"
     >
       {/* Header */}

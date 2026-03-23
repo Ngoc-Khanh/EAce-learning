@@ -1,6 +1,6 @@
 'use client'
 
-import { DASHBOARD_MANAGE_COURSE_ROUTE } from '@/src/lib/consts/routes'
+import { MY_COURSES_MANAGE_ROUTE } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n'
 import type {
   IAdminDashboardResponseDto,
@@ -256,7 +256,7 @@ function InstructorDashboardView({ data }: { data: IInstructorDashboardResponseD
                         </td>
                         <td className="py-3">
                           <Link
-                            href={DASHBOARD_MANAGE_COURSE_ROUTE(course.slug)}
+                            href={MY_COURSES_MANAGE_ROUTE(course.slug)}
                             className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
                           >
                             <Settings className="size-3" />

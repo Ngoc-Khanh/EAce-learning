@@ -15,9 +15,14 @@ export const PROFILE_ROUTE = '/apps/profile'
 export const MY_COURSES_ROUTE = '/apps/my-courses'
 export const DASHBOARD_ROUTE = '/apps/dashboard'
 export const DASHBOARD_CREATE_COURSE_ROUTE = '/apps/dashboard/courses/create'
-export const DASHBOARD_MANAGE_COURSE_ROUTE = (slug: string) =>
-  `/apps/dashboard/courses/${slug}/manage`
 export const DASHBOARD_CREATE_CATEGORY_ROUTE = '/apps/dashboard/categories/create'
+
+// Instructor manage course (under my-courses)
+export const MY_COURSES_MANAGE_ROUTE = (slug: string) =>
+  `/apps/my-courses/${slug}/manage`
+
+/** @deprecated Use MY_COURSES_MANAGE_ROUTE instead */
+export const DASHBOARD_MANAGE_COURSE_ROUTE = MY_COURSES_MANAGE_ROUTE
 
 // Public routes
 export const COURSES_ROUTE = '/apps/courses'

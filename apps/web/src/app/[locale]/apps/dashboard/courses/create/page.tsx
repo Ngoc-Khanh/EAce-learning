@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  DASHBOARD_MANAGE_COURSE_ROUTE,
+  MY_COURSES_MANAGE_ROUTE,
   DASHBOARD_ROUTE,
   LOGIN_ROUTE,
 } from '@/src/lib/consts/routes'
@@ -95,7 +95,7 @@ export default function CreateCoursePage() {
       )
       if (res.success && res.data) {
         toast.success(t('courseCreated'))
-        router.push(DASHBOARD_MANAGE_COURSE_ROUTE(res.data.slug))
+        router.push(MY_COURSES_MANAGE_ROUTE(res.data.slug))
       } else {
         toast.error(res.message?.[0] || 'Error')
       }
