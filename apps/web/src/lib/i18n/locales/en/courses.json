@@ -50,6 +50,11 @@
     "reviewPlaceholder": "Share your experience with this course...",
     "reviewSuccess": "Review submitted!",
     "noReviews": "No reviews yet.",
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply...",
+    "submitReply": "Submit",
+    "replySuccess": "Reply submitted!",
+    "instructorReply": "Instructor reply",
     "tabs": {
       "all": "All",
       "inProgress": "In Progress",
