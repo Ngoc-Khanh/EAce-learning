@@ -221,7 +221,7 @@ export function ActivityLog({
               {/* Timeline items */}
               <div className="relative ml-6">
                 {/* Vertical line */}
-                <div className="absolute top-5 bottom-5 left-5 w-0.5 bg-border" />
+                <div className="absolute top-5 bottom-5 left-4.75 w-0.5 bg-border" />
 
                 <div className="space-y-0">
                   {group.items.map((item) => {

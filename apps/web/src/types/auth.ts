@@ -33,3 +33,18 @@ export const forgotPasswordSchema = (t: (key: string) => string) =>
 export type ForgotPasswordFormValues = z.infer<
   ReturnType<typeof forgotPasswordSchema>
 >
+
+export const resetPasswordSchema = (t: (key: string) => string) =>
+  z
+    .object({
+      newPassword: z.string().min(6, t('passwordMin')),
+      confirmNewPassword: z.string().min(1, t('required')),
+    })
+    .refine((data) => data.newPassword === data.confirmNewPassword, {
+      message: t('passwordMismatch'),
+      path: ['confirmNewPassword'],
+    })
+
+export type ResetPasswordFormValues = z.infer<
+  ReturnType<typeof resetPasswordSchema>
+>

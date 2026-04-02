@@ -2,6 +2,7 @@
 
 import { LOGIN_ROUTE } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n/routing'
+import { api } from '@/src/lib/services/api'
 import {
   forgotPasswordSchema,
   type ForgotPasswordFormValues,
@@ -35,11 +36,17 @@ export default function ForgotPasswordPage() {
 
   const { isSubmitting } = form.formState
 
-  async function onSubmit(_values: ForgotPasswordFormValues) {
+  async function onSubmit(values: ForgotPasswordFormValues) {
     try {
-      // TODO: Integrate with API when forgot-password endpoint is available
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      toast.success(t('success'))
+      const res = await api.post<{ message: string }>(
+        '/eace-learning/auths/forgot-password',
+        { email: values.email }
+      )
+      if (res.success) {
+        toast.success(t('success'))
+      } else {
+        toast.error(res.message?.[0] ?? t('error'))
+      }
     } catch {
       toast.error(t('error'))
     }

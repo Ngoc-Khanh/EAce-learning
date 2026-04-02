@@ -1,3 +1,5 @@
+import { signOut } from 'next-auth/react'
+
 const API_PREFIX = process.env.NEXT_PUBLIC_API_PREFIX ?? ''
 
 interface ApiResponse<T = unknown> {
@@ -10,6 +12,13 @@ interface ApiResponse<T = unknown> {
 interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown
   token?: string
+}
+
+function handleUnauthorized(res: Response): void {
+  if (res.status === 401 && typeof window !== 'undefined') {
+    const locale = window.location.pathname.split('/')[1] || 'en'
+    signOut({ callbackUrl: `/${locale}/login` })
+  }
 }
 
 async function request<T>(
@@ -31,6 +40,8 @@ async function request<T>(
     ...rest,
   })
 
+  handleUnauthorized(res)
+
   const json: ApiResponse<T> = await res.json()
   return json
 }
@@ -49,6 +60,8 @@ async function uploadFile<T>(
     headers,
     body: formData,
   })
+
+  handleUnauthorized(res)
 
   const json: ApiResponse<T> = await res.json()
   return json

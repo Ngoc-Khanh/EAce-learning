@@ -35,7 +35,7 @@ import {
   User,
   UserCircle,
 } from 'lucide-react'
-import { useSession } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import * as React from 'react'
@@ -70,6 +70,7 @@ export default function ProfilePage() {
   const ts = useTranslations('auth.statuses')
   const tv = useTranslations('auth.validation')
   const router = useRouter()
+  const locale = useLocale()
   const { updateAvatar } = useAppContext()
   const { data: session, status } = useSession()
 
@@ -85,6 +86,7 @@ export default function ProfilePage() {
   const [cropDialogOpen, setCropDialogOpen] = React.useState(false)
   const [cropImageSrc, setCropImageSrc] = React.useState<string | null>(null)
   const avatarInputRef = React.useRef<HTMLInputElement>(null)
+  const previousAvatarRef = React.useRef<string | null>(null)
 
   const token = session?.user?.accessToken
 
@@ -129,10 +131,24 @@ export default function ProfilePage() {
     e.target.value = ''
   }
 
+  function handleAvatarCropped(previewUrl: string) {
+    previousAvatarRef.current = avatarPreview ?? profile?.avatar ?? null
+    setAvatarPreview(previewUrl)
+    updateAvatar(previewUrl)
+  }
+
   function handleAvatarUploaded(avatarUrl: string) {
     setAvatarPreview(avatarUrl)
     setProfile((prev) => (prev ? { ...prev, avatar: avatarUrl } : prev))
     updateAvatar(avatarUrl)
+    previousAvatarRef.current = null
+  }
+
+  function handleAvatarUploadFailed() {
+    const fallback = previousAvatarRef.current
+    setAvatarPreview(fallback)
+    updateAvatar(fallback ?? '')
+    previousAvatarRef.current = null
   }
 
   async function handleProfileSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -168,6 +184,7 @@ export default function ProfilePage() {
     setIsUpdatingPassword(true)
 
     const formData = new FormData(e.currentTarget)
+    const currentPassword = formData.get('currentPassword') as string
     const newPassword = formData.get('newPassword') as string
     const confirmNewPassword = formData.get('confirmNewPassword') as string
 
@@ -183,10 +200,17 @@ export default function ProfilePage() {
     }
 
     try {
-      // TODO: Integrate when change-password API is available
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      toast.success(t('passwordUpdated'))
-      e.currentTarget.reset()
+      const res = await api.patch<{ message: string }>(
+        '/eace-learning/auths/change-password',
+        { currentPassword, newPassword, confirmNewPassword },
+        { token }
+      )
+      if (res.success) {
+        toast.success(t('passwordUpdated'))
+        signOut({ callbackUrl: `/${locale}/login` })
+      } else {
+        toast.error(res.message?.[0] ?? t('error'))
+      }
     } catch {
       toast.error(t('error'))
     } finally {
@@ -386,7 +410,9 @@ export default function ProfilePage() {
         imageSrc={cropImageSrc}
         token={token!}
         onClose={() => setCropDialogOpen(false)}
+        onCropped={handleAvatarCropped}
         onUploaded={handleAvatarUploaded}
+        onUploadFailed={handleAvatarUploadFailed}
       />
     </div>
   )

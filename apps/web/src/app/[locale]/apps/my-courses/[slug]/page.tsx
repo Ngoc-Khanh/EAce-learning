@@ -1,6 +1,9 @@
 'use client'
 
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
+import { LESSON_ROUTE } from '@/src/lib/consts/routes'
+import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 import { cn } from '@workspace/ui/lib/utils'
 import {
   BookOpen,
@@ -13,9 +16,6 @@ import {
 } from 'lucide-react'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { LESSON_ROUTE } from '@/src/lib/consts/routes'
-import { Link } from '@/src/lib/i18n'
-import { api } from '@/src/lib/services/api'
 
 interface CourseDetail {
   globalId: string
@@ -73,11 +73,9 @@ export default function MyCourseDetailPage() {
       setIsLoading(true)
       try {
         const [courseRes, contentRes] = await Promise.all([
-          api.get<{ course: CourseDetail }>(
-            `/eace-learning/courses/${slug}`,
-          ),
+          api.get<{ course: CourseDetail }>(`/eace-learning/courses/${slug}`),
           api.get<{ sections: Section[] }>(
-            `/eace-learning/courses/${slug}/content`,
+            `/eace-learning/courses/${slug}/content`
           ),
         ])
 
@@ -86,7 +84,7 @@ export default function MyCourseDetailPage() {
 
           const progressRes = await api.get<CourseProgress>(
             `/eace-learning/progress/courses/${courseRes.data.course.globalId}`,
-            { token: userInfo.accessToken },
+            { token: userInfo.accessToken }
           )
           if (progressRes.success && progressRes.data) {
             setProgress(progressRes.data)
@@ -94,9 +92,7 @@ export default function MyCourseDetailPage() {
         }
         if (contentRes.success && contentRes.data) {
           setSections(contentRes.data.sections)
-          setExpandedSections(
-            contentRes.data.sections.map((s) => s.globalId),
-          )
+          setExpandedSections(contentRes.data.sections.map((s) => s.globalId))
         }
       } finally {
         setIsLoading(false)
@@ -106,7 +102,7 @@ export default function MyCourseDetailPage() {
   }, [slug, userInfo.accessToken])
 
   const completedSet = new Set(
-    progress?.lessons.filter((l) => l.completed).map((l) => l.globalId) ?? [],
+    progress?.lessons.filter((l) => l.completed).map((l) => l.globalId) ?? []
   )
 
   const nextLesson = sections
@@ -115,7 +111,7 @@ export default function MyCourseDetailPage() {
 
   const toggleSection = (id: string) => {
     setExpandedSections((prev) =>
-      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
     )
   }
 
@@ -134,16 +130,16 @@ export default function MyCourseDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="bg-background flex h-0 grow items-center justify-center">
-        <div className="text-text-tertiary text-sm">Đang tải...</div>
+      <div className="flex h-0 grow items-center justify-center bg-background">
+        <div className="text-sm text-text-tertiary">Đang tải...</div>
       </div>
     )
   }
 
   if (!course) {
     return (
-      <div className="bg-background flex h-0 grow items-center justify-center">
-        <div className="text-text-tertiary text-sm">
+      <div className="flex h-0 grow items-center justify-center bg-background">
+        <div className="text-sm text-text-tertiary">
           Không tìm thấy khoá học
         </div>
       </div>
@@ -152,15 +148,15 @@ export default function MyCourseDetailPage() {
 
   const totalDuration = sections.reduce(
     (sum, s) => sum + s.lessons.reduce((ls, l) => ls + l.duration, 0),
-    0,
+    0
   )
 
   return (
-    <div className="bg-background flex h-0 shrink-0 grow flex-col overflow-y-auto">
+    <div className="flex h-0 shrink-0 grow flex-col overflow-y-auto bg-background">
       {/* Course header */}
       <div className="border-b border-border px-12 py-6">
         <div className="flex items-start gap-6">
-          <div className="bg-secondary flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl">
+          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-secondary">
             {course.thumbnail ? (
               <img
                 src={course.thumbnail}
@@ -168,17 +164,17 @@ export default function MyCourseDetailPage() {
                 className="size-full object-cover"
               />
             ) : (
-              <BookOpen className="text-muted-foreground size-7" />
+              <BookOpen className="size-7 text-muted-foreground" />
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-text-tertiary mb-1 text-xs font-medium">
+            <div className="mb-1 text-xs font-medium text-text-tertiary">
               {course.category.name} · {course.level}
             </div>
-            <h1 className="text-foreground mb-2 text-xl font-bold">
+            <h1 className="mb-2 text-xl font-bold text-foreground">
               {course.title}
             </h1>
-            <div className="text-text-tertiary flex flex-wrap items-center gap-4 text-xs">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-text-tertiary">
               <span>
                 {course.instructor.firstName} {course.instructor.lastName}
               </span>
@@ -196,7 +192,7 @@ export default function MyCourseDetailPage() {
           {nextLesson && (
             <Link
               href={`${LESSON_ROUTE(slug, nextLesson.globalId)}?from=my-courses`}
-              className="bg-primary hover:bg-primary/90 flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors"
+              className="flex shrink-0 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
             >
               <Play className="size-4" />
               Tiếp tục học
@@ -206,20 +202,20 @@ export default function MyCourseDetailPage() {
 
         {progress && (
           <div className="mt-5">
-            <div className="text-text-tertiary mb-1.5 flex items-center justify-between text-xs">
+            <div className="mb-1.5 flex items-center justify-between text-xs text-text-tertiary">
               <span>
-                {progress.completedLessons}/{progress.totalLessons} bài học
-                hoàn thành
+                {progress.completedLessons}/{progress.totalLessons} bài học hoàn
+                thành
               </span>
-              <span className="tabular-nums font-medium">
+              <span className="font-medium tabular-nums">
                 {progress.progress}%
               </span>
             </div>
-            <div className="bg-secondary h-2 w-full overflow-hidden rounded-full">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
               <div
                 className={cn(
                   'h-full rounded-full bg-linear-to-r transition-all duration-500',
-                  getProgressColor(progress.progress),
+                  getProgressColor(progress.progress)
                 )}
                 style={{ width: `${Math.max(progress.progress, 1)}%` }}
               />
@@ -230,7 +226,7 @@ export default function MyCourseDetailPage() {
 
       {/* Sections & Lessons */}
       <div className="px-12 py-6">
-        <h2 className="text-foreground mb-4 text-sm font-semibold">
+        <h2 className="mb-4 text-sm font-semibold text-foreground">
           Nội dung khoá học
         </h2>
         <div className="space-y-1">
@@ -238,30 +234,30 @@ export default function MyCourseDetailPage() {
             const expanded = expandedSections.includes(section.globalId)
             const sectionLessons = section.lessons
             const completedInSection = sectionLessons.filter((l) =>
-              completedSet.has(l.globalId),
+              completedSet.has(l.globalId)
             ).length
 
             return (
               <div key={section.globalId}>
                 <div
                   onClick={() => toggleSection(section.globalId)}
-                  className="hover:bg-accent flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 transition-colors"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2.5 transition-colors hover:bg-accent"
                 >
                   {expanded ? (
-                    <ChevronDown className="text-text-tertiary size-4" />
+                    <ChevronDown className="size-4 text-text-tertiary" />
                   ) : (
-                    <ChevronRight className="text-text-tertiary size-4" />
+                    <ChevronRight className="size-4 text-text-tertiary" />
                   )}
-                  <span className="text-foreground flex-1 text-[13px] font-semibold">
+                  <span className="flex-1 text-[13px] font-semibold text-foreground">
                     {section.title}
                   </span>
-                  <span className="text-text-tertiary text-[11px]">
+                  <span className="text-[11px] text-text-tertiary">
                     {completedInSection}/{sectionLessons.length}
                   </span>
                 </div>
 
                 {expanded && (
-                  <div className="border-border ml-3 border-l pl-3">
+                  <div className="ml-4.75 border-l border-border pl-3">
                     {sectionLessons.map((lesson) => {
                       const done = completedSet.has(lesson.globalId)
                       return (
@@ -269,24 +265,24 @@ export default function MyCourseDetailPage() {
                           key={lesson.globalId}
                           href={`${LESSON_ROUTE(slug, lesson.globalId)}?from=my-courses`}
                           className={cn(
-                            'hover:bg-accent group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors',
-                            done && 'opacity-70',
+                            'group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent',
+                            done && 'opacity-70'
                           )}
                         >
                           {done ? (
                             <CheckCircle2 className="size-4 shrink-0 text-[#4ADE80]" />
                           ) : (
-                            <Circle className="text-border-hover group-hover:text-text-tertiary size-4 shrink-0" />
+                            <Circle className="size-4 shrink-0 text-border-hover group-hover:text-text-tertiary" />
                           )}
                           <span
                             className={cn(
-                              'text-muted-foreground group-hover:text-foreground flex-1 text-[13px]',
-                              done && 'line-through',
+                              'flex-1 text-[13px] text-muted-foreground group-hover:text-foreground',
+                              done && 'line-through'
                             )}
                           >
                             {lesson.title}
                           </span>
-                          <span className="text-text-quaternary tabular-nums text-[11px]">
+                          <span className="text-[11px] text-text-quaternary tabular-nums">
                             {formatDuration(lesson.duration)}
                           </span>
                         </Link>

@@ -22,7 +22,9 @@ interface AvatarCropDialogProps {
   imageSrc: string | null
   token: string
   onClose: () => void
+  onCropped: (previewUrl: string) => void
   onUploaded: (avatarUrl: string) => void
+  onUploadFailed: () => void
 }
 
 async function getCroppedBlob(
@@ -68,30 +70,39 @@ export function AvatarCropDialog({
   imageSrc,
   token,
   onClose,
+  onCropped,
   onUploaded,
+  onUploadFailed,
 }: AvatarCropDialogProps) {
   const t = useTranslations('auth.profile')
   const [crop, setCrop] = React.useState({ x: 0, y: 0 })
   const [zoom, setZoom] = React.useState(1)
   const [croppedAreaPixels, setCroppedAreaPixels] = React.useState<Area | null>(null)
-  const [isUploading, setIsUploading] = React.useState(false)
+  const [isCropping, setIsCropping] = React.useState(false)
 
   const onCropComplete = React.useCallback((_: Area, croppedPixels: Area) => {
     setCroppedAreaPixels(croppedPixels)
   }, [])
 
   function handleOpenChange(nextOpen: boolean) {
-    if (!nextOpen && !isUploading) {
+    if (!nextOpen && !isCropping) {
       onClose()
     }
   }
 
   async function handleSave() {
     if (!imageSrc || !croppedAreaPixels) return
-    setIsUploading(true)
+    setIsCropping(true)
 
     try {
       const blob = await getCroppedBlob(imageSrc, croppedAreaPixels)
+      const previewUrl = URL.createObjectURL(blob)
+
+      // Optimistic: show preview immediately & close dialog
+      onCropped(previewUrl)
+      onClose()
+
+      // Upload in background
       const formData = new FormData()
       formData.append('file', blob, 'avatar.jpg')
 
@@ -102,16 +113,19 @@ export function AvatarCropDialog({
       )
 
       if (res.success && res.data) {
+        URL.revokeObjectURL(previewUrl)
         onUploaded(res.data.url)
         toast.success(t('avatarUpdated'))
-        onClose()
       } else {
+        URL.revokeObjectURL(previewUrl)
+        onUploadFailed()
         toast.error(res.message?.[0] ?? t('error'))
       }
     } catch {
+      onUploadFailed()
       toast.error(t('error'))
     } finally {
-      setIsUploading(false)
+      setIsCropping(false)
     }
   }
 
@@ -163,15 +177,15 @@ export function AvatarCropDialog({
           <Button
             variant="outline"
             onClick={onClose}
-            disabled={isUploading}
+            disabled={isCropping}
           >
             {t('cancel')}
           </Button>
-          <Button onClick={handleSave} disabled={isUploading}>
-            {isUploading ? (
+          <Button onClick={handleSave} disabled={isCropping}>
+            {isCropping ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                {t('uploading')}
+                {t('save')}
               </>
             ) : (
               t('save')

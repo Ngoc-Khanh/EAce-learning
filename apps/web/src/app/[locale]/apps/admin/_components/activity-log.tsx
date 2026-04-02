@@ -2,13 +2,7 @@
 
 import type { IAdminDashboardResponseDto } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
-import {
-  BookOpen,
-  GraduationCap,
-  Search,
-  Star,
-  Trophy,
-} from 'lucide-react'
+import { BookOpen, GraduationCap, Search, Star, Trophy } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 
@@ -108,11 +102,7 @@ const typeConfig = {
 
 /* ─── Main Component ─────────────────────────────────── */
 
-export function ActivityLog({
-  data,
-}: {
-  data: IAdminDashboardResponseDto
-}) {
+export function ActivityLog({ data }: { data: IAdminDashboardResponseDto }) {
   const t = useTranslations('dashboard')
   const [filter, setFilter] = useState<Filter>('all')
   const [search, setSearch] = useState('')
@@ -126,8 +116,7 @@ export function ActivityLog({
       const q = search.toLowerCase()
       items = items.filter(
         (i) =>
-          i.user.toLowerCase().includes(q) ||
-          i.course.toLowerCase().includes(q)
+          i.user.toLowerCase().includes(q) || i.course.toLowerCase().includes(q)
       )
     }
     return items
@@ -221,7 +210,7 @@ export function ActivityLog({
               {/* Timeline items */}
               <div className="relative ml-6">
                 {/* Vertical line */}
-                <div className="absolute top-5 bottom-5 left-5 w-0.5 bg-border" />
+                <div className="absolute top-5 bottom-5 left-4.75 w-0.5 bg-border" />
 
                 <div className="space-y-0">
                   {group.items.map((item) => {
@@ -292,7 +281,7 @@ export function ActivityLog({
                                     </div>
                                   )}
                                   {item.meta?.comment && (
-                                    <p className="mt-1 text-xs italic text-text-tertiary">
+                                    <p className="mt-1 text-xs text-text-tertiary italic">
                                       &ldquo;{item.meta.comment}&rdquo;
                                     </p>
                                   )}
@@ -301,7 +290,7 @@ export function ActivityLog({
                             </div>
 
                             {/* Time */}
-                            <span className="shrink-0 text-[11px] tabular-nums text-text-quaternary">
+                            <span className="shrink-0 text-[11px] text-text-quaternary tabular-nums">
                               {item.date.toLocaleTimeString([], {
                                 hour: '2-digit',
                                 minute: '2-digit',
