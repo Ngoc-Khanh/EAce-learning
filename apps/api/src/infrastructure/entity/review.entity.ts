@@ -41,6 +41,18 @@ export class ReviewEntity
   @Column({ type: 'text', nullable: true })
   comment: string | null
 
+  @ApiProperty({ nullable: true })
+  @Column({ type: 'text', nullable: true })
+  reply: string | null
+
+  @ApiProperty({ nullable: true })
+  @Column({ name: 'replied_by_id', nullable: true })
+  repliedById: number | null
+
+  @ApiProperty({ nullable: true })
+  @Column({ name: 'replied_at', type: 'timestamptz', nullable: true })
+  repliedAt: Date | null
+
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, {
     eager: false,
@@ -54,4 +66,9 @@ export class ReviewEntity
   })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
   course: ICourseEntity
+
+  @ApiProperty({ type: () => UserEntity, nullable: true })
+  @ManyToOne(() => UserEntity, { eager: false, nullable: true })
+  @JoinColumn({ name: 'replied_by_id', referencedColumnName: 'id' })
+  repliedBy: IUserEntity | null
 }

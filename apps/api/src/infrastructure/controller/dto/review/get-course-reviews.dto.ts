@@ -52,6 +52,15 @@ class ReviewItemDto {
 
   @ApiProperty({ type: () => ReviewUserDto })
   user: ReviewUserDto
+
+  @ApiProperty({ nullable: true })
+  reply: string | null
+
+  @ApiProperty({ nullable: true })
+  repliedAt: Date | null
+
+  @ApiProperty({ type: () => ReviewUserDto, nullable: true })
+  repliedBy: ReviewUserDto | null
 }
 
 export class GetCourseReviewsResponseDto implements IGetCourseReviewResponseDto {

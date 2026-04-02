@@ -33,7 +33,7 @@ export class GetCourseReviewsUseCase implements IGetCourseReviewsUseCase {
 
     const [reviews, total] = await this.reviewRepository.findAndCount({
       where: { courseId: course.id },
-      relations: ['user'],
+      relations: ['user', 'repliedBy'],
       order: { createdAt: 'DESC' },
       skip: (page - 1) * limit,
       take: limit,
@@ -62,6 +62,16 @@ export class GetCourseReviewsUseCase implements IGetCourseReviewsUseCase {
           lastName: review.user.lastName,
           avatar: review.user.avatar,
         },
+        reply: review.reply,
+        repliedAt: review.repliedAt,
+        repliedBy: review.repliedBy
+          ? {
+              globalId: review.repliedBy.globalId,
+              firstName: review.repliedBy.firstName,
+              lastName: review.repliedBy.lastName,
+              avatar: review.repliedBy.avatar,
+            }
+          : null,
       })),
       meta: new PaginationMetaDto(page, limit, total),
       averageRating: Math.round(averageRating * 10) / 10,
