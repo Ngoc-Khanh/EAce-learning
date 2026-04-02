@@ -360,8 +360,80 @@ export default function LessonPage() {
 
       {/* ── Main content ─────────────────────────────────── */}
       <div className="flex flex-1 flex-col overflow-y-auto">
+        {/* Title bar */}
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-border px-6 py-3">
+          <div className="flex items-center gap-3 min-w-0">
+            {(() => {
+              const typeKey =
+                lesson.type.toLowerCase() as keyof typeof lessonTypeIcon
+              const Icon = lessonTypeIcon[typeKey] ?? BookOpen
+              const color =
+                lessonTypeColor[typeKey] ?? 'text-muted-foreground'
+              return <Icon className={cn('size-4 shrink-0', color)} />
+            })()}
+            <div className="min-w-0">
+              <span className="text-[11px] font-medium uppercase tracking-wider text-text-quaternary">
+                {t('lesson')} {currentIndex + 1}/{allLessons.length}
+              </span>
+              <h1 className="truncate text-sm font-semibold text-foreground">
+                {lesson.title}
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Prev / Next */}
+            {prevLesson && (
+              <button
+                type="button"
+                onClick={() =>
+                  router.push(`${LESSON_ROUTE(slug, prevLesson.globalId)}${fromParam}`)
+                }
+                title={prevLesson.title}
+                className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground"
+              >
+                <ArrowLeft className="size-3.5" />
+                {t('prevLesson')}
+              </button>
+            )}
+            {nextLesson && (
+              <button
+                type="button"
+                onClick={() =>
+                  router.push(`${LESSON_ROUTE(slug, nextLesson.globalId)}${fromParam}`)
+                }
+                title={nextLesson.title}
+                className="flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground"
+              >
+                {t('nextLesson')}
+                <ArrowRight className="size-3.5" />
+              </button>
+            )}
+
+            {/* Complete button */}
+            <button
+              type="button"
+              onClick={handleComplete}
+              disabled={completing || isCompleted}
+              className={cn(
+                'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                isCompleted
+                  ? 'bg-[#4ADE80]/10 text-[#4ADE80]'
+                  : 'bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50',
+              )}
+            >
+              {completing ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <CheckCircle2 className="size-3.5" />
+              )}
+              {isCompleted ? t('lessonCompleted') : t('markComplete')}
+            </button>
+          </div>
+        </div>
+
         {/* Video player */}
-        {lesson.type === 'video' && lesson.videoUrl && (
+        {lesson.type.toLowerCase() === 'video' && lesson.videoUrl && (
           <div className="aspect-video w-full shrink-0 bg-black">
             <iframe
               src={getYouTubeEmbedUrl(lesson.videoUrl)}
@@ -372,49 +444,8 @@ export default function LessonPage() {
           </div>
         )}
 
-        {/* Lesson header + content */}
+        {/* Lesson content */}
         <div className="flex-1 px-8 py-6">
-          {/* Title bar */}
-          <div className="mb-6 flex items-start justify-between gap-4">
-            <div>
-              <div className="mb-1 flex items-center gap-2">
-                {(() => {
-                  const typeKey =
-                    lesson.type.toLowerCase() as keyof typeof lessonTypeIcon
-                  const Icon = lessonTypeIcon[typeKey] ?? BookOpen
-                  const color =
-                    lessonTypeColor[typeKey] ?? 'text-muted-foreground'
-                  return <Icon className={cn('size-4', color)} />
-                })()}
-                <span className="text-xs font-medium uppercase tracking-wider text-text-quaternary">
-                  {t('lesson')} {currentIndex + 1}/{allLessons.length}
-                </span>
-              </div>
-              <h1 className="text-xl font-bold text-foreground">
-                {lesson.title}
-              </h1>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleComplete}
-              disabled={completing || isCompleted}
-              className={cn(
-                'flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
-                isCompleted
-                  ? 'bg-[#4ADE80]/10 text-[#4ADE80]'
-                  : 'bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50',
-              )}
-            >
-              {completing ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <CheckCircle2 className="size-4" />
-              )}
-              {isCompleted ? t('lessonCompleted') : t('markComplete')}
-            </button>
-          </div>
-
           {/* Quiz content */}
           {lesson.type.toUpperCase() === 'QUIZ' && lesson.content && (
             <QuizPlayer quizGlobalId={lesson.content} token={token} />
@@ -431,48 +462,6 @@ export default function LessonPage() {
               />
             </div>
           )}
-
-          {/* Prev / Next navigation */}
-          <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
-            {prevLesson ? (
-              <button
-                type="button"
-                onClick={() =>
-                  router.push(`${LESSON_ROUTE(slug, prevLesson.globalId)}${fromParam}`)
-                }
-                className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground"
-              >
-                <ArrowLeft className="size-4" />
-                <div className="text-left">
-                  <div className="text-[10px] text-text-quaternary">
-                    {t('prevLesson')}
-                  </div>
-                  <div className="max-w-40 truncate">{prevLesson.title}</div>
-                </div>
-              </button>
-            ) : (
-              <div />
-            )}
-            {nextLesson ? (
-              <button
-                type="button"
-                onClick={() =>
-                  router.push(`${LESSON_ROUTE(slug, nextLesson.globalId)}${fromParam}`)
-                }
-                className="flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground"
-              >
-                <div className="text-right">
-                  <div className="text-[10px] text-text-quaternary">
-                    {t('nextLesson')}
-                  </div>
-                  <div className="max-w-40 truncate">{nextLesson.title}</div>
-                </div>
-                <ArrowRight className="size-4" />
-              </button>
-            ) : (
-              <div />
-            )}
-          </div>
         </div>
       </div>
     </div>
