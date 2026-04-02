@@ -162,6 +162,7 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
         comment: r.comment,
         courseTitle: r.course.title,
         userName: `${r.user.firstName} ${r.user.lastName}`,
+        userAvatar: r.user.avatar ?? null,
         createdAt: r.createdAt,
       })),
       enrollmentTrend,

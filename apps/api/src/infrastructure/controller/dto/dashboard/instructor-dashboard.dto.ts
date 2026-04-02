@@ -40,6 +40,9 @@ class InstructorRecentReviewDto {
   @ApiProperty({ example: 'John Doe' })
   userName: string
 
+  @ApiProperty({ nullable: true, example: null })
+  userAvatar: string | null
+
   @ApiProperty()
   createdAt: Date
 }
