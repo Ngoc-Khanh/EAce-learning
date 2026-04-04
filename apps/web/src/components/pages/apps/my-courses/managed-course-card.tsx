@@ -4,7 +4,7 @@ import { MY_COURSES_MANAGE_ROUTE } from '@/src/lib/consts/routes'
 import type { CreatedCourse } from '@/src/types/models'
 import { CourseStatuses } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
-import { GraduationCap, Settings, Star, Users } from 'lucide-react'
+import { BookOpen, GraduationCap, Settings, Star, Users } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/src/lib/i18n'
 
@@ -31,7 +31,15 @@ const ManagedCourseCard = ({ course }: ManagedCourseCardProps) => {
       {/* Header */}
       <div className="flex shrink-0 items-center gap-3 p-3.5 pb-2.5">
         <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
-          <GraduationCap className="size-5 text-muted-foreground" />
+          {course.thumbnail ? (
+            <img
+              src={course.thumbnail}
+              alt={course.title}
+              className="size-full object-cover"
+            />
+          ) : (
+            <BookOpen className="size-5 text-muted-foreground" />
+          )}
         </div>
         <div className="w-0 grow">
           <div className="mr-6 truncate text-sm leading-5 font-semibold text-foreground transition-colors group-hover:text-white">

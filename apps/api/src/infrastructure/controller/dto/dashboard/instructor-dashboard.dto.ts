@@ -14,6 +14,9 @@ class InstructorCourseDto {
   @ApiProperty({ example: 'PUBLISHED' })
   status: string
 
+  @ApiProperty({ nullable: true, example: null })
+  thumbnail: string | null
+
   @ApiProperty({ example: 120 })
   totalEnrollments: number
 

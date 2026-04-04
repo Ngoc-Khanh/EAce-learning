@@ -8,6 +8,7 @@ export interface IInstructorDashboardResponseDto {
     title: string
     slug: string
     status: string
+    thumbnail: string | null
     totalEnrollments: number
     averageRating: number
     totalReviews: number

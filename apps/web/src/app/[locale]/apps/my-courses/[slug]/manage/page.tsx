@@ -1,5 +1,12 @@
 'use client'
 
+import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
+import { ThumbnailUpload } from '@/src/components/shared/thumbnail-upload'
+import { MY_COURSES_ROUTE } from '@/src/lib/consts/routes'
+import { Link, useRouter } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
+import type { IGetCourseContentResponseDto } from '@/src/types/models'
+import { CourseLevels, CourseStatuses, LessonTypes } from '@/src/types/models'
 import {
   closestCenter,
   DndContext,
@@ -17,12 +24,6 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
-import { MY_COURSES_ROUTE } from '@/src/lib/consts/routes'
-import { Link, useRouter } from '@/src/lib/i18n'
-import { api } from '@/src/lib/services/api'
-import type { IGetCourseContentResponseDto } from '@/src/types/models'
-import { CourseLevels, CourseStatuses, LessonTypes } from '@/src/types/models'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -64,7 +65,6 @@ import {
   Plus,
   Settings,
   Trash2,
-  Users,
   X,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -122,7 +122,14 @@ function SortableLessonItem({
 }: {
   lesson: Lesson
   isEditing: boolean
-  editData: { title: string; content: string; videoUrl: string; duration: number; isFree: boolean; type: string }
+  editData: {
+    title: string
+    content: string
+    videoUrl: string
+    duration: number
+    isFree: boolean
+    type: string
+  }
   saving: boolean
   t: any
   tc: any
@@ -133,8 +140,14 @@ function SortableLessonItem({
   onDelete: () => void
   formatDuration: (s: number) => string
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id: lesson.globalId })
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: lesson.globalId })
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -148,62 +161,151 @@ function SortableLessonItem({
 
   if (isEditing) {
     return (
-      <div ref={setNodeRef} style={style} className="rounded-lg border border-dashed border-border bg-card p-3">
+      <div
+        ref={setNodeRef}
+        style={style}
+        className="rounded-lg border border-dashed border-border bg-card p-3"
+      >
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <Label className="text-[11px] text-text-tertiary">{t('lessonTitle')}</Label>
+              <Label className="text-[11px] text-text-tertiary">
+                {t('lessonTitle')}
+              </Label>
               <Input
                 value={editData.title}
-                onChange={(e) => onEditDataChange({ ...editData, title: e.target.value })}
+                onChange={(e) =>
+                  onEditDataChange({ ...editData, title: e.target.value })
+                }
                 className="h-8 text-sm"
                 autoFocus
               />
             </div>
             <div className="space-y-1">
-              <Label className="text-[11px] text-text-tertiary">{t('lessonType')}</Label>
-              <Select value={editData.type} onValueChange={(v) => onEditDataChange({ ...editData, type: v })}>
-                <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
+              <Label className="text-[11px] text-text-tertiary">
+                {t('lessonType')}
+              </Label>
+              <Select
+                value={editData.type}
+                onValueChange={(v) =>
+                  onEditDataChange({ ...editData, type: v })
+                }
+              >
+                <SelectTrigger className="h-8 text-sm">
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={LessonTypes.VIDEO}><span className="flex items-center gap-1.5"><Play className="size-3 text-blue-400" />{t('video')}</span></SelectItem>
-                  <SelectItem value={LessonTypes.TEXT}><span className="flex items-center gap-1.5"><FileText className="size-3 text-emerald-400" />{t('text')}</span></SelectItem>
-                  <SelectItem value={LessonTypes.QUIZ}><span className="flex items-center gap-1.5"><HelpCircle className="size-3 text-amber-400" />{t('quiz')}</span></SelectItem>
+                  <SelectItem value={LessonTypes.VIDEO}>
+                    <span className="flex items-center gap-1.5">
+                      <Play className="size-3 text-blue-400" />
+                      {t('video')}
+                    </span>
+                  </SelectItem>
+                  <SelectItem value={LessonTypes.TEXT}>
+                    <span className="flex items-center gap-1.5">
+                      <FileText className="size-3 text-emerald-400" />
+                      {t('text')}
+                    </span>
+                  </SelectItem>
+                  <SelectItem value={LessonTypes.QUIZ}>
+                    <span className="flex items-center gap-1.5">
+                      <HelpCircle className="size-3 text-amber-400" />
+                      {t('quiz')}
+                    </span>
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
           {editData.type === LessonTypes.VIDEO && (
             <div className="space-y-1">
-              <Label className="text-[11px] text-text-tertiary">{t('lessonVideoUrl')}</Label>
-              <Input value={editData.videoUrl} onChange={(e) => onEditDataChange({ ...editData, videoUrl: e.target.value })} className="h-8 text-sm" />
+              <Label className="text-[11px] text-text-tertiary">
+                {t('lessonVideoUrl')}
+              </Label>
+              <Input
+                value={editData.videoUrl}
+                onChange={(e) =>
+                  onEditDataChange({ ...editData, videoUrl: e.target.value })
+                }
+                className="h-8 text-sm"
+              />
             </div>
           )}
           {editData.type === LessonTypes.TEXT && (
             <div className="space-y-1">
-              <Label className="text-[11px] text-text-tertiary">{t('lessonContent')}</Label>
-              <Textarea value={editData.content} onChange={(e) => onEditDataChange({ ...editData, content: e.target.value })} rows={3} className="resize-none text-sm" />
+              <Label className="text-[11px] text-text-tertiary">
+                {t('lessonContent')}
+              </Label>
+              <Textarea
+                value={editData.content}
+                onChange={(e) =>
+                  onEditDataChange({ ...editData, content: e.target.value })
+                }
+                rows={3}
+                className="resize-none text-sm"
+              />
             </div>
           )}
           {editData.type === LessonTypes.QUIZ && (
-            <div className="rounded-md bg-amber-500/5 border border-amber-500/20 px-3 py-2 text-xs text-amber-500">
+            <div className="rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-500">
               {t('quizTypeHint')}
             </div>
           )}
           <div className="flex items-end gap-3">
             {editData.type === LessonTypes.VIDEO && (
               <div className="w-28 space-y-1">
-                <Label className="text-[11px] text-text-tertiary">{t('lessonDuration')}</Label>
-                <Input type="number" min={0} value={editData.duration} onChange={(e) => onEditDataChange({ ...editData, duration: Number(e.target.value) })} className="h-8 text-sm" />
+                <Label className="text-[11px] text-text-tertiary">
+                  {t('lessonDuration')}
+                </Label>
+                <Input
+                  type="number"
+                  min={0}
+                  value={editData.duration}
+                  onChange={(e) =>
+                    onEditDataChange({
+                      ...editData,
+                      duration: Number(e.target.value),
+                    })
+                  }
+                  className="h-8 text-sm"
+                />
               </div>
             )}
             <div className="flex items-center gap-2 pb-1">
-              <input type="checkbox" checked={editData.isFree} onChange={(e) => onEditDataChange({ ...editData, isFree: e.target.checked })} id="editIsFree" className="size-4 rounded border-border" />
-              <Label htmlFor="editIsFree" className="text-[11px] text-text-tertiary">{t('lessonIsFree')}</Label>
+              <input
+                type="checkbox"
+                checked={editData.isFree}
+                onChange={(e) =>
+                  onEditDataChange({ ...editData, isFree: e.target.checked })
+                }
+                id="editIsFree"
+                className="size-4 rounded border-border"
+              />
+              <Label
+                htmlFor="editIsFree"
+                className="text-[11px] text-text-tertiary"
+              >
+                {t('lessonIsFree')}
+              </Label>
             </div>
             <div className="ml-auto flex gap-2">
-              <Button variant="ghost" size="sm" className="h-8" onClick={onCancelEdit}>{tc('cancel')}</Button>
-              <Button size="sm" className="h-8" disabled={saving} onClick={onSave}>
-                {saving ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : null}
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-8"
+                onClick={onCancelEdit}
+              >
+                {tc('cancel')}
+              </Button>
+              <Button
+                size="sm"
+                className="h-8"
+                disabled={saving}
+                onClick={onSave}
+              >
+                {saving ? (
+                  <Loader2 className="mr-1 size-3.5 animate-spin" />
+                ) : null}
                 {t('saveChanges')}
               </Button>
             </div>
@@ -214,21 +316,46 @@ function SortableLessonItem({
   }
 
   return (
-    <div ref={setNodeRef} style={style} className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent">
-      <button type="button" {...attributes} {...listeners} className="cursor-grab touch-none text-text-quaternary opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent"
+    >
+      <button
+        type="button"
+        {...attributes}
+        {...listeners}
+        className="cursor-grab touch-none text-text-quaternary opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
+      >
         <GripVertical className="size-3" />
       </button>
       <Icon className={cn('size-4 shrink-0', color)} />
-      <span className="flex-1 text-[13px] text-muted-foreground">{lesson.title}</span>
+      <span className="flex-1 text-[13px] text-muted-foreground">
+        {lesson.title}
+      </span>
       {lesson.isFree && (
-        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">{t('lessonIsFree')}</span>
+        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
+          {t('lessonIsFree')}
+        </span>
       )}
-      <span className="text-[11px] tabular-nums text-text-quaternary">{formatDuration(lesson.duration)}</span>
+      <span className="text-[11px] text-text-quaternary tabular-nums">
+        {formatDuration(lesson.duration)}
+      </span>
       <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-        <button type="button" className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground" onClick={onEdit} title={t('editLesson')}>
+        <button
+          type="button"
+          className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground"
+          onClick={onEdit}
+          title={t('editLesson')}
+        >
           <Pencil className="size-3" />
         </button>
-        <button type="button" className="rounded p-1 text-text-quaternary hover:bg-red-500/10 hover:text-red-500" onClick={onDelete} title={t('deleteLesson')}>
+        <button
+          type="button"
+          className="rounded p-1 text-text-quaternary hover:bg-red-500/10 hover:text-red-500"
+          onClick={onDelete}
+          title={t('deleteLesson')}
+        >
           <Trash2 className="size-3" />
         </button>
       </div>
@@ -298,8 +425,14 @@ function SortableSection({
   onReorderLessons: (e: DragEndEvent) => void
   formatDuration: (s: number) => string
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-    useSortable({ id: section.globalId })
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: section.globalId })
 
   const [addLessonType, setAddLessonType] = useState<string>(LessonTypes.VIDEO)
 
@@ -313,44 +446,96 @@ function SortableSection({
     <div ref={setNodeRef} style={style}>
       {/* Section header */}
       <div className="group flex items-center gap-2 rounded-lg px-3 py-2.5 transition-colors hover:bg-accent">
-        <button type="button" {...attributes} {...listeners} className="cursor-grab touch-none text-text-quaternary opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing">
+        <button
+          type="button"
+          {...attributes}
+          {...listeners}
+          className="cursor-grab touch-none text-text-quaternary opacity-0 transition-opacity group-hover:opacity-100 active:cursor-grabbing"
+        >
           <GripVertical className="size-3.5" />
         </button>
-        <button type="button" onClick={onToggle} className="flex flex-1 items-center gap-2">
-          {expanded ? <ChevronDown className="size-4 text-text-tertiary" /> : <ChevronRight className="size-4 text-text-tertiary" />}
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex flex-1 items-center gap-2"
+        >
+          {expanded ? (
+            <ChevronDown className="size-4 text-text-tertiary" />
+          ) : (
+            <ChevronRight className="size-4 text-text-tertiary" />
+          )}
           {isEditing ? (
-            <div className="flex flex-1 items-center gap-2" onClick={(e) => e.stopPropagation()}>
+            <div
+              className="flex flex-1 items-center gap-2"
+              onClick={(e) => e.stopPropagation()}
+            >
               <Input
                 value={editSectionTitle}
                 onChange={(e) => onEditSectionTitleChange(e.target.value)}
                 className="h-7 flex-1 text-[13px]"
                 autoFocus
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') { e.preventDefault(); onSaveSection() }
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    onSaveSection()
+                  }
                   if (e.key === 'Escape') onCancelEditSection()
                 }}
               />
-              <Button size="sm" variant="ghost" className="h-7 px-2" disabled={savingSection} onClick={onSaveSection}>
-                {savingSection ? <Loader2 className="size-3 animate-spin" /> : <Check className="size-3" />}
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-7 px-2"
+                disabled={savingSection}
+                onClick={onSaveSection}
+              >
+                {savingSection ? (
+                  <Loader2 className="size-3 animate-spin" />
+                ) : (
+                  <Check className="size-3" />
+                )}
               </Button>
-              <Button size="sm" variant="ghost" className="h-7 px-2" onClick={onCancelEditSection}>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-7 px-2"
+                onClick={onCancelEditSection}
+              >
                 <X className="size-3" />
               </Button>
             </div>
           ) : (
-            <span className="flex-1 text-left text-[13px] font-semibold text-foreground">{section.title}</span>
+            <span className="flex-1 text-left text-[13px] font-semibold text-foreground">
+              {section.title}
+            </span>
           )}
         </button>
         {!isEditing && (
           <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
-            <span className="mr-1 text-[11px] text-text-tertiary">{section.lessons.length} {tc('lessons')}</span>
-            <button type="button" className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground" onClick={onEditSection} title={t('editSection')}>
+            <span className="mr-1 text-[11px] text-text-tertiary">
+              {section.lessons.length} {tc('lessons')}
+            </span>
+            <button
+              type="button"
+              className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground"
+              onClick={onEditSection}
+              title={t('editSection')}
+            >
               <Pencil className="size-3" />
             </button>
-            <button type="button" className="rounded p-1 text-text-quaternary hover:bg-red-500/10 hover:text-red-500" onClick={onDeleteSection} title={t('deleteSection')}>
+            <button
+              type="button"
+              className="rounded p-1 text-text-quaternary hover:bg-red-500/10 hover:text-red-500"
+              onClick={onDeleteSection}
+              title={t('deleteSection')}
+            >
               <Trash2 className="size-3" />
             </button>
-            <button type="button" className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground" onClick={onAddLesson}>
+            <button
+              type="button"
+              className="rounded p-1 text-text-quaternary hover:bg-secondary hover:text-foreground"
+              onClick={onAddLesson}
+            >
               <Plus className="size-3.5" />
             </button>
           </div>
@@ -359,9 +544,16 @@ function SortableSection({
 
       {/* Lessons */}
       {expanded && (
-        <div className="ml-3 border-l border-border pl-3">
-          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onReorderLessons}>
-            <SortableContext items={section.lessons.map((l) => l.globalId)} strategy={verticalListSortingStrategy}>
+        <div className="ml-10.25 border-l border-border pl-3">
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={onReorderLessons}
+          >
+            <SortableContext
+              items={section.lessons.map((l) => l.globalId)}
+              strategy={verticalListSortingStrategy}
+            >
               {section.lessons.map((lesson) => (
                 <SortableLessonItem
                   key={lesson.globalId}
@@ -384,7 +576,11 @@ function SortableSection({
 
           {/* Add lesson button */}
           {addingLessonFor !== section.globalId && (
-            <button type="button" onClick={onAddLesson} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-text-quaternary transition-colors hover:bg-accent hover:text-muted-foreground">
+            <button
+              type="button"
+              onClick={onAddLesson}
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-text-quaternary transition-colors hover:bg-accent hover:text-muted-foreground"
+            >
               <Plus className="size-3.5" />
               {t('addLesson')}
             </button>
@@ -394,56 +590,131 @@ function SortableSection({
           {addingLessonFor === section.globalId && (
             <>
               <Separator className="my-2" />
-              <form onSubmit={onSubmitAddLesson} className="space-y-3 rounded-lg border border-dashed border-border bg-card p-3">
+              <form
+                onSubmit={onSubmitAddLesson}
+                className="space-y-3 rounded-lg border border-dashed border-border bg-card p-3"
+              >
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-[11px] text-text-tertiary">{t('lessonTitle')}</Label>
-                    <Input name="title" required className="h-8 text-sm" autoFocus />
+                    <Label className="text-[11px] text-text-tertiary">
+                      {t('lessonTitle')}
+                    </Label>
+                    <Input
+                      name="title"
+                      required
+                      className="h-8 text-sm"
+                      autoFocus
+                    />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[11px] text-text-tertiary">{t('lessonType')}</Label>
-                    <Select name="type" value={addLessonType} onValueChange={setAddLessonType}>
-                      <SelectTrigger className="h-8 text-sm"><SelectValue /></SelectTrigger>
+                    <Label className="text-[11px] text-text-tertiary">
+                      {t('lessonType')}
+                    </Label>
+                    <Select
+                      name="type"
+                      value={addLessonType}
+                      onValueChange={setAddLessonType}
+                    >
+                      <SelectTrigger className="h-8 text-sm">
+                        <SelectValue />
+                      </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value={LessonTypes.VIDEO}><span className="flex items-center gap-1.5"><Play className="size-3 text-blue-400" />{t('video')}</span></SelectItem>
-                        <SelectItem value={LessonTypes.TEXT}><span className="flex items-center gap-1.5"><FileText className="size-3 text-emerald-400" />{t('text')}</span></SelectItem>
-                        <SelectItem value={LessonTypes.QUIZ}><span className="flex items-center gap-1.5"><HelpCircle className="size-3 text-amber-400" />{t('quiz')}</span></SelectItem>
+                        <SelectItem value={LessonTypes.VIDEO}>
+                          <span className="flex items-center gap-1.5">
+                            <Play className="size-3 text-blue-400" />
+                            {t('video')}
+                          </span>
+                        </SelectItem>
+                        <SelectItem value={LessonTypes.TEXT}>
+                          <span className="flex items-center gap-1.5">
+                            <FileText className="size-3 text-emerald-400" />
+                            {t('text')}
+                          </span>
+                        </SelectItem>
+                        <SelectItem value={LessonTypes.QUIZ}>
+                          <span className="flex items-center gap-1.5">
+                            <HelpCircle className="size-3 text-amber-400" />
+                            {t('quiz')}
+                          </span>
+                        </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
                 {addLessonType === LessonTypes.VIDEO && (
                   <div className="space-y-1">
-                    <Label className="text-[11px] text-text-tertiary">{t('lessonVideoUrl')}</Label>
+                    <Label className="text-[11px] text-text-tertiary">
+                      {t('lessonVideoUrl')}
+                    </Label>
                     <Input name="videoUrl" className="h-8 text-sm" />
                   </div>
                 )}
                 {addLessonType === LessonTypes.TEXT && (
                   <div className="space-y-1">
-                    <Label className="text-[11px] text-text-tertiary">{t('lessonContent')}</Label>
-                    <Textarea name="content" rows={3} className="resize-none text-sm" />
+                    <Label className="text-[11px] text-text-tertiary">
+                      {t('lessonContent')}
+                    </Label>
+                    <Textarea
+                      name="content"
+                      rows={3}
+                      className="resize-none text-sm"
+                    />
                   </div>
                 )}
                 {addLessonType === LessonTypes.QUIZ && (
-                  <div className="rounded-md bg-amber-500/5 border border-amber-500/20 px-3 py-2 text-xs text-amber-500">
+                  <div className="rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-500">
                     {t('quizTypeHint')}
                   </div>
                 )}
                 <div className="flex items-end gap-3">
                   {addLessonType === LessonTypes.VIDEO && (
                     <div className="w-28 space-y-1">
-                      <Label className="text-[11px] text-text-tertiary">{t('lessonDuration')}</Label>
-                      <Input name="duration" type="number" min={0} className="h-8 text-sm" />
+                      <Label className="text-[11px] text-text-tertiary">
+                        {t('lessonDuration')}
+                      </Label>
+                      <Input
+                        name="duration"
+                        type="number"
+                        min={0}
+                        className="h-8 text-sm"
+                      />
                     </div>
                   )}
                   <div className="flex items-center gap-2 pb-1">
-                    <input type="checkbox" name="isFree" id="isFree" className="size-4 rounded border-border" />
-                    <Label htmlFor="isFree" className="text-[11px] text-text-tertiary">{t('lessonIsFree')}</Label>
+                    <input
+                      type="checkbox"
+                      name="isFree"
+                      id="isFree"
+                      className="size-4 rounded border-border"
+                    />
+                    <Label
+                      htmlFor="isFree"
+                      className="text-[11px] text-text-tertiary"
+                    >
+                      {t('lessonIsFree')}
+                    </Label>
                   </div>
                   <div className="ml-auto flex gap-2">
-                    <Button type="button" variant="ghost" size="sm" className="h-8" onClick={onCancelAddLesson}>{tc('cancel')}</Button>
-                    <Button type="submit" size="sm" className="h-8" disabled={savingLesson}>
-                      {savingLesson ? <Loader2 className="mr-1 size-3.5 animate-spin" /> : <Plus className="mr-1 size-3.5" />}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="h-8"
+                      onClick={onCancelAddLesson}
+                    >
+                      {tc('cancel')}
+                    </Button>
+                    <Button
+                      type="submit"
+                      size="sm"
+                      className="h-8"
+                      disabled={savingLesson}
+                    >
+                      {savingLesson ? (
+                        <Loader2 className="mr-1 size-3.5 animate-spin" />
+                      ) : (
+                        <Plus className="mr-1 size-3.5" />
+                      )}
                       {t('addLesson')}
                     </Button>
                   </div>
@@ -525,7 +796,7 @@ export default function ManageCoursePage() {
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    }),
+    })
   )
 
   // ── Reorder sections ──
@@ -546,14 +817,14 @@ export default function ManageCoursePage() {
         courseGlobalId: course.globalId,
         sectionGlobalIds: reordered.map((s) => s.globalId),
       },
-      { token },
+      { token }
     )
   }
 
   // ── Reorder lessons within a section ──
   const handleReorderLessons = async (
     event: DragEndEvent,
-    sectionGlobalId: string,
+    sectionGlobalId: string
   ) => {
     const { active, over } = event
     if (!over || active.id === over.id) return
@@ -561,17 +832,15 @@ export default function ManageCoursePage() {
     const section = sections.find((s) => s.globalId === sectionGlobalId)
     if (!section) return
 
-    const oldIndex = section.lessons.findIndex(
-      (l) => l.globalId === active.id,
-    )
+    const oldIndex = section.lessons.findIndex((l) => l.globalId === active.id)
     const newIndex = section.lessons.findIndex((l) => l.globalId === over.id)
     if (oldIndex === -1 || newIndex === -1) return
 
     const reordered = arrayMove(section.lessons, oldIndex, newIndex)
     setSections((prev) =>
       prev.map((s) =>
-        s.globalId === sectionGlobalId ? { ...s, lessons: reordered } : s,
-      ),
+        s.globalId === sectionGlobalId ? { ...s, lessons: reordered } : s
+      )
     )
 
     await api.put(
@@ -580,7 +849,7 @@ export default function ManageCoursePage() {
         sectionGlobalId,
         lessonGlobalIds: reordered.map((l) => l.globalId),
       },
-      { token },
+      { token }
     )
   }
 
@@ -591,7 +860,7 @@ export default function ManageCoursePage() {
       const [courseRes, contentRes, catRes] = await Promise.all([
         api.get<{ course: CourseInfo }>(`/eace-learning/courses/${slug}`),
         api.get<IGetCourseContentResponseDto>(
-          `/eace-learning/courses/${slug}/content`,
+          `/eace-learning/courses/${slug}/content`
         ),
         api.get<{ categories: Category[] }>('/eace-learning/categories'),
       ])
@@ -601,7 +870,7 @@ export default function ManageCoursePage() {
         setExpandedSections(contentRes.data.sections.map((s) => s.globalId))
       }
       if (catRes.success && catRes.data)
-        setCategories(catRes.data.categories ?? catRes.data as any)
+        setCategories(catRes.data.categories ?? (catRes.data as any))
     } finally {
       setIsLoading(false)
     }
@@ -627,7 +896,7 @@ export default function ManageCoursePage() {
 
   const toggleSection = (id: string) => {
     setExpandedSections((prev) =>
-      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
     )
   }
 
@@ -639,7 +908,7 @@ export default function ManageCoursePage() {
       const res = await api.patch(
         `/eace-learning/courses/${course.slug}/status`,
         { status: newStatus },
-        { token },
+        { token }
       )
       if (res.success) {
         const messages: Record<string, string> = {
@@ -670,7 +939,10 @@ export default function ManageCoursePage() {
         body.thumbnail = editCourse.thumbnail || null
       if (editCourse.price !== course.price) body.price = editCourse.price
       if (editCourse.level !== course.level) body.level = editCourse.level
-      if (editCourse.categoryGlobalId && editCourse.categoryGlobalId !== course.category.globalId)
+      if (
+        editCourse.categoryGlobalId &&
+        editCourse.categoryGlobalId !== course.category.globalId
+      )
         body.categoryGlobalId = editCourse.categoryGlobalId
 
       if (Object.keys(body).length === 0) {
@@ -681,7 +953,7 @@ export default function ManageCoursePage() {
       const res = await api.patch<{ slug: string }>(
         `/eace-learning/courses/${course.slug}`,
         body,
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('courseUpdated'))
@@ -705,10 +977,9 @@ export default function ManageCoursePage() {
     if (!course) return
     setDeletingCourse(true)
     try {
-      const res = await api.delete(
-        `/eace-learning/courses/${course.slug}`,
-        { token },
-      )
+      const res = await api.delete(`/eace-learning/courses/${course.slug}`, {
+        token,
+      })
       if (res.success) {
         toast.success(t('courseDeleted'))
         router.replace(MY_COURSES_ROUTE)
@@ -734,7 +1005,7 @@ export default function ManageCoursePage() {
           order: sections.length + 1,
           courseGlobalId: course.globalId,
         },
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('sectionAdded'))
@@ -757,7 +1028,7 @@ export default function ManageCoursePage() {
       const res = await api.patch(
         `/eace-learning/sections/${globalId}`,
         { title: editSectionTitle },
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('sectionUpdated'))
@@ -778,7 +1049,7 @@ export default function ManageCoursePage() {
     try {
       const res = await api.delete(
         `/eace-learning/sections/${deleteSection.globalId}`,
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('sectionDeleted'))
@@ -795,7 +1066,7 @@ export default function ManageCoursePage() {
   // ── Add lesson ──
   const handleAddLesson = async (
     e: React.FormEvent<HTMLFormElement>,
-    sectionGlobalId: string,
+    sectionGlobalId: string
   ) => {
     e.preventDefault()
     const fd = new FormData(e.currentTarget)
@@ -818,7 +1089,7 @@ export default function ManageCoursePage() {
           isFree: fd.get('isFree') === 'on',
           sectionGlobalId,
         },
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('lessonAdded'))
@@ -846,7 +1117,7 @@ export default function ManageCoursePage() {
           isFree: editLessonData.isFree,
           type: editLessonData.type || undefined,
         },
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('lessonUpdated'))
@@ -867,7 +1138,7 @@ export default function ManageCoursePage() {
     try {
       const res = await api.delete(
         `/eace-learning/lessons/${deleteLesson.globalId}`,
-        { token },
+        { token }
       )
       if (res.success) {
         toast.success(t('lessonDeleted'))
@@ -890,7 +1161,7 @@ export default function ManageCoursePage() {
   const totalLessons = sections.reduce((s, sec) => s + sec.lessons.length, 0)
   const totalDuration = sections.reduce(
     (s, sec) => s + sec.lessons.reduce((ls, l) => ls + l.duration, 0),
-    0,
+    0
   )
 
   if (isLoading) {
@@ -929,12 +1200,12 @@ export default function ManageCoursePage() {
               </span>
               <span
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-3',
+                  'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] leading-3 font-semibold',
                   course.status === CourseStatuses.PUBLISHED
                     ? 'bg-emerald-500/10 text-emerald-400'
                     : course.status === CourseStatuses.ARCHIVED
                       ? 'bg-zinc-500/10 text-zinc-400'
-                      : 'bg-amber-500/10 text-amber-400',
+                      : 'bg-amber-500/10 text-amber-400'
                 )}
               >
                 <span
@@ -944,7 +1215,7 @@ export default function ManageCoursePage() {
                       ? 'bg-emerald-400'
                       : course.status === CourseStatuses.ARCHIVED
                         ? 'bg-zinc-400'
-                        : 'bg-amber-400',
+                        : 'bg-amber-400'
                   )}
                 />
                 {tc(`status.${course.status.toLowerCase()}`)}
@@ -1088,12 +1359,12 @@ export default function ManageCoursePage() {
                 <Label className="text-[11px] text-text-tertiary">
                   {t('courseThumbnail')}
                 </Label>
-                <Input
+                <ThumbnailUpload
                   value={editCourse.thumbnail}
-                  onChange={(e) =>
-                    setEditCourse((p) => ({ ...p, thumbnail: e.target.value }))
+                  token={userInfo.accessToken}
+                  onChange={(url) =>
+                    setEditCourse((p) => ({ ...p, thumbnail: url }))
                   }
-                  className="h-9 text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -1298,7 +1569,9 @@ export default function ManageCoursePage() {
                   onDeleteSection={() => setDeleteSection(section)}
                   onAddLesson={() => setAddingLessonFor(section.globalId)}
                   onCancelAddLesson={() => setAddingLessonFor(null)}
-                  onSubmitAddLesson={(e) => handleAddLesson(e, section.globalId)}
+                  onSubmitAddLesson={(e) =>
+                    handleAddLesson(e, section.globalId)
+                  }
                   onEditLesson={(lesson) => {
                     setEditingLessonId(lesson.globalId)
                     setEditLessonData({
@@ -1314,7 +1587,9 @@ export default function ManageCoursePage() {
                   onSaveLesson={(globalId) => handleUpdateLesson(globalId)}
                   onEditLessonDataChange={setEditLessonData}
                   onDeleteLesson={setDeleteLesson}
-                  onReorderLessons={(e) => handleReorderLessons(e, section.globalId)}
+                  onReorderLessons={(e) =>
+                    handleReorderLessons(e, section.globalId)
+                  }
                   formatDuration={formatDuration}
                 />
               ))}
@@ -1342,7 +1617,7 @@ export default function ManageCoursePage() {
             <AlertDialogAction
               onClick={handleDeleteSection}
               disabled={deletingSection}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="text-destructive-foreground bg-destructive hover:bg-destructive/90"
             >
               {deletingSection ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -1372,7 +1647,7 @@ export default function ManageCoursePage() {
             <AlertDialogAction
               onClick={handleDeleteLesson}
               disabled={deletingLesson}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="text-destructive-foreground bg-destructive hover:bg-destructive/90"
             >
               {deletingLesson ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -1384,10 +1659,7 @@ export default function ManageCoursePage() {
       </AlertDialog>
 
       {/* ── Delete Course Dialog ──────────────────────────── */}
-      <AlertDialog
-        open={showDeleteCourse}
-        onOpenChange={setShowDeleteCourse}
-      >
+      <AlertDialog open={showDeleteCourse} onOpenChange={setShowDeleteCourse}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('deleteCourse')}</AlertDialogTitle>
@@ -1402,7 +1674,7 @@ export default function ManageCoursePage() {
             <AlertDialogAction
               onClick={handleDeleteCourse}
               disabled={deletingCourse}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="text-destructive-foreground bg-destructive hover:bg-destructive/90"
             >
               {deletingCourse ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />

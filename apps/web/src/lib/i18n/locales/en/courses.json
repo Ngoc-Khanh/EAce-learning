@@ -87,7 +87,12 @@
     "paidOnly": "Paid",
     "filterActive": "Filters active",
     "resetFilters": "Reset",
-    "rating": "Rating"
+    "rating": "Rating",
+    "uploadThumbnail": "Upload thumbnail",
+    "thumbnailUploaded": "Thumbnail uploaded",
+    "changeThumbnail": "Change",
+    "invalidImageType": "Only JPEG, PNG, WebP and GIF are accepted",
+    "uploadError": "Upload failed"
   },
   "dashboard": {
     "title": "Dashboard",

@@ -94,6 +94,7 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
       title: course.title,
       slug: course.slug,
       status: course.status,
+      thumbnail: course.thumbnail ?? null,
       totalEnrollments: enrollmentMap.get(course.id) ?? 0,
       averageRating: reviewMap.get(course.id)?.avg ?? 0,
       totalReviews: reviewMap.get(course.id)?.count ?? 0,

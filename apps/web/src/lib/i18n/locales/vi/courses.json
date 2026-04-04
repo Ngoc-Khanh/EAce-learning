@@ -87,7 +87,12 @@
     "paidOnly": "Trả phí",
     "filterActive": "Đang lọc",
     "resetFilters": "Đặt lại",
-    "rating": "Điểm"
+    "rating": "Điểm",
+    "uploadThumbnail": "Tải ảnh bìa lên",
+    "thumbnailUploaded": "Đã tải ảnh bìa lên",
+    "changeThumbnail": "Thay đổi",
+    "invalidImageType": "Chỉ chấp nhận JPEG, PNG, WebP và GIF",
+    "uploadError": "Tải ảnh thất bại"
   },
   "dashboard": {
     "title": "Bảng điều khiển",

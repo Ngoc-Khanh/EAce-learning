@@ -70,6 +70,7 @@ export type CreatedCourse = {
   title: string
   slug: string
   status: string
+  thumbnail: string | null
   totalEnrollments: number
   averageRating: number
   totalReviews: number
