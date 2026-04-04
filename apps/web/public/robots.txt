@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /apps/profile
+Disallow: /apps/settings
+Disallow: /apps/admin/
+
+Sitemap: https://eace-learning.com/sitemap.xml

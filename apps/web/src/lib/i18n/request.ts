@@ -17,6 +17,7 @@ async function getMessages(locale: string) {
       loadMessages(locale, 'auth'),
       loadMessages(locale, 'layout'),
       loadMessages(locale, 'courses'),
+      loadMessages(locale, 'home'),
     ])
   )
 

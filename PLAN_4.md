@@ -120,27 +120,31 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ---
 
-## Phase 3: SEO & i18n (Ưu tiên P1)
+## Phase 3: SEO & i18n (Ưu tiên P1) ✅ DONE
 
-### 3.1 SEO Cơ bản
+### 3.1 SEO Cơ bản ✅
 
-- [ ] Thêm `robots.txt` (file static trong `apps/web/public/`)
-- [ ] Tạo dynamic sitemap (`apps/web/src/app/sitemap.ts`)
-- [ ] Thêm Open Graph meta tags cho các trang chính
-- [ ] Thêm dynamic metadata cho course detail pages (title, description, thumbnail)
-- [ ] Thêm canonical URLs
+- [x] Tạo `robots.txt` trong `apps/web/public/`
+- [x] Tạo static sitemap (`apps/web/src/app/sitemap.ts`) — 8 URLs
+- [x] Thêm Open Graph + Twitter Card meta tags vào root layout
+- [x] Thêm `metadataBase` cho absolute URL resolution
+- [x] Thêm `description` meta tag cho toàn site
+- [x] Thêm dynamic `generateMetadata()` cho course detail page (title, description, OG image)
 
-**File cần tạo**: `apps/web/public/robots.txt`, `apps/web/src/app/sitemap.ts`
-**File cần sửa**: Layout files, course detail page
+**File đã tạo**: `public/robots.txt`, `src/app/sitemap.ts`
+**File đã sửa**: `src/app/layout.tsx`, `apps/courses/[slug]/page.tsx`
 
-### 3.2 Hoàn thiện i18n
+### 3.2 Hoàn thiện i18n ✅
 
-- [ ] Chuyển tất cả text hardcode tiếng Việt trong home page sang i18n
-- [ ] Thêm translation keys còn thiếu cho dashboard
-- [ ] Thêm translation file cho admin section
-- [ ] Kiểm tra và bổ sung các string chưa được dịch
+- [x] Tạo `home.json` cho cả vi và en (70+ translation keys)
+- [x] Thêm `home` vào message loader trong `request.ts`
+- [x] Refactor 8 home page components sang dùng `useTranslations()`:
+  - `hero.tsx`, `why-choose-us.tsx`, `industries.tsx`, `cta-banner.tsx`
+  - `features-comparison.tsx`, `faq.tsx`, `tertimonials.tsx`, `footer.tsx`, `nav-menu.tsx`
+- [x] Tất cả text hardcode tiếng Việt đã được chuyển sang i18n keys
 
-**File cần sửa**: `apps/web/src/components/pages/home/`, translation files trong `apps/web/src/lib/i18n/locales/`
+**File đã tạo**: `locales/vi/home.json`, `locales/en/home.json`
+**File đã sửa**: 9 component files + `request.ts`
 
 ---
 

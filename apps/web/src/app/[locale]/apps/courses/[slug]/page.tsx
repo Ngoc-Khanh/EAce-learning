@@ -1,6 +1,7 @@
 import { api } from '@/src/lib/services/api'
 import type { IGetCourseContentResponseDto } from '@/src/types/models'
 import { getServerAuth } from '@/src/lib/auth/session'
+import type { Metadata } from 'next'
 import { CourseDetailClient } from './_components/course-detail-client'
 
 interface CourseDetail {
@@ -48,6 +49,30 @@ interface ReviewsData {
   limit: number
   averageRating: number
   totalReviews: number
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const res = await api.get<{ course: CourseDetail }>(
+    `/eace-learning/courses/${slug}`
+  )
+  const course = res.success ? res.data?.course : null
+
+  if (!course) return { title: 'Course Not Found' }
+
+  return {
+    title: course.title,
+    description: course.description ?? `${course.title} - EAce Learning`,
+    openGraph: {
+      title: course.title,
+      description: course.description ?? undefined,
+      images: course.thumbnail ? [{ url: course.thumbnail }] : undefined,
+    },
+  }
 }
 
 export default async function CourseDetailPage({

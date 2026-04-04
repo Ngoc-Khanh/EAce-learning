@@ -1,47 +1,52 @@
+'use client'
+
 import { Logo } from '@/src/components/shared/logo'
 import { Separator } from '@workspace/ui/components/separator'
 import { GlobeIcon, MailIcon, MessageCircleIcon } from 'lucide-react'
 import Link from 'next/link'
-
-const sections = [
-  {
-    title: 'Khóa Học',
-    links: [
-      { title: 'Công nghệ thông tin', href: '/#' },
-      { title: 'Kinh doanh', href: '/#' },
-      { title: 'Thiết kế', href: '/#' },
-      { title: 'Ngoại ngữ', href: '/#' },
-      { title: 'Tất cả danh mục', href: '/#' },
-    ],
-  },
-  {
-    title: 'Nền Tảng',
-    links: [
-      { title: 'Tính năng', href: '/#features' },
-      { title: 'Trở thành giảng viên', href: '/#' },
-      { title: 'Câu hỏi thường gặp', href: '/#faq' },
-      { title: 'Đánh giá', href: '/#testimonials' },
-    ],
-  },
-  {
-    title: 'Hỗ Trợ',
-    links: [
-      { title: 'Trung tâm trợ giúp', href: '/#' },
-      { title: 'Liên hệ', href: '/#' },
-      { title: 'Cộng đồng', href: '/#' },
-    ],
-  },
-  {
-    title: 'Pháp Lý',
-    links: [
-      { title: 'Chính sách bảo mật', href: '/#' },
-      { title: 'Điều khoản sử dụng', href: '/#' },
-      { title: 'Chính sách cookie', href: '/#' },
-    ],
-  },
-]
+import { useTranslations } from 'next-intl'
 
 export const Footer = () => {
+  const t = useTranslations('home.footer')
+
+  const sections = [
+    {
+      title: t('courses'),
+      links: [
+        { title: t('it'), href: '/#' },
+        { title: t('business'), href: '/#' },
+        { title: t('design'), href: '/#' },
+        { title: t('languages'), href: '/#' },
+        { title: t('allCategories'), href: '/#' },
+      ],
+    },
+    {
+      title: t('platform'),
+      links: [
+        { title: t('features'), href: '/#features' },
+        { title: t('becomeInstructor'), href: '/#' },
+        { title: t('faq'), href: '/#faq' },
+        { title: t('reviews'), href: '/#testimonials' },
+      ],
+    },
+    {
+      title: t('support'),
+      links: [
+        { title: t('helpCenter'), href: '/#' },
+        { title: t('contact'), href: '/#' },
+        { title: t('community'), href: '/#' },
+      ],
+    },
+    {
+      title: t('legal'),
+      links: [
+        { title: t('privacy'), href: '/#' },
+        { title: t('terms'), href: '/#' },
+        { title: t('cookies'), href: '/#' },
+      ],
+    },
+  ]
+
   return (
     <footer className="border-t bg-muted px-6 py-2 dark:bg-card">
       <div className="mx-auto max-w-7xl">
@@ -51,9 +56,7 @@ export const Footer = () => {
               <Link href="/" className="inline-flex items-center gap-2">
                 <Logo />
               </Link>
-              <p className="mt-1.5 text-muted-foreground">
-                Nền tảng học trực tuyến hàng đầu — học mọi lúc, mọi nơi.
-              </p>
+              <p className="mt-1.5 text-muted-foreground">{t('tagline')}</p>
             </div>
             {sections.map(({ title, links }) => (
               <div key={title}>

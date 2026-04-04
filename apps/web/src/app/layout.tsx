@@ -12,12 +12,30 @@ export const metadata: Metadata = {
     default: 'EAce Learning Platform',
     template: `%s | EAce Learning Platform`,
   },
+  description:
+    'Nền tảng học trực tuyến hàng đầu — khám phá hàng trăm khóa học, theo dõi tiến độ và nhận chứng chỉ hoàn thành.',
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon-16x16.png',
     apple: '/apple-touch-icon.png',
   },
   manifest: `/manifest.json`,
+  openGraph: {
+    type: 'website',
+    siteName: 'EAce Learning',
+    title: 'EAce Learning Platform',
+    description:
+      'Nền tảng học trực tuyến hàng đầu — khám phá hàng trăm khóa học, theo dõi tiến độ và nhận chứng chỉ hoàn thành.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EAce Learning Platform',
+    description:
+      'Nền tảng học trực tuyến hàng đầu — khám phá hàng trăm khóa học, theo dõi tiến độ và nhận chứng chỉ hoàn thành.',
+  },
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL ?? 'https://eace-learning.com'
+  ),
 }
 
 const fontSans = Bricolage_Grotesque({

@@ -1,0 +1,110 @@
+{
+  "hero": {
+    "badge": "Nền tảng học trực tuyến hàng đầu",
+    "title": "Nâng Tầm Kiến Thức Với Trải Nghiệm Học Tập Thông Minh",
+    "description": "Khám phá hàng trăm khóa học chất lượng cao, theo dõi tiến độ học tập và nhận chứng chỉ hoàn thành. Học mọi lúc, mọi nơi.",
+    "exploreCourses": "Khám Phá Khóa Học",
+    "learnMore": "Tìm Hiểu Thêm"
+  },
+  "nav": {
+    "whyUs": "Tại Sao Chọn Chúng Tôi",
+    "categories": "Danh Mục",
+    "features": "Tính Năng",
+    "testimonials": "Đánh Giá"
+  },
+  "whyChooseUs": {
+    "sectionLabel": "Tại Sao Chọn Chúng Tôi",
+    "title": "Trải Nghiệm Học Tập Toàn Diện và Hiệu Quả",
+    "description": "Nền tảng được xây dựng với công nghệ hiện đại, tối ưu cho người học.",
+    "qualityContent": "Nội Dung Chất Lượng",
+    "qualityContentDesc": "Khóa học được thiết kế bài bản với video, tài liệu và bài kiểm tra đánh giá.",
+    "trackProgress": "Theo Dõi Tiến Độ",
+    "trackProgressDesc": "Nắm bắt tiến trình học tập chi tiết với bảng điều khiển trực quan.",
+    "certificate": "Chứng Chỉ Hoàn Thành",
+    "certificateDesc": "Nhận chứng chỉ có mã xác thực khi hoàn thành khóa học.",
+    "learnMore": "Tìm Hiểu Thêm",
+    "trustedBy": "Được tin tưởng bởi hàng nghìn học viên và giảng viên"
+  },
+  "categories": {
+    "sectionLabel": "Danh Mục Khóa Học",
+    "title": "Đa Dạng Lĩnh Vực Để Bạn Khám Phá",
+    "description": "Chọn lĩnh vực bạn quan tâm và bắt đầu hành trình học tập ngay hôm nay.",
+    "it": "Công Nghệ Thông Tin",
+    "itDesc": "Lập trình web, mobile, AI/ML và các công nghệ mới nhất trong ngành CNTT.",
+    "business": "Kinh Doanh & Quản Lý",
+    "businessDesc": "Marketing, quản trị doanh nghiệp, tài chính và kỹ năng lãnh đạo.",
+    "design": "Thiết Kế & Sáng Tạo",
+    "designDesc": "UI/UX Design, đồ họa, video editing và các kỹ năng sáng tạo.",
+    "languages": "Ngoại Ngữ",
+    "languagesDesc": "Tiếng Anh, tiếng Nhật, tiếng Hàn và nhiều ngôn ngữ khác với giảng viên bản ngữ."
+  },
+  "features": {
+    "sectionLabel": "Tính Năng Nổi Bật",
+    "title": "So Sánh EAce Learning Với Các Nền Tảng Khác",
+    "description": "Chúng tôi cung cấp trải nghiệm học tập toàn diện với nhiều tính năng vượt trội.",
+    "eace": "EAce Learning",
+    "basic": "Nền tảng cơ bản",
+    "other": "Nền tảng khác",
+    "videoLessons": "Video bài giảng chất lượng cao",
+    "progressTracking": "Theo dõi tiến độ học tập",
+    "autoGrading": "Bài kiểm tra & chấm điểm tự động",
+    "certificates": "Chứng chỉ hoàn thành có mã xác thực",
+    "realtimeNotif": "Thông báo realtime",
+    "dashboard": "Dashboard thống kê chi tiết",
+    "multilingual": "Hỗ trợ đa ngôn ngữ (Việt/Anh)",
+    "courseManagement": "Quản lý khóa học cho giảng viên",
+    "advancedSearch": "Tìm kiếm & lọc nâng cao",
+    "reviews": "Đánh giá & nhận xét khóa học"
+  },
+  "testimonials": {
+    "sectionLabel": "Học Viên Nói Gì Về Chúng Tôi",
+    "description": "Trải nghiệm thực tế từ cộng đồng học viên"
+  },
+  "faq": {
+    "sectionLabel": "Câu Hỏi Thường Gặp",
+    "description": "Tìm câu trả lời cho những thắc mắc phổ biến về nền tảng học tập của chúng tôi.",
+    "q1": "Làm thế nào để đăng ký khóa học?",
+    "a1": "Bạn chỉ cần tạo tài khoản, duyệt danh mục khóa học và nhấn \"Đăng ký\" trên khóa học bạn muốn tham gia.",
+    "q2": "Thời gian truy cập khóa học là bao lâu?",
+    "a2": "Sau khi đăng ký, bạn có thể truy cập khóa học không giới hạn thời gian và học theo tốc độ của riêng mình.",
+    "q3": "Có cần kinh nghiệm trước khi học không?",
+    "a3": "Mỗi khóa học được chia theo cấp độ (cơ bản, trung cấp, nâng cao). Bạn có thể chọn khóa phù hợp với trình độ hiện tại.",
+    "q4": "Làm sao để nhận chứng chỉ?",
+    "a4": "Hoàn thành tất cả bài học và đạt điểm yêu cầu trong các bài kiểm tra, hệ thống sẽ tự động cấp chứng chỉ có mã xác thực.",
+    "q5": "Phương thức thanh toán nào được hỗ trợ?",
+    "a5": "Chúng tôi hỗ trợ thanh toán qua thẻ tín dụng, chuyển khoản ngân hàng, ví điện tử (MoMo, ZaloPay) và PayPal.",
+    "q6": "Tôi có thể học trên thiết bị nào?",
+    "a6": "EAce Learning hoạt động trên mọi thiết bị có trình duyệt web — máy tính, tablet và điện thoại di động.",
+    "q7": "Dữ liệu cá nhân có được bảo mật không?",
+    "a7": "Hoàn toàn. Chúng tôi sử dụng mã hóa tiêu chuẩn ngành để bảo vệ thông tin cá nhân và dữ liệu thanh toán của bạn.",
+    "q8": "Tôi có thể trở thành giảng viên không?",
+    "a8": "Có! Bạn có thể đăng ký làm giảng viên, tạo khóa học và chia sẻ kiến thức với cộng đồng học viên trên nền tảng."
+  },
+  "cta": {
+    "title": "Sẵn Sàng Bắt Đầu Hành Trình Học Tập?",
+    "description": "Đăng ký ngay để truy cập hàng trăm khóa học chất lượng cao từ các giảng viên hàng đầu.",
+    "button": "Đăng Ký Miễn Phí"
+  },
+  "footer": {
+    "courses": "Khóa Học",
+    "it": "Công nghệ thông tin",
+    "business": "Kinh doanh",
+    "design": "Thiết kế",
+    "languages": "Ngoại ngữ",
+    "allCategories": "Tất cả danh mục",
+    "platform": "Nền Tảng",
+    "features": "Tính năng",
+    "becomeInstructor": "Trở thành giảng viên",
+    "faq": "Câu hỏi thường gặp",
+    "reviews": "Đánh giá",
+    "support": "Hỗ Trợ",
+    "helpCenter": "Trung tâm trợ giúp",
+    "contact": "Liên hệ",
+    "community": "Cộng đồng",
+    "legal": "Pháp Lý",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản sử dụng",
+    "cookies": "Chính sách cookie",
+    "tagline": "Nền tảng học trực tuyến hàng đầu — học mọi lúc, mọi nơi."
+  }
+}
