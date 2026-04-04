@@ -31,6 +31,14 @@ interface Review {
     lastName: string
     avatar: string | null
   }
+  reply: string | null
+  repliedAt: string | null
+  repliedBy: {
+    globalId: string
+    firstName: string
+    lastName: string
+    avatar: string | null
+  } | null
 }
 
 interface ReviewsData {
@@ -79,6 +87,7 @@ export default async function CourseDetailPage({
       reviews={reviews}
       token={auth?.token ?? null}
       slug={slug}
+      userRole={auth?.role ?? null}
     />
   )
 }

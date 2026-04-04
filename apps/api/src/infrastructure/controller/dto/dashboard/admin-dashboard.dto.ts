@@ -24,6 +24,9 @@ class RecentEnrollmentDto {
   @ApiProperty({ example: 'John Doe' })
   userName: string
 
+  @ApiProperty({ nullable: true, example: null })
+  userAvatar: string | null
+
   @ApiProperty({ example: 'Introduction to TypeScript' })
   courseTitle: string
 

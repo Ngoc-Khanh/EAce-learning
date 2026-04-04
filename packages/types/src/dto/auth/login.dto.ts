@@ -7,5 +7,6 @@ export interface ILoginBodysDto {
 
 export interface ILoginResponseDto {
   accessToken: string
+  refreshToken: string
   user: Pick<IUserEntity, 'globalId' | 'username' | 'email' | 'role'>
 }

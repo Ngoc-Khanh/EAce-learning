@@ -1,12 +1,14 @@
 'use client'
 
 import { ExploreSidebar } from '@/src/components/layouts/apps/courses/explore-sidebar'
+import { CourseGridSkeleton } from '@/src/components/shared/skeletons/course-card-skeleton'
 import { COURSE_DETAIL_ROUTE } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n'
 import { useExploreCoursesStore } from '@/src/stores/explore-courses'
 import { CourseLevels } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
-import { BookOpen, CheckCircle2, Loader2, Search, Star, User } from 'lucide-react'
+import { BookOpen, CheckCircle2, Search, Star, User } from 'lucide-react'
+import Image from 'next/image'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -87,7 +89,7 @@ export default function CoursesPage() {
   return (
     <>
       <ExploreSidebar />
-      <div className="relative flex min-w-0 shrink-0 grow flex-col overflow-y-auto bg-background">
+      <div className="relative flex min-w-0 grow flex-col overflow-y-auto bg-background">
         {/* Header: search only (categories moved to sidebar) */}
         <div className="sticky top-0 z-10 flex items-center justify-between bg-background px-8 pt-4 pb-2">
           <h2 className="text-lg font-semibold text-foreground">
@@ -107,9 +109,7 @@ export default function CoursesPage() {
         {/* Content */}
         <div className="grow px-8 pt-2 pb-8">
           {isLoading ? (
-            <div className="flex items-center justify-center py-16">
-              <Loader2 className="size-5 animate-spin text-muted-foreground" />
-            </div>
+            <CourseGridSkeleton />
           ) : filteredCourses.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16">
               <BookOpen className="size-8 text-text-quaternary" />
@@ -126,12 +126,14 @@ export default function CoursesPage() {
                   >
                     {/* Header: thumbnail + title + category */}
                     <div className="flex shrink-0 items-center gap-3 px-3.5 pt-3.5 pb-2">
-                      <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
+                      <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
                         {course.thumbnail ? (
-                          <img
+                          <Image
                             src={course.thumbnail}
                             alt={course.title}
-                            className="size-full object-cover"
+                            fill
+                            sizes="40px"
+                            className="object-cover"
                           />
                         ) : (
                           <BookOpen className="size-5 text-muted-foreground" />

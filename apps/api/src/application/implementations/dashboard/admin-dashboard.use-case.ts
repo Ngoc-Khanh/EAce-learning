@@ -93,6 +93,7 @@ export class AdminDashboardUseCase implements IAdminDashboardUseCase {
       recentEnrollments: recentEnrollments.map((e: any) => ({
         globalId: e.globalId,
         userName: `${e.user.firstName} ${e.user.lastName}`,
+        userAvatar: e.user.avatar ?? null,
         courseTitle: e.course.title,
         enrolledAt: e.createdAt,
       })),

@@ -28,6 +28,7 @@ import {
   SelectValue,
 } from '@workspace/ui/components/select'
 import { Textarea } from '@workspace/ui/components/textarea'
+import { ThumbnailUpload } from '@/src/components/shared/thumbnail-upload'
 import { GraduationCap, Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -207,25 +208,25 @@ const CreateCourseDialog = ({
             </div>
           </div>
 
-          {/* Price + Thumbnail */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label className="text-[13px]">{t('coursePrice')}</Label>
-              <Input
-                type="number"
-                min={0}
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-[13px]">{t('courseThumbnail')}</Label>
-              <Input
-                value={thumbnail}
-                onChange={(e) => setThumbnail(e.target.value)}
-                placeholder="https://..."
-              />
-            </div>
+          {/* Price */}
+          <div className="space-y-1.5">
+            <Label className="text-[13px]">{t('coursePrice')}</Label>
+            <Input
+              type="number"
+              min={0}
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+            />
+          </div>
+
+          {/* Thumbnail upload */}
+          <div className="space-y-1.5">
+            <Label className="text-[13px]">{t('courseThumbnail')}</Label>
+            <ThumbnailUpload
+              value={thumbnail}
+              token={userInfo.accessToken}
+              onChange={setThumbnail}
+            />
           </div>
 
           <DialogFooter>

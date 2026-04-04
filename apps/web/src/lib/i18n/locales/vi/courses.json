@@ -50,6 +50,11 @@
     "reviewPlaceholder": "Chia sẻ trải nghiệm của bạn về khóa học này...",
     "reviewSuccess": "Đã gửi đánh giá!",
     "noReviews": "Chưa có đánh giá nào.",
+    "reply": "Phản hồi",
+    "replyPlaceholder": "Viết phản hồi...",
+    "submitReply": "Gửi",
+    "replySuccess": "Đã gửi phản hồi!",
+    "instructorReply": "Phản hồi từ giảng viên",
     "tabs": {
       "all": "Tất cả",
       "inProgress": "Đang học",
@@ -82,7 +87,12 @@
     "paidOnly": "Trả phí",
     "filterActive": "Đang lọc",
     "resetFilters": "Đặt lại",
-    "rating": "Điểm"
+    "rating": "Điểm",
+    "uploadThumbnail": "Tải ảnh bìa lên",
+    "thumbnailUploaded": "Đã tải ảnh bìa lên",
+    "changeThumbnail": "Thay đổi",
+    "invalidImageType": "Chỉ chấp nhận JPEG, PNG, WebP và GIF",
+    "uploadError": "Tải ảnh thất bại"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -243,6 +253,25 @@
     "today": "Hôm nay",
     "yesterday": "Hôm qua",
     "older": "Trước đó"
+  },
+  "quiz": {
+    "failedToLoad": "Không thể tải bài kiểm tra",
+    "failedToSubmit": "Không thể nộp bài kiểm tra",
+    "questions": "{count} câu hỏi",
+    "passingScore": "Đạt: {score}%",
+    "startQuiz": "Bắt đầu làm bài",
+    "loginToTakeQuiz": "Đăng nhập để làm bài",
+    "correct": "{correct}/{total} đúng",
+    "passed": "Đạt!",
+    "notPassed": "Không đạt",
+    "tryAgain": "Làm lại",
+    "questionProgress": "Câu {current} / {total}",
+    "answered": "{answered}/{total} đã trả lời",
+    "singleChoice": "Chọn một đáp án",
+    "multipleChoice": "Chọn tất cả đáp án đúng",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "submit": "Nộp bài"
   },
   "notification": {
     "title": "Thông báo",

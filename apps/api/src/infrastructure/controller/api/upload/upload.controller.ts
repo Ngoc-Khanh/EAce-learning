@@ -15,6 +15,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger'
+import { Throttle } from '@nestjs/throttler'
 import type { FastifyRequest } from 'fastify'
 import { IUploadService, UploadResourceTypes } from 'src/domain/ports/upload'
 import { JwtAuthGuard, Roles, RolesGuard } from 'src/infrastructure/auth'
@@ -48,6 +49,7 @@ export class UploadController {
   ) {}
 
   @Post()
+  @Throttle({ default: { ttl: 60_000, limit: 10 } })
   @ApiConsumes('multipart/form-data')
   @ApiOperation({ summary: 'Upload image or video (Instructor/Admin)' })
   @ApiBody({

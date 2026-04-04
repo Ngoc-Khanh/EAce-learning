@@ -18,6 +18,9 @@ export class LoginResponseDto implements ILoginResponseDto {
   @ApiProperty()
   accessToken: string
 
+  @ApiProperty()
+  refreshToken: string
+
   @ApiProperty({ type: () => UserEntity })
   user: Pick<UserEntity, 'globalId' | 'username' | 'email' | 'role'>
 }

@@ -53,11 +53,11 @@ export class QuestionEntity
   quizId: number
 
   @ApiProperty({ type: () => QuizEntity })
-  @ManyToOne(() => QuizEntity, { eager: false })
+  @ManyToOne(() => QuizEntity, { eager: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'quiz_id', referencedColumnName: 'id' })
   quiz: IQuizEntity
 
   @ApiProperty({ type: () => [AnswerEntity] })
-  @OneToMany(() => AnswerEntity, (a) => a.question, { eager: false })
+  @OneToMany(() => AnswerEntity, (a) => a.question, { cascade: true, eager: false })
   answers: IAnswerEntity[]
 }

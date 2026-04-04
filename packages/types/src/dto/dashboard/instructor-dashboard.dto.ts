@@ -8,6 +8,7 @@ export interface IInstructorDashboardResponseDto {
     title: string
     slug: string
     status: string
+    thumbnail: string | null
     totalEnrollments: number
     averageRating: number
     totalReviews: number
@@ -18,6 +19,7 @@ export interface IInstructorDashboardResponseDto {
     comment: string | null
     courseTitle: string
     userName: string
+    userAvatar: string | null
     createdAt: Date
   }[]
   enrollmentTrend: {

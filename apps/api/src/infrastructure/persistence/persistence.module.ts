@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
-import { IConfig } from 'src/domain/ports/config'
+import { Env, IConfig } from 'src/domain/ports/config'
 import * as entities from 'src/infrastructure/entity'
 
 @Module({
@@ -9,6 +9,7 @@ import * as entities from 'src/infrastructure/entity'
       inject: [IConfig],
       useFactory: (config: IConfig) => {
         const protocol = new URL(config.database.default).protocol
+        const isDev = config.env === 'development'
 
         return {
           type: 'postgres',
@@ -18,8 +19,10 @@ import * as entities from 'src/infrastructure/entity'
               ? { rejectUnauthorized: false }
               : undefined,
           entities: Object.values(entities),
-          synchronize: true,
+          synchronize: isDev,
           autoLoadEntities: true,
+          migrationsRun: !isDev,
+          migrations: ['dist/infrastructure/persistence/migrations/*.js'],
         }
       },
     }),

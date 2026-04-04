@@ -13,6 +13,8 @@ export interface IReviewEntity
   user: IUserEntity
   courseId: number
   course: ICourseEntity
+  repliedById: number | null
+  repliedBy: IUserEntity | null
 }
 
 export const IReviewEntity = Symbol('IReviewEntity')

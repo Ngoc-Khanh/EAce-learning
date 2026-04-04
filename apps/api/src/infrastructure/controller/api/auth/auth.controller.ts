@@ -22,10 +22,14 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger'
+import { Throttle } from '@nestjs/throttler'
 import {
   IChangePasswordUseCase,
   IForgotPasswordUseCase,
   ILoginUseCase,
+  IRefreshTokenCommand,
+  IRefreshTokenResult,
+  IRefreshTokenUseCase,
   IRegisterUseCase,
   IResetPasswordUseCase,
 } from 'src/application/contracts/auth'
@@ -56,6 +60,8 @@ export class AuthController {
     private readonly registerUseCase: IRegisterUseCase,
     @Inject(ILoginUseCase)
     private readonly loginUseCase: ILoginUseCase,
+    @Inject(IRefreshTokenUseCase)
+    private readonly refreshTokenUseCase: IRefreshTokenUseCase,
     @Inject(IChangePasswordUseCase)
     private readonly changePasswordUseCase: IChangePasswordUseCase,
     @Inject(IForgotPasswordUseCase)
@@ -65,6 +71,7 @@ export class AuthController {
   ) {}
 
   @Post('register')
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @ApiOperation({ summary: 'Register a new user' })
   @ApiOkResponse({ type: RegisterResponseDto })
   public async register(
@@ -79,6 +86,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @ApiOperation({ summary: 'Login an existing user' })
   @ApiOkResponse({ type: LoginResponseDto })
   public async login(
@@ -113,6 +121,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
+  @Throttle({ default: { ttl: 60_000, limit: 3 } })
   @ApiOperation({ summary: 'Send password reset email' })
   @ApiOkResponse({ type: ForgotPasswordResponseDto })
   public async forgotPassword(
@@ -121,6 +130,20 @@ export class AuthController {
     const result = await this.forgotPasswordUseCase.handle(body)
 
     return ResponseDto.create<IForgotPasswordResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Post('refresh')
+  @Throttle({ default: { ttl: 60_000, limit: 10 } })
+  @ApiOperation({ summary: 'Refresh access token using refresh token' })
+  public async refreshToken(
+    @Body() body: { refreshToken: string }
+  ): Promise<ResponseDto<IRefreshTokenResult>> {
+    const result = await this.refreshTokenUseCase.handle(body)
+
+    return ResponseDto.create<IRefreshTokenResult>()
       .succeed()
       .attach(result)
       .build()

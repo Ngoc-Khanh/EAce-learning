@@ -50,6 +50,11 @@
     "reviewPlaceholder": "Share your experience with this course...",
     "reviewSuccess": "Review submitted!",
     "noReviews": "No reviews yet.",
+    "reply": "Reply",
+    "replyPlaceholder": "Write a reply...",
+    "submitReply": "Submit",
+    "replySuccess": "Reply submitted!",
+    "instructorReply": "Instructor reply",
     "tabs": {
       "all": "All",
       "inProgress": "In Progress",
@@ -82,7 +87,12 @@
     "paidOnly": "Paid",
     "filterActive": "Filters active",
     "resetFilters": "Reset",
-    "rating": "Rating"
+    "rating": "Rating",
+    "uploadThumbnail": "Upload thumbnail",
+    "thumbnailUploaded": "Thumbnail uploaded",
+    "changeThumbnail": "Change",
+    "invalidImageType": "Only JPEG, PNG, WebP and GIF are accepted",
+    "uploadError": "Upload failed"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -243,6 +253,25 @@
     "today": "Today",
     "yesterday": "Yesterday",
     "older": "Earlier"
+  },
+  "quiz": {
+    "failedToLoad": "Failed to load quiz",
+    "failedToSubmit": "Failed to submit quiz",
+    "questions": "{count} questions",
+    "passingScore": "Pass: {score}%",
+    "startQuiz": "Start Quiz",
+    "loginToTakeQuiz": "Login to take quiz",
+    "correct": "{correct}/{total} correct",
+    "passed": "Passed!",
+    "notPassed": "Not passed",
+    "tryAgain": "Try Again",
+    "questionProgress": "Question {current} / {total}",
+    "answered": "{answered}/{total} answered",
+    "singleChoice": "Choose one answer",
+    "multipleChoice": "Choose all that apply",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit"
   },
   "notification": {
     "title": "Notifications",

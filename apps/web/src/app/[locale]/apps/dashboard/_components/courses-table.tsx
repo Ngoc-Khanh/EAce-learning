@@ -34,6 +34,7 @@ import {
 } from '@tanstack/react-table'
 import {
   ArrowUpDown,
+  BookOpen,
   ExternalLink,
   MoreHorizontal,
   Search,
@@ -105,8 +106,19 @@ export function CoursesTable({ data }: { data: Course[] }) {
       cell: ({ row }) => (
         <Link
           href={MY_COURSES_MANAGE_ROUTE(row.original.slug)}
-          className="font-medium text-foreground transition-colors hover:text-primary"
+          className="flex items-center gap-2.5 font-medium text-foreground transition-colors hover:text-primary"
         >
+          <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary">
+            {row.original.thumbnail ? (
+              <img
+                src={row.original.thumbnail}
+                alt=""
+                className="size-full object-cover"
+              />
+            ) : (
+              <BookOpen className="size-4 text-muted-foreground" />
+            )}
+          </div>
           {row.getValue('title')}
         </Link>
       ),

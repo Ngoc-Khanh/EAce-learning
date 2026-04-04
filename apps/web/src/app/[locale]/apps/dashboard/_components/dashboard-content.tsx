@@ -22,8 +22,8 @@ import {
   Sparkles,
   Star,
   Target,
-  Trophy,
   TrendingUp,
+  Trophy,
   Users,
 } from 'lucide-react'
 import { useSession } from 'next-auth/react'
@@ -148,13 +148,7 @@ function RatingRing({ value, max = 5 }: { value: number; max?: number }) {
 
 /* ─── Shared: Progress ring (SVG) ────────────────────────── */
 
-function ProgressRing({
-  value,
-  size = 36,
-}: {
-  value: number
-  size?: number
-}) {
+function ProgressRing({ value, size = 36 }: { value: number; size?: number }) {
   const radius = (size - 6) / 2
   const circumference = 2 * Math.PI * radius
   const offset = circumference - (value / 100) * circumference
@@ -280,14 +274,19 @@ function MiniStat({
 }) {
   return (
     <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card/60 px-4 py-2.5 backdrop-blur">
-      <div className={cn('flex size-8 items-center justify-center rounded-lg', color)}>
+      <div
+        className={cn(
+          'flex size-8 items-center justify-center rounded-lg',
+          color
+        )}
+      >
         <Icon className="size-4" />
       </div>
       <div>
-        <p className="text-lg font-bold text-foreground tabular-nums leading-tight">
+        <p className="text-lg leading-tight font-bold text-foreground tabular-nums">
           {value}
         </p>
-        <p className="text-[10px] font-medium text-text-quaternary uppercase tracking-wide">
+        <p className="text-[10px] font-medium tracking-wide text-text-quaternary uppercase">
           {label}
         </p>
       </div>
@@ -344,15 +343,15 @@ function CourseCard({
         </div>
         {/* Hover play overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/20">
-          <div className="flex size-10 items-center justify-center rounded-full bg-white/90 opacity-0 shadow-lg transition-all group-hover:opacity-100">
-            <Play className="size-4 fill-foreground text-foreground" />
+          <div className="flex size-10 items-center justify-center rounded-full bg-blue-500 opacity-0 shadow-lg transition-all group-hover:opacity-100">
+            <Play className="size-4 fill-white text-white" />
           </div>
         </div>
       </div>
 
       {/* Bottom content */}
       <div className="flex flex-1 flex-col gap-3 p-3.5">
-        <p className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">
+        <p className="line-clamp-2 text-sm leading-snug font-semibold text-foreground">
           {course.title}
         </p>
 
@@ -367,7 +366,10 @@ function CourseCard({
           {/* Progress bar */}
           <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
             <div
-              className={cn('h-full rounded-full transition-all duration-500', barColor)}
+              className={cn(
+                'h-full rounded-full transition-all duration-500',
+                barColor
+              )}
               style={{ width: `${Math.min(course.progress, 100)}%` }}
             />
           </div>
@@ -379,7 +381,7 @@ function CourseCard({
             'flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-colors',
             isComplete
               ? 'bg-emerald-500/10 text-emerald-500'
-              : 'bg-primary/10 text-primary group-hover:bg-primary/20'
+              : 'bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20'
           )}
         >
           {isComplete ? (
@@ -453,7 +455,7 @@ function StudentDashboardView({
           {/* Right: Arc progress */}
           <div className="flex flex-col items-center gap-1">
             <HeroProgress value={data.averageProgress} />
-            <p className="text-[11px] font-medium text-text-quaternary uppercase tracking-wide">
+            <p className="text-[11px] font-medium tracking-wide text-text-quaternary uppercase">
               {t('overallProgress')}
             </p>
           </div>
@@ -528,12 +530,12 @@ function StudentDashboardView({
           {data.recentActivity.length > 0 ? (
             <div className="relative space-y-0 pl-5">
               {/* Vertical timeline line */}
-              <div className="absolute top-2 bottom-2 left-[7px] w-px bg-border" />
+              <div className="absolute top-2 bottom-2 left-1.5 w-px bg-border" />
 
               {data.recentActivity.map((activity, i) => (
                 <div key={i} className="relative flex gap-4 pb-4 last:pb-0">
                   {/* Dot */}
-                  <div className="absolute -left-5 top-1.5 flex size-3.5 items-center justify-center rounded-full border-2 border-emerald-400 bg-card">
+                  <div className="absolute top-1.5 -left-5 flex size-3.5 items-center justify-center rounded-full border-2 border-emerald-400 bg-card">
                     <div className="size-1.5 rounded-full bg-emerald-400" />
                   </div>
                   {/* Content */}
@@ -589,14 +591,12 @@ function StudentDashboardView({
                     <div
                       className={cn(
                         'flex size-11 shrink-0 flex-col items-center justify-center rounded-xl text-center',
-                        attempt.passed
-                          ? 'bg-emerald-500/10'
-                          : 'bg-red-500/10'
+                        attempt.passed ? 'bg-emerald-500/10' : 'bg-red-500/10'
                       )}
                     >
                       <span
                         className={cn(
-                          'text-sm font-bold tabular-nums leading-tight',
+                          'text-sm leading-tight font-bold tabular-nums',
                           attempt.passed ? 'text-emerald-400' : 'text-red-400'
                         )}
                       >
@@ -618,7 +618,7 @@ function StudentDashboardView({
                     {/* Badge */}
                     <span
                       className={cn(
-                        'shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide',
+                        'shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wide uppercase',
                         attempt.passed
                           ? 'bg-emerald-500/10 text-emerald-400'
                           : 'bg-red-500/10 text-red-400'
@@ -773,9 +773,17 @@ function InstructorDashboardView({
                 key={review.globalId}
                 className="flex gap-3 rounded-lg border border-border bg-background p-3.5"
               >
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-bold text-blue-400">
-                  {review.userName.charAt(0).toUpperCase()}
-                </div>
+                {review.userAvatar ? (
+                  <img
+                    src={review.userAvatar}
+                    alt={review.userName}
+                    className="size-8 shrink-0 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-bold text-blue-400">
+                    {review.userName.charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -942,9 +950,17 @@ function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
                   key={enrollment.globalId}
                   className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-accent"
                 >
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-[11px] font-bold text-violet-400">
-                    {enrollment.userName.charAt(0).toUpperCase()}
-                  </div>
+                  {enrollment.userAvatar ? (
+                    <img
+                      src={enrollment.userAvatar}
+                      alt={enrollment.userName}
+                      className="size-7 shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-[11px] font-bold text-violet-400">
+                      {enrollment.userName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">
                       {enrollment.userName}

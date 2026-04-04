@@ -2,6 +2,8 @@ import { ResponseDto } from '@eace-learning/lib.common/dto'
 import {
   ICreateReviewResponseDto,
   IGetCourseReviewResponseDto,
+  IReplyReviewResponseDto,
+  UserRole,
 } from '@eace-learning/lib.types'
 import {
   Body,
@@ -9,6 +11,7 @@ import {
   Get,
   Inject,
   Param,
+  Patch,
   Post,
   Query,
   UseGuards,
@@ -22,13 +25,21 @@ import {
 import {
   ICreateReviewUseCase,
   IGetCourseReviewsUseCase,
+  IReplyReviewUseCase,
 } from 'src/application/contracts/review'
-import { CurrentUser, JwtAuthGuard } from 'src/infrastructure/auth'
+import {
+  CurrentUser,
+  JwtAuthGuard,
+  Roles,
+  RolesGuard,
+} from 'src/infrastructure/auth'
 import {
   CreateReviewBodyDto,
   CreateReviewResponseDto,
   GetCourseReviewsQueryDto,
   GetCourseReviewsResponseDto,
+  ReplyReviewBodyDto,
+  ReplyReviewResponseDto,
 } from 'src/infrastructure/controller/dto'
 
 @ApiTags('Review')
@@ -38,7 +49,9 @@ export class ReviewController {
     @Inject(ICreateReviewUseCase)
     private readonly createReviewUseCase: ICreateReviewUseCase,
     @Inject(IGetCourseReviewsUseCase)
-    private readonly getCourseReviewsUseCase: IGetCourseReviewsUseCase
+    private readonly getCourseReviewsUseCase: IGetCourseReviewsUseCase,
+    @Inject(IReplyReviewUseCase)
+    private readonly replyReviewUseCase: IReplyReviewUseCase
   ) {}
 
   @Post()
@@ -74,6 +87,29 @@ export class ReviewController {
     })
 
     return ResponseDto.create<IGetCourseReviewResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Patch(':reviewGlobalId/reply')
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN, UserRole.INSTRUCTOR)
+  @ApiOperation({ summary: 'Reply to a review (instructor/admin only)' })
+  @ApiOkResponse({ type: ReplyReviewResponseDto })
+  public async replyReview(
+    @CurrentUser('globalId') userGlobalId: string,
+    @Param('reviewGlobalId') reviewGlobalId: string,
+    @Body() body: ReplyReviewBodyDto
+  ): Promise<ResponseDto<IReplyReviewResponseDto>> {
+    const result = await this.replyReviewUseCase.handle({
+      ...body,
+      reviewGlobalId,
+      userGlobalId,
+    })
+
+    return ResponseDto.create<IReplyReviewResponseDto>()
       .succeed()
       .attach(result)
       .build()

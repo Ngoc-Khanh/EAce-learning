@@ -74,6 +74,18 @@ interface UsersResponse {
   }
 }
 
+const ROLE_KEYS = {
+  ADMIN: 'roleADMIN',
+  INSTRUCTOR: 'roleINSTRUCTOR',
+  STUDENT: 'roleSTUDENT',
+} as const
+
+const STATUS_KEYS = {
+  ACTIVE: 'statusACTIVE',
+  INACTIVE: 'statusINACTIVE',
+  BANNED: 'statusBANNED',
+} as const
+
 const roleColors: Record<string, string> = {
   ADMIN: 'bg-rose-500/10 text-rose-400',
   INSTRUCTOR: 'bg-blue-500/10 text-blue-400',
@@ -212,9 +224,17 @@ export function UsersTable({ token }: { token: string }) {
           (u.firstName?.[0] ?? '') + (u.lastName?.[0] ?? '')
         return (
           <div className="flex items-center gap-2.5">
-            <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[11px] font-bold text-blue-400">
-              {initials || u.username[0]?.toUpperCase()}
-            </div>
+            {u.avatar ? (
+              <img
+                src={u.avatar}
+                alt={u.username}
+                className="size-7 shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[11px] font-bold text-blue-400">
+                {initials || u.username[0]?.toUpperCase()}
+              </div>
+            )}
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-foreground">
                 {u.firstName} {u.lastName}
@@ -245,7 +265,7 @@ export function UsersTable({ token }: { token: string }) {
                 roleDots[role] ?? 'bg-muted-foreground',
               )}
             />
-            {t(`role${role}` as any, { defaultValue: role })}
+            {t(ROLE_KEYS[role as keyof typeof ROLE_KEYS] ?? 'roleSTUDENT', { defaultValue: role })}
           </span>
         )
       },
@@ -268,7 +288,7 @@ export function UsersTable({ token }: { token: string }) {
                 statusDots[status] ?? 'bg-muted-foreground',
               )}
             />
-            {t(`status${status}` as any, { defaultValue: status })}
+            {t(STATUS_KEYS[status as keyof typeof STATUS_KEYS] ?? 'statusACTIVE', { defaultValue: status })}
           </span>
         )
       },
@@ -321,7 +341,7 @@ export function UsersTable({ token }: { token: string }) {
                       ) : (
                         <User className="size-4 text-emerald-400" />
                       )}
-                      {t(`role${role}` as any, { defaultValue: role })}
+                      {t(ROLE_KEYS[role as keyof typeof ROLE_KEYS] ?? 'roleSTUDENT', { defaultValue: role })}
                     </span>
                     {isActive && (
                       <Check className="size-3.5 text-muted-foreground" />
@@ -367,7 +387,7 @@ export function UsersTable({ token }: { token: string }) {
                   >
                     <span className="flex items-center gap-2">
                       <StatusIcon className={cn('size-4', statusIconColor)} />
-                      {t(`status${status}` as any, { defaultValue: status })}
+                      {t(STATUS_KEYS[status as keyof typeof STATUS_KEYS] ?? 'statusACTIVE', { defaultValue: status })}
                     </span>
                     {isActive && (
                       <Check className="size-3.5 text-muted-foreground" />
@@ -420,7 +440,7 @@ export function UsersTable({ token }: { token: string }) {
                   : 'text-text-tertiary hover:bg-accent hover:text-muted-foreground',
               )}
             >
-              {role ? t(`role${role}` as any, { defaultValue: role }) : t('allRoles', { defaultValue: 'All' })}
+              {role ? t(ROLE_KEYS[role as keyof typeof ROLE_KEYS] ?? 'roleSTUDENT', { defaultValue: role }) : t('allRoles', { defaultValue: 'All' })}
             </button>
           ))}
         </div>
@@ -528,7 +548,7 @@ export function UsersTable({ token }: { token: string }) {
                     defaultValue: `Change {name}'s role to {value}?`,
                     name: confirmAction?.userName ?? '',
                     value: t(
-                      `role${confirmAction?.value}` as any,
+                      ROLE_KEYS[confirmAction?.value as keyof typeof ROLE_KEYS] ?? 'roleSTUDENT',
                       { defaultValue: confirmAction?.value ?? '' }
                     ),
                   })
@@ -536,7 +556,7 @@ export function UsersTable({ token }: { token: string }) {
                     defaultValue: `Change {name}'s status to {value}?`,
                     name: confirmAction?.userName ?? '',
                     value: t(
-                      `status${confirmAction?.value}` as any,
+                      STATUS_KEYS[confirmAction?.value as keyof typeof STATUS_KEYS] ?? 'statusACTIVE',
                       { defaultValue: confirmAction?.value ?? '' }
                     ),
                   })}

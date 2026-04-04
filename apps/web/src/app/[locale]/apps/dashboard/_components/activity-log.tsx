@@ -41,8 +41,8 @@ function buildActivities(data: IAdminDashboardResponseDto): ActivityItem[] {
     })
   }
 
-  if ('recentReviews' in data && Array.isArray((data as any).recentReviews)) {
-    for (const r of (data as any).recentReviews) {
+  if ('recentReviews' in data && Array.isArray((data as Record<string, unknown>).recentReviews)) {
+    for (const r of (data as Record<string, unknown[]>).recentReviews as Array<{ globalId: string; userName: string; courseTitle: string; createdAt: string; rating: number; comment: string }>) {
       items.push({
         id: `review-${r.globalId}`,
         type: 'review',
@@ -221,7 +221,7 @@ export function ActivityLog({
               {/* Timeline items */}
               <div className="relative ml-6">
                 {/* Vertical line */}
-                <div className="absolute top-5 bottom-5 left-5 w-0.5 bg-border" />
+                <div className="absolute top-5 bottom-5 left-4.75 w-0.5 bg-border" />
 
                 <div className="space-y-0">
                   {group.items.map((item) => {

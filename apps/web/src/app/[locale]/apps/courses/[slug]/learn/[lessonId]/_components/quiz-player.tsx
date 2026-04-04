@@ -15,6 +15,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api } from '@/src/lib/services/api'
 import { toast } from 'sonner'
+import { useTranslations } from 'next-intl'
 
 interface Answer {
   globalId: string
@@ -65,6 +66,7 @@ export function QuizPlayer({
   quizGlobalId: string
   token?: string
 }) {
+  const t = useTranslations('quiz')
   const [phase, setPhase] = useState<Phase>('loading')
   const [quiz, setQuiz] = useState<Quiz | null>(null)
   const [selectedAnswers, setSelectedAnswers] = useState<
@@ -84,7 +86,7 @@ export function QuizPlayer({
         setQuiz(res.data)
         setPhase('start')
       } else {
-        toast.error('Failed to load quiz')
+        toast.error(t('failedToLoad'))
       }
     }
     fetchQuiz()
@@ -145,7 +147,7 @@ export function QuizPlayer({
       setPhase('result')
       setTimeLeft(null)
     } else {
-      toast.error('Failed to submit quiz')
+      toast.error(t('failedToSubmit'))
       setPhase('playing')
     }
   }, [quiz, token, selectedAnswers])
@@ -184,8 +186,8 @@ export function QuizPlayer({
         </div>
         <h2 className="text-lg font-bold text-foreground">{quiz.title}</h2>
         <div className="mt-3 flex justify-center gap-4 text-xs text-text-tertiary">
-          <span>{quiz.questions.length} questions</span>
-          <span>Pass: {quiz.passingScore}%</span>
+          <span>{t('questions', { count: quiz.questions.length })}</span>
+          <span>{t('passingScore', { score: quiz.passingScore })}</span>
           {quiz.timeLimit && (
             <span className="flex items-center gap-1">
               <Clock className="size-3" />
@@ -199,7 +201,7 @@ export function QuizPlayer({
           disabled={!token}
           className="mt-6 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
         >
-          {token ? 'Start Quiz' : 'Login to take quiz'}
+          {token ? t('startQuiz') : t('loginToTakeQuiz')}
         </button>
       </div>
     )
@@ -229,7 +231,7 @@ export function QuizPlayer({
             {result.score}%
           </div>
           <div className="mt-1 text-sm text-text-tertiary">
-            {result.correctCount}/{result.totalQuestions} correct
+            {t('correct', { correct: result.correctCount, total: result.totalQuestions })}
           </div>
           <div
             className={cn(
@@ -237,7 +239,7 @@ export function QuizPlayer({
               result.passed ? 'text-emerald-500' : 'text-red-500'
             )}
           >
-            {result.passed ? 'Passed!' : 'Not passed'}
+            {result.passed ? t('passed') : t('notPassed')}
           </div>
         </div>
 
@@ -307,7 +309,7 @@ export function QuizPlayer({
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground"
           >
             <RotateCcw className="size-4" />
-            Try Again
+            {t('tryAgain')}
           </button>
         </div>
       </div>
@@ -324,11 +326,11 @@ export function QuizPlayer({
       {/* Header: timer + progress */}
       <div className="mb-6 flex items-center justify-between">
         <span className="text-xs font-medium text-text-tertiary">
-          Question {currentQ + 1} / {quiz.questions.length}
+          {t('questionProgress', { current: currentQ + 1, total: quiz.questions.length })}
         </span>
         <div className="flex items-center gap-3">
           <span className="text-xs text-text-quaternary">
-            {answeredCount}/{quiz.questions.length} answered
+            {t('answered', { answered: answeredCount, total: quiz.questions.length })}
           </span>
           {timeLeft !== null && (
             <span
@@ -360,8 +362,8 @@ export function QuizPlayer({
       <div className="mb-6">
         <div className="mb-1 text-[10px] font-medium uppercase tracking-wider text-text-quaternary">
           {question.type === 'SINGLE_CHOICE'
-            ? 'Choose one answer'
-            : 'Choose all that apply'}
+            ? t('singleChoice')
+            : t('multipleChoice')}
         </div>
         <h3 className="text-base font-semibold text-foreground">
           {question.content}
@@ -412,7 +414,7 @@ export function QuizPlayer({
           disabled={currentQ === 0}
           className="rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-border-hover hover:text-foreground disabled:opacity-30"
         >
-          Previous
+          {t('previous')}
         </button>
 
         {currentQ < quiz.questions.length - 1 ? (
@@ -423,7 +425,7 @@ export function QuizPlayer({
             }
             className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Next
+            {t('next')}
           </button>
         ) : (
           <button
@@ -435,7 +437,7 @@ export function QuizPlayer({
             {phase === 'submitting' ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
-              'Submit'
+              t('submit')
             )}
           </button>
         )}

@@ -4,6 +4,7 @@ import {
   IChangePasswordUseCase,
   IForgotPasswordUseCase,
   ILoginUseCase,
+  IRefreshTokenUseCase,
   IRegisterUseCase,
   IResetPasswordUseCase,
 } from 'src/application/contracts/auth'
@@ -11,6 +12,7 @@ import { IConfig } from 'src/domain/ports/config'
 import { ChangePasswordUseCase } from './change-password.use-case'
 import { ForgotPasswordUseCase } from './forgot-password.use-case'
 import { LoginUseCase } from './login.use-case'
+import { RefreshTokenUseCase } from './refresh-token.use-case'
 import { RegisterUseCase } from './register.use-case'
 import { ResetPasswordUseCase } from './reset-password.use-case'
 
@@ -28,6 +30,7 @@ import { ResetPasswordUseCase } from './reset-password.use-case'
   providers: [
     { provide: IRegisterUseCase, useClass: RegisterUseCase },
     { provide: ILoginUseCase, useClass: LoginUseCase },
+    { provide: IRefreshTokenUseCase, useClass: RefreshTokenUseCase },
     { provide: IChangePasswordUseCase, useClass: ChangePasswordUseCase },
     { provide: IForgotPasswordUseCase, useClass: ForgotPasswordUseCase },
     { provide: IResetPasswordUseCase, useClass: ResetPasswordUseCase },
@@ -35,6 +38,7 @@ import { ResetPasswordUseCase } from './reset-password.use-case'
   exports: [
     IRegisterUseCase,
     ILoginUseCase,
+    IRefreshTokenUseCase,
     IChangePasswordUseCase,
     IForgotPasswordUseCase,
     IResetPasswordUseCase,

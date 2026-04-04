@@ -9,6 +9,7 @@ import {
 } from '@workspace/ui/components/dropdown-menu'
 import { cn } from '@workspace/ui/lib/utils'
 import { BookOpen, ExternalLink, MoreHorizontal, Trash2 } from 'lucide-react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import type { MyCourse } from '@/src/types/models'
 import { Link } from '@/src/lib/i18n'
@@ -42,12 +43,14 @@ const CourseCard = ({ course }: CourseCardProps) => {
     >
       {/* Header */}
       <div className="flex shrink-0 items-center gap-3 p-3.5 pb-2.5">
-        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
+        <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
           {course.thumbnail ? (
-            <img
+            <Image
               src={course.thumbnail}
               alt={course.title}
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+              fill
+              sizes="40px"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
             <BookOpen className="size-5 text-muted-foreground" />

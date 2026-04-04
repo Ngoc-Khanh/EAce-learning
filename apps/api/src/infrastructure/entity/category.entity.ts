@@ -49,6 +49,7 @@ export class CategoryEntity
   @ApiProperty({ type: () => CategoryEntity })
   @ManyToOne(() => CategoryEntity, {
     eager: false,
+    onDelete: 'SET NULL',
   })
   @JoinColumn({ name: 'parent_id', referencedColumnName: 'id' })
   parent: ICategoryEntity | null

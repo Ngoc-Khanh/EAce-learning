@@ -43,6 +43,7 @@ export class LessonProgressEntity
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: IUserEntity
@@ -50,6 +51,7 @@ export class LessonProgressEntity
   @ApiProperty({ type: () => LessonEntity })
   @ManyToOne(() => LessonEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'lesson_id', referencedColumnName: 'id' })
   lesson: ILessonEntity

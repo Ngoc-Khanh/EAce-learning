@@ -90,7 +90,8 @@ const MyCoursesList = () => {
   )
 
   const tabs = canCreate ? instructorTabs : studentTabs
-  const [activeTab, setActiveTab] = useTabParam<string>('all')
+  const [rawTab, setActiveTab] = useTabParam<string>('all')
+  const activeTab = tabs.some((tab) => tab.value === rawTab) ? rawTab : 'all'
 
   useEffect(() => {
     fetchCategories()

@@ -2,7 +2,7 @@
 
 import { api } from '@/src/lib/services/api'
 import { UserRole, UserStatuses } from '@/src/types/models'
-import { Avatar, AvatarFallback } from '@workspace/ui/components/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@workspace/ui/components/avatar'
 import { Button } from '@workspace/ui/components/button'
 import {
   Dialog,
@@ -555,6 +555,7 @@ export function AdminUsersContent({ embedded = false }: { embedded?: boolean }) 
                         <div className="flex items-center gap-3">
                           <div className="relative">
                             <Avatar className="size-9 ring-2 ring-border">
+                              {user.avatar && <AvatarImage src={user.avatar} alt={user.username} />}
                               <AvatarFallback
                                 className={cn(
                                   'text-[11px] font-bold',
@@ -658,6 +659,7 @@ export function AdminUsersContent({ embedded = false }: { embedded?: boolean }) 
                             {/* User header in dropdown */}
                             <div className="flex items-center gap-2.5 px-2 py-1.5">
                               <Avatar className="size-7">
+                                {user.avatar && <AvatarImage src={user.avatar} alt={user.username} />}
                                 <AvatarFallback
                                   className={cn(
                                     'text-[10px] font-bold',

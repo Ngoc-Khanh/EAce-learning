@@ -39,14 +39,18 @@ export class LoginUseCase implements ILoginUseCase {
       throw new UserBannedException()
     }
 
-    const accessToken = this.jwtService.sign({
+    const payload = {
       sub: user.globalId,
       email: user.email,
       role: user.role,
-    })
+    }
+
+    const accessToken = this.jwtService.sign(payload)
+    const refreshToken = this.jwtService.sign(payload, { expiresIn: '7d' })
 
     return {
       accessToken,
+      refreshToken,
       user: {
         globalId: user.globalId,
         username: user.username,
