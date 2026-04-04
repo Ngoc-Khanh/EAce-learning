@@ -22,6 +22,7 @@ import {
   ApiOperation,
   ApiTags,
 } from '@nestjs/swagger'
+import { Throttle } from '@nestjs/throttler'
 import {
   IChangePasswordUseCase,
   IForgotPasswordUseCase,
@@ -65,6 +66,7 @@ export class AuthController {
   ) {}
 
   @Post('register')
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @ApiOperation({ summary: 'Register a new user' })
   @ApiOkResponse({ type: RegisterResponseDto })
   public async register(
@@ -79,6 +81,7 @@ export class AuthController {
   }
 
   @Post('login')
+  @Throttle({ default: { ttl: 60_000, limit: 5 } })
   @ApiOperation({ summary: 'Login an existing user' })
   @ApiOkResponse({ type: LoginResponseDto })
   public async login(
@@ -113,6 +116,7 @@ export class AuthController {
   }
 
   @Post('forgot-password')
+  @Throttle({ default: { ttl: 60_000, limit: 3 } })
   @ApiOperation({ summary: 'Send password reset email' })
   @ApiOkResponse({ type: ForgotPasswordResponseDto })
   public async forgotPassword(

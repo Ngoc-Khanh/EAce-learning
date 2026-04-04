@@ -44,12 +44,12 @@ export class CertificateEntity
   issuedAt: Date
 
   @ApiProperty({ type: () => UserEntity })
-  @ManyToOne(() => UserEntity)
+  @ManyToOne(() => UserEntity, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: IUserEntity
 
   @ApiProperty({ type: () => CourseEntity })
-  @ManyToOne(() => CourseEntity)
+  @ManyToOne(() => CourseEntity, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
   course: ICourseEntity
 }

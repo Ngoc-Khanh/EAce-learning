@@ -72,6 +72,7 @@ export class CourseEntity
   @ApiProperty({ type: () => CategoryEntity })
   @ManyToOne(() => CategoryEntity, {
     eager: false,
+    onDelete: 'SET NULL',
   })
   @JoinColumn({ name: 'category_id', referencedColumnName: 'id' })
   category: ICategoryEntity
@@ -83,12 +84,14 @@ export class CourseEntity
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'instructor_id', referencedColumnName: 'id' })
   instructor: IUserEntity
 
   @ApiProperty({ type: () => [SectionEntity] })
   @OneToMany(() => SectionEntity, (section) => section.course, {
+    cascade: true,
     eager: false,
   })
   sections: SectionEntity[]

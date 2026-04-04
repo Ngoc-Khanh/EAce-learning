@@ -41,7 +41,7 @@ export class QuizAttemptEntity
   userId: number
 
   @ApiProperty({ type: () => UserEntity })
-  @ManyToOne(() => UserEntity, { eager: false })
+  @ManyToOne(() => UserEntity, { eager: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: IUserEntity
 
@@ -50,7 +50,7 @@ export class QuizAttemptEntity
   quizId: number
 
   @ApiProperty({ type: () => QuizEntity })
-  @ManyToOne(() => QuizEntity, { eager: false })
+  @ManyToOne(() => QuizEntity, { eager: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'quiz_id', referencedColumnName: 'id' })
   quiz: IQuizEntity
 }

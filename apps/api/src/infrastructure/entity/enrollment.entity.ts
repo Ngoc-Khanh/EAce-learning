@@ -45,6 +45,7 @@ export class EnrollmentEntity
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: IUserEntity
@@ -52,6 +53,7 @@ export class EnrollmentEntity
   @ApiProperty({ type: () => CourseEntity })
   @ManyToOne(() => CourseEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
   course: ICourseEntity

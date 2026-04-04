@@ -36,7 +36,7 @@ export class AnswerEntity
   questionId: number
 
   @ApiProperty({ type: () => QuestionEntity })
-  @ManyToOne(() => QuestionEntity, { eager: false })
+  @ManyToOne(() => QuestionEntity, { eager: false, onDelete: 'CASCADE' })
   @JoinColumn({ name: 'question_id', referencedColumnName: 'id' })
   question: IQuestionEntity
 }

@@ -45,6 +45,7 @@ export class GetNotificationsUseCase implements IGetNotificationsUseCase {
         title: n.title,
         message: n.message,
         type: n.type,
+        link: n.link,
         read: n.read,
         readAt: n.readAt,
         createdAt: n.createdAt,

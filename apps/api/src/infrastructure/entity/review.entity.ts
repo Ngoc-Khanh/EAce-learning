@@ -56,6 +56,7 @@ export class ReviewEntity
   @ApiProperty({ type: () => UserEntity })
   @ManyToOne(() => UserEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
   user: IUserEntity
@@ -63,12 +64,13 @@ export class ReviewEntity
   @ApiProperty({ type: () => CourseEntity })
   @ManyToOne(() => CourseEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
   course: ICourseEntity
 
   @ApiProperty({ type: () => UserEntity, nullable: true })
-  @ManyToOne(() => UserEntity, { eager: false, nullable: true })
+  @ManyToOne(() => UserEntity, { eager: false, nullable: true, onDelete: 'SET NULL' })
   @JoinColumn({ name: 'replied_by_id', referencedColumnName: 'id' })
   repliedBy: IUserEntity | null
 }

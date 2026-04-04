@@ -37,6 +37,9 @@ class NotificationItemDto {
   @ApiProperty({ enum: NotificationTypes })
   type: NotificationTypes
 
+  @ApiProperty({ nullable: true })
+  link: string | null
+
   @ApiProperty()
   read: boolean
 

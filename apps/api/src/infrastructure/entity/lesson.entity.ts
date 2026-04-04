@@ -58,6 +58,7 @@ export class LessonEntity
   @ApiProperty({ type: () => SectionEntity })
   @ManyToOne(() => SectionEntity, {
     eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'section_id', referencedColumnName: 'id' })
   section: ISectionEntity

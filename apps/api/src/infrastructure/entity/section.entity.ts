@@ -41,13 +41,15 @@ export class SectionEntity
 
   @ApiProperty({ type: () => CourseEntity })
   @ManyToOne(() => CourseEntity, {
-    eager: true,
+    eager: false,
+    onDelete: 'CASCADE',
   })
   @JoinColumn({ name: 'course_id', referencedColumnName: 'id' })
   course: ICourseEntity
 
   @ApiProperty({ type: () => [LessonEntity] })
   @OneToMany(() => LessonEntity, (lesson) => lesson.section, {
+    cascade: true,
     eager: false,
   })
   lessons: LessonEntity[]

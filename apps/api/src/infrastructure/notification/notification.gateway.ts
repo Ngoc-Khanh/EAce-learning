@@ -22,7 +22,10 @@ export interface INotificationPayload {
 
 @WebSocketGateway({
   cors: {
-    origin: '*',
+    origin: (process.env.CORS_ORIGINS ?? 'http://localhost:3000')
+      .split(',')
+      .map((o) => o.trim()),
+    credentials: true,
   },
   namespace: '/notifications',
 })
