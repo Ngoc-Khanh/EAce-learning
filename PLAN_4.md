@@ -179,25 +179,29 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ---
 
-## Phase 5: CI/CD Pipeline (Ưu tiên P2)
+## Phase 5: CI/CD Pipeline (Ưu tiên P2) ✅ DONE
 
-### 5.1 GitHub Actions
+### 5.1 GitHub Actions ✅
 
-- [ ] Tạo workflow `ci.yml`: lint → typecheck → test → build
-- [ ] Chạy trên mọi PR vào `main` và `dev`
-- [ ] Cache pnpm store để tăng tốc
-- [ ] Thêm badge CI status vào README
+- [x] Tạo workflow `ci.yml` với 4 jobs: lint → typecheck → test → build
+- [x] Chạy trên push/PR vào `main` và `dev`
+- [x] Concurrency group để cancel runs cũ
+- [x] pnpm cache via `actions/setup-node` cache option
+- [x] Build job depends on lint + typecheck + test (chỉ build khi tất cả pass)
 
-**File cần tạo**: `.github/workflows/ci.yml`
+**File đã tạo**: `.github/workflows/ci.yml`
 
-### 5.2 Dockerfile
+### 5.2 Dockerfiles ✅
 
-- [ ] Tạo `Dockerfile` cho API (multi-stage build)
-- [ ] Tạo `Dockerfile` cho Web (standalone Next.js output)
-- [ ] Cập nhật `docker-compose.yml` để include cả API + Web
-- [ ] Thêm `.dockerignore`
+- [x] API Dockerfile — multi-stage: deps → build → runner (node:22-alpine)
+- [x] Web Dockerfile — multi-stage: deps → build → runner (standalone Next.js)
+- [x] Thêm `output: 'standalone'` vào `next.config.mjs`
+- [x] Non-root user `nextjs` cho web container
+- [x] `.dockerignore` — exclude node_modules, .next, .git, coverage, etc.
+- [x] Cập nhật `docker-compose.yml` — thêm `api` + `web` services với health checks + env vars
 
-**File cần tạo**: `apps/api/Dockerfile`, `apps/web/Dockerfile`, `.dockerignore`
+**File đã tạo**: `apps/api/Dockerfile`, `apps/web/Dockerfile`, `.dockerignore`
+**File đã sửa**: `docker/docker-compose.yml`, `apps/web/next.config.mjs`
 
 ---
 
