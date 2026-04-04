@@ -5,6 +5,7 @@ import type { CreatedCourse } from '@/src/types/models'
 import { CourseStatuses } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
 import { BookOpen, GraduationCap, Settings, Star, Users } from 'lucide-react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/src/lib/i18n'
 
@@ -30,12 +31,14 @@ const ManagedCourseCard = ({ course }: ManagedCourseCardProps) => {
     >
       {/* Header */}
       <div className="flex shrink-0 items-center gap-3 p-3.5 pb-2.5">
-        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
+        <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-secondary">
           {course.thumbnail ? (
-            <img
+            <Image
               src={course.thumbnail}
               alt={course.title}
-              className="size-full object-cover"
+              fill
+              sizes="40px"
+              className="object-cover"
             />
           ) : (
             <BookOpen className="size-5 text-muted-foreground" />

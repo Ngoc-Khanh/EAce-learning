@@ -73,7 +73,10 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 type Section = IGetCourseContentResponseDto['sections'][number]
-type Lesson = Section['lessons'][number]
+type Lesson = Section['lessons'][number] & {
+  content?: string
+  videoUrl?: string
+}
 
 interface Category {
   globalId: string
@@ -131,12 +134,12 @@ function SortableLessonItem({
     type: string
   }
   saving: boolean
-  t: any
-  tc: any
+  t: ReturnType<typeof import('next-intl').useTranslations>
+  tc: ReturnType<typeof import('next-intl').useTranslations>
   onEdit: () => void
   onCancelEdit: () => void
   onSave: () => void
-  onEditDataChange: (d: any) => void
+  onEditDataChange: (d: Record<string, unknown>) => void
   onDelete: () => void
   formatDuration: (s: number) => string
 }) {
@@ -406,8 +409,8 @@ function SortableSection({
   editLessonData: any
   savingEditLesson: boolean
   sensors: any
-  t: any
-  tc: any
+  t: ReturnType<typeof import('next-intl').useTranslations>
+  tc: ReturnType<typeof import('next-intl').useTranslations>
   onToggle: () => void
   onEditSection: () => void
   onCancelEditSection: () => void
@@ -870,7 +873,7 @@ export default function ManageCoursePage() {
         setExpandedSections(contentRes.data.sections.map((s) => s.globalId))
       }
       if (catRes.success && catRes.data)
-        setCategories(catRes.data.categories ?? (catRes.data as any))
+        setCategories(catRes.data.categories ?? [])
     } finally {
       setIsLoading(false)
     }
@@ -1576,8 +1579,8 @@ export default function ManageCoursePage() {
                     setEditingLessonId(lesson.globalId)
                     setEditLessonData({
                       title: lesson.title,
-                      content: (lesson as any).content ?? '',
-                      videoUrl: (lesson as any).videoUrl ?? '',
+                      content: lesson.content ?? '',
+                      videoUrl: lesson.videoUrl ?? '',
                       duration: lesson.duration,
                       isFree: lesson.isFree,
                       type: lesson.type,

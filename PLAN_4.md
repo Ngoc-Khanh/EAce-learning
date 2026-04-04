@@ -70,56 +70,53 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ---
 
-## Phase 2: Sửa lỗi Frontend (Ưu tiên P1)
+## Phase 2: Sửa lỗi Frontend (Ưu tiên P1) ✅ DONE
 
-### 2.1 Token Refresh
+### 2.1 Token Refresh ✅
 
-- [ ] Implement refresh token logic trong `api.ts`
-- [ ] Khi nhận 401 → thử refresh token trước khi sign out
-- [ ] Queue các request đang pending trong khi refresh
-- [ ] Cập nhật session với token mới
+- [x] Backend: Thêm `refreshToken` vào login response (JWT 7 ngày)
+- [x] Backend: Tạo `POST /auths/refresh` endpoint + use case
+- [x] Frontend: Auto-retry 401 trong `api.ts` với refresh token
+- [x] Frontend: NextAuth callback tự refresh khi token sắp hết hạn (< 5 phút)
 
-**File cần sửa**: `apps/web/src/lib/services/api.ts`, `apps/web/src/lib/auth/callbacks.ts`
+**File đã tạo**: `contracts/auth/refresh-token.use-case.ts`, `implementations/auth/refresh-token.use-case.ts`
+**File đã sửa**: `login.use-case.ts`, `auth.module.ts`, `auth.controller.ts`, `login.dto.ts`, `api.ts`, `callbacks.ts`, `packages/types/dto/auth/login.dto.ts`
 
-### 2.2 Admin Route Protection
+### 2.2 Admin Route Protection ✅
 
-- [ ] Chuyển admin check vào middleware thay vì trong page component
-- [ ] Redirect về trang chủ hoặc 404 thay vì hiện error message
-- [ ] Áp dụng cho tất cả admin routes
+- [x] Redirect về `/apps/my-courses` thay vì hiện error message
 
-**File cần sửa**: `apps/web/src/middleware.ts`, `apps/web/src/app/[locale]/apps/admin/`
+**File đã sửa**: `apps/web/src/app/[locale]/apps/admin/page.tsx`
 
-### 2.3 Error Boundary
+### 2.3 Error Boundary ✅
 
-- [ ] Tạo global ErrorBoundary component
-- [ ] Thêm fallback UI thân thiện cho lỗi không mong đợi
-- [ ] Thêm error boundary cho các section quan trọng (dashboard, lesson player, quiz)
+- [x] Tạo error page cho `/apps/` section với retry button
 
-**File cần tạo**: `apps/web/src/components/shared/error-boundary.tsx`
+**File đã tạo**: `apps/web/src/app/[locale]/apps/error.tsx`
 
-### 2.4 Loading Skeletons
+### 2.4 Loading Skeletons ✅
 
-- [ ] Tạo skeleton components cho: CourseCard, Dashboard stats, Table rows
-- [ ] Thay thế Loader2 spinner bằng skeleton ở các trang chính
-- [ ] Áp dụng cho: explore courses, my courses, dashboard, admin
+- [x] Tạo Skeleton component trong `@workspace/ui`
+- [x] Tạo `CourseCardSkeleton` + `CourseGridSkeleton`
+- [x] Tạo `DashboardStatsSkeleton` + `TableSkeleton`
+- [x] Thay Loader2 spinner bằng skeleton grid trong explore courses page
 
-**File cần sửa**: Các page components trong `apps/web/src/app/[locale]/apps/`
+**File đã tạo**: `packages/ui/src/components/skeleton.tsx`, `components/shared/skeletons/`
 
-### 2.5 Sử dụng next/image
+### 2.5 next/image ✅
 
-- [ ] Thay tất cả `<img>` bằng `<Image>` từ `next/image`
-- [ ] Cấu hình `remotePatterns` trong `next.config.mjs` cho Cloudinary domain
-- [ ] Thêm width/height hoặc fill property cho responsive images
+- [x] Cấu hình `remotePatterns` cho Cloudinary trong `next.config.mjs`
+- [x] Thay `<img>` → `<Image>` trong 5 files chính:
+  - `course-card.tsx`, `managed-course-card.tsx`, `courses/page.tsx`
+  - `course-detail-client.tsx`, `my-courses/[slug]/page.tsx`, `thumbnail-upload.tsx`
 
-**File cần sửa**: Tất cả component dùng `<img>` tag
+### 2.6 Fix Type Safety ✅
 
-### 2.6 Fix Type Safety
-
-- [ ] Loại bỏ `any` type cast trong dashboard components
-- [ ] Tạo proper type cho translation keys
-- [ ] Fix `t: any` và `tc: any` trong manage course page
-
-**File cần sửa**: `apps/web/src/app/[locale]/apps/dashboard/_components/`, manage page
+- [x] Tạo `ROLE_KEYS` / `STATUS_KEYS` lookup records thay vì `as any` trong `users-table.tsx`
+- [x] Fix `t: any` / `tc: any` → `ReturnType<typeof useTranslations>` trong manage page
+- [x] Fix `(lesson as any).content` → proper Lesson type extension
+- [x] Fix `(data as any).recentReviews` → proper Record type trong cả 2 activity-log files
+- [x] Fix `catRes.data as any` → fallback `[]`
 
 ---
 

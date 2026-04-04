@@ -14,6 +14,7 @@ import {
   Clock,
   Play,
 } from 'lucide-react'
+import Image from 'next/image'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -156,12 +157,14 @@ export default function MyCourseDetailPage() {
       {/* Course header */}
       <div className="border-b border-border px-12 py-6">
         <div className="flex items-start gap-6">
-          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-secondary">
+          <div className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-secondary">
             {course.thumbnail ? (
-              <img
+              <Image
                 src={course.thumbnail}
                 alt={course.title}
-                className="size-full object-cover"
+                fill
+                sizes="64px"
+                className="object-cover"
               />
             ) : (
               <BookOpen className="size-7 text-muted-foreground" />

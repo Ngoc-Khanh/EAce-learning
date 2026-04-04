@@ -34,6 +34,7 @@ import {
   Star,
   User,
 } from 'lucide-react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -550,11 +551,15 @@ export function CourseDetailClient({
           <div>
             <div className="sticky top-16 rounded-xl border border-border bg-card p-5">
               {course.thumbnail && (
-                <img
-                  src={course.thumbnail}
-                  alt={course.title}
-                  className="mb-4 aspect-video w-full rounded-lg object-cover"
-                />
+                <div className="relative mb-4 aspect-video w-full overflow-hidden rounded-lg">
+                  <Image
+                    src={course.thumbnail}
+                    alt={course.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover"
+                  />
+                </div>
               )}
               <div className="mb-4 text-2xl font-bold text-primary">
                 {formatPrice(course.price)}

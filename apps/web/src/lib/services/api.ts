@@ -14,8 +14,32 @@ interface RequestOptions extends Omit<RequestInit, 'body'> {
   token?: string
 }
 
-function handleUnauthorized(res: Response): void {
-  if (res.status === 401 && typeof window !== 'undefined') {
+let isRefreshing = false
+let refreshPromise: Promise<string | null> | null = null
+
+async function tryRefreshToken(
+  refreshToken: string
+): Promise<{ accessToken: string; refreshToken: string } | null> {
+  try {
+    const res = await fetch(`${API_PREFIX}/eace-learning/auths/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken }),
+    })
+    if (!res.ok) return null
+    const json: ApiResponse<{
+      accessToken: string
+      refreshToken: string
+    }> = await res.json()
+    if (!json.success || !json.data) return null
+    return json.data
+  } catch {
+    return null
+  }
+}
+
+function handleUnauthorized(): void {
+  if (typeof window !== 'undefined') {
     const locale = window.location.pathname.split('/')[1] || 'en'
     signOut({ callbackUrl: `/${locale}/login` })
   }
@@ -40,7 +64,36 @@ async function request<T>(
     ...rest,
   })
 
-  handleUnauthorized(res)
+  if (res.status === 401 && token && typeof window !== 'undefined') {
+    // Try to refresh token before signing out
+    const session = await import('next-auth/react').then((m) => m.getSession())
+    const refreshToken = (session?.user as any)?.refreshToken
+
+    if (refreshToken) {
+      if (!isRefreshing) {
+        isRefreshing = true
+        refreshPromise = tryRefreshToken(refreshToken).then((tokens) => {
+          isRefreshing = false
+          refreshPromise = null
+          return tokens?.accessToken ?? null
+        })
+      }
+
+      const newAccessToken = await refreshPromise
+      if (newAccessToken) {
+        // Retry the request with the new token
+        headers['Authorization'] = `Bearer ${newAccessToken}`
+        const retryRes = await fetch(`${API_PREFIX}${path}`, {
+          headers,
+          body: body ? JSON.stringify(body) : undefined,
+          ...rest,
+        })
+        return retryRes.json()
+      }
+    }
+
+    handleUnauthorized()
+  }
 
   const json: ApiResponse<T> = await res.json()
   return json
@@ -61,7 +114,9 @@ async function uploadFile<T>(
     body: formData,
   })
 
-  handleUnauthorized(res)
+  if (res.status === 401) {
+    handleUnauthorized()
+  }
 
   const json: ApiResponse<T> = await res.json()
   return json

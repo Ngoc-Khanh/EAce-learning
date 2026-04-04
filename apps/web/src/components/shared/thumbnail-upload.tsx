@@ -3,6 +3,7 @@
 import { api } from '@/src/lib/services/api'
 import { cn } from '@workspace/ui/lib/utils'
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -104,10 +105,12 @@ export function ThumbnailUpload({
           className="group relative aspect-video cursor-pointer overflow-hidden rounded-lg border border-border bg-secondary"
           onClick={() => !isUploading && inputRef.current?.click()}
         >
-          <img
+          <Image
             src={displayUrl}
             alt="Thumbnail"
-            className="size-full object-cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 400px"
+            className="object-cover"
           />
           {/* Overlay */}
           <div className="absolute inset-0 flex items-center justify-center gap-2 bg-black/0 opacity-0 transition-all group-hover:bg-black/40 group-hover:opacity-100">

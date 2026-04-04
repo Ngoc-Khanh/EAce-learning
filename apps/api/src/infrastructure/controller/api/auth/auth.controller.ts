@@ -27,6 +27,9 @@ import {
   IChangePasswordUseCase,
   IForgotPasswordUseCase,
   ILoginUseCase,
+  IRefreshTokenCommand,
+  IRefreshTokenResult,
+  IRefreshTokenUseCase,
   IRegisterUseCase,
   IResetPasswordUseCase,
 } from 'src/application/contracts/auth'
@@ -57,6 +60,8 @@ export class AuthController {
     private readonly registerUseCase: IRegisterUseCase,
     @Inject(ILoginUseCase)
     private readonly loginUseCase: ILoginUseCase,
+    @Inject(IRefreshTokenUseCase)
+    private readonly refreshTokenUseCase: IRefreshTokenUseCase,
     @Inject(IChangePasswordUseCase)
     private readonly changePasswordUseCase: IChangePasswordUseCase,
     @Inject(IForgotPasswordUseCase)
@@ -125,6 +130,20 @@ export class AuthController {
     const result = await this.forgotPasswordUseCase.handle(body)
 
     return ResponseDto.create<IForgotPasswordResponseDto>()
+      .succeed()
+      .attach(result)
+      .build()
+  }
+
+  @Post('refresh')
+  @Throttle({ default: { ttl: 60_000, limit: 10 } })
+  @ApiOperation({ summary: 'Refresh access token using refresh token' })
+  public async refreshToken(
+    @Body() body: { refreshToken: string }
+  ): Promise<ResponseDto<IRefreshTokenResult>> {
+    const result = await this.refreshTokenUseCase.handle(body)
+
+    return ResponseDto.create<IRefreshTokenResult>()
       .succeed()
       .attach(result)
       .build()

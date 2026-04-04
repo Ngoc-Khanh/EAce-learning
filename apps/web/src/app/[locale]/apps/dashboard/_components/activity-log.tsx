@@ -41,8 +41,8 @@ function buildActivities(data: IAdminDashboardResponseDto): ActivityItem[] {
     })
   }
 
-  if ('recentReviews' in data && Array.isArray((data as any).recentReviews)) {
-    for (const r of (data as any).recentReviews) {
+  if ('recentReviews' in data && Array.isArray((data as Record<string, unknown>).recentReviews)) {
+    for (const r of (data as Record<string, unknown[]>).recentReviews as Array<{ globalId: string; userName: string; courseTitle: string; createdAt: string; rating: number; comment: string }>) {
       items.push({
         id: `review-${r.globalId}`,
         type: 'review',
