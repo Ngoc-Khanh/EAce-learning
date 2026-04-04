@@ -343,8 +343,8 @@ function CourseCard({
         </div>
         {/* Hover play overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/20">
-          <div className="flex size-10 items-center justify-center rounded-full bg-white/90 opacity-0 shadow-lg transition-all group-hover:opacity-100">
-            <Play className="size-4 fill-foreground text-foreground" />
+          <div className="flex size-10 items-center justify-center rounded-full bg-blue-500 opacity-0 shadow-lg transition-all group-hover:opacity-100">
+            <Play className="size-4 fill-white text-white" />
           </div>
         </div>
       </div>
@@ -381,7 +381,7 @@ function CourseCard({
             'flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-colors',
             isComplete
               ? 'bg-emerald-500/10 text-emerald-500'
-              : 'bg-primary/10 text-primary group-hover:bg-primary/20'
+              : 'bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20'
           )}
         >
           {isComplete ? (

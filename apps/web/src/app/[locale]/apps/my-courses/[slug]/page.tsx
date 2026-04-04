@@ -192,7 +192,7 @@ export default function MyCourseDetailPage() {
           {nextLesson && (
             <Link
               href={`${LESSON_ROUTE(slug, nextLesson.globalId)}?from=my-courses`}
-              className="flex shrink-0 items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+              className="flex shrink-0 items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-600"
             >
               <Play className="size-4" />
               Tiếp tục học
