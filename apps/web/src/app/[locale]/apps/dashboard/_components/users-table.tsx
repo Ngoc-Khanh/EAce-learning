@@ -212,9 +212,17 @@ export function UsersTable({ token }: { token: string }) {
           (u.firstName?.[0] ?? '') + (u.lastName?.[0] ?? '')
         return (
           <div className="flex items-center gap-2.5">
-            <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[11px] font-bold text-blue-400">
-              {initials || u.username[0]?.toUpperCase()}
-            </div>
+            {u.avatar ? (
+              <img
+                src={u.avatar}
+                alt={u.username}
+                className="size-7 shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-[11px] font-bold text-blue-400">
+                {initials || u.username[0]?.toUpperCase()}
+              </div>
+            )}
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-foreground">
                 {u.firstName} {u.lastName}

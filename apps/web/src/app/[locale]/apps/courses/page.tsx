@@ -87,7 +87,7 @@ export default function CoursesPage() {
   return (
     <>
       <ExploreSidebar />
-      <div className="relative flex min-w-0 shrink-0 grow flex-col overflow-y-auto bg-background">
+      <div className="relative flex min-w-0 grow flex-col overflow-y-auto bg-background">
         {/* Header: search only (categories moved to sidebar) */}
         <div className="sticky top-0 z-10 flex items-center justify-between bg-background px-8 pt-4 pb-2">
           <h2 className="text-lg font-semibold text-foreground">

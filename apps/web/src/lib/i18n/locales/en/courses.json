@@ -249,6 +249,25 @@
     "yesterday": "Yesterday",
     "older": "Earlier"
   },
+  "quiz": {
+    "failedToLoad": "Failed to load quiz",
+    "failedToSubmit": "Failed to submit quiz",
+    "questions": "{count} questions",
+    "passingScore": "Pass: {score}%",
+    "startQuiz": "Start Quiz",
+    "loginToTakeQuiz": "Login to take quiz",
+    "correct": "{correct}/{total} correct",
+    "passed": "Passed!",
+    "notPassed": "Not passed",
+    "tryAgain": "Try Again",
+    "questionProgress": "Question {current} / {total}",
+    "answered": "{answered}/{total} answered",
+    "singleChoice": "Choose one answer",
+    "multipleChoice": "Choose all that apply",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit"
+  },
   "notification": {
     "title": "Notifications",
     "markAllRead": "Mark all as read",

@@ -18,6 +18,7 @@ export interface IInstructorDashboardResponseDto {
     comment: string | null
     courseTitle: string
     userName: string
+    userAvatar: string | null
     createdAt: Date
   }[]
   enrollmentTrend: {

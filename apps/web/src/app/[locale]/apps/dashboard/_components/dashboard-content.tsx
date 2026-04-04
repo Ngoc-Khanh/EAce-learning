@@ -773,9 +773,17 @@ function InstructorDashboardView({
                 key={review.globalId}
                 className="flex gap-3 rounded-lg border border-border bg-background p-3.5"
               >
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-bold text-blue-400">
-                  {review.userName.charAt(0).toUpperCase()}
-                </div>
+                {review.userAvatar ? (
+                  <img
+                    src={review.userAvatar}
+                    alt={review.userName}
+                    className="size-8 shrink-0 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-bold text-blue-400">
+                    {review.userName.charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -942,9 +950,17 @@ function AdminDashboardView({ data }: { data: IAdminDashboardResponseDto }) {
                   key={enrollment.globalId}
                   className="flex items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-accent"
                 >
-                  <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-[11px] font-bold text-violet-400">
-                    {enrollment.userName.charAt(0).toUpperCase()}
-                  </div>
+                  {enrollment.userAvatar ? (
+                    <img
+                      src={enrollment.userAvatar}
+                      alt={enrollment.userName}
+                      className="size-7 shrink-0 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-[11px] font-bold text-violet-400">
+                      {enrollment.userName.charAt(0).toUpperCase()}
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">
                       {enrollment.userName}

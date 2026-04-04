@@ -14,6 +14,7 @@ export interface IAdminDashboardResponseDto {
   recentEnrollments: {
     globalId: string
     userName: string
+    userAvatar: string | null
     courseTitle: string
     enrolledAt: Date
   }[]
