@@ -10,7 +10,7 @@ EAce Learning — a full-stack monorepo with a NestJS/Fastify API backend and Ne
 
 ```bash
 # Root (runs across all packages via Turborepo)
-pnpm install            # Install all dependencies (pnpm required, node >= 22)
+pnpm install            # Install all dependencies (pnpm required, node >= 20)
 pnpm build              # Build everything
 pnpm dev                # Dev mode for all apps
 pnpm lint               # Lint all packages

@@ -21,17 +21,18 @@
 
 ## Tổng Quan
 
-EAce Learning là nền tảng học trực tuyến toàn diện, cho phép giảng viên tạo và quản lý khóa học, học viên ghi danh, học tập, làm bài kiểm tra và nhận chứng chỉ. Được xây dựng theo mô hình monorepo với nguyên tắc kiến trúc sạch (Clean Architecture), hệ thống hỗ trợ thông báo thời gian thực, đa ngôn ngữ và phân quyền theo vai trò.
+EAce Learning là nền tảng học trực tuyến toàn diện, cho phép giảng viên tạo và quản lý khóa học, học viên ghi danh, học tập, làm bài kiểm tra và nhận chứng chỉ. Được xây dựng theo mô hình monorepo với nguyên tắc kiến trúc sạch (Clean Architecture), hệ thống hỗ trợ thanh toán, thông báo thời gian thực, đa ngôn ngữ và phân quyền theo vai trò.
 
 ### Điểm Nổi Bật
 
-- **3 Vai Trò** - Học viên, Giảng viên, Quản trị viên với bảng điều khiển riêng
-- **Quản Lý Khóa Học** - Tạo khóa học với chương, bài học (video/văn bản) và bài kiểm tra
-- **Trải Nghiệm Học Tập** - Trình phát bài học với theo dõi tiến độ, chấm điểm tự động
-- **Chứng Chỉ** - Tự động tạo chứng chỉ PDF với xác minh công khai
-- **Thời Gian Thực** - Thông báo qua WebSocket bằng Socket.io
-- **Đa Ngôn Ngữ** - Hỗ trợ Tiếng Việt và Tiếng Anh
-- **Giao Diện Sáng/Tối** - Hỗ trợ chuyển đổi giao diện chỉ với một click
+- **3 Vai Trò** — Học viên, Giảng viên, Quản trị viên với bảng điều khiển riêng
+- **Quản Lý Khóa Học** — Chương, bài học (video/văn bản), bài kiểm tra và sắp xếp lại
+- **Trải Nghiệm Học Tập** — Trình phát bài học với theo dõi tiến độ, chấm điểm tự động
+- **Thanh Toán** — Tích hợp xử lý thanh toán với lịch sử giao dịch
+- **Chứng Chỉ** — Tự động tạo chứng chỉ PDF với xác minh công khai
+- **Thời Gian Thực** — Thông báo qua WebSocket bằng Socket.io
+- **Đa Ngôn Ngữ** — Hỗ trợ Tiếng Việt và Tiếng Anh
+- **Giao Diện Sáng/Tối** — Hỗ trợ chuyển đổi giao diện chỉ với một click
 
 ---
 
@@ -42,14 +43,15 @@ EAce Learning là nền tảng học trực tuyến toàn diện, cho phép gi�
 | Tính Năng | Mô Tả |
 |-----------|-------|
 | **Duyệt Khóa Học** | Tìm kiếm, lọc theo danh mục/trình độ/giá, sắp xếp theo đánh giá |
-| **Ghi Danh** | Ghi danh một click với theo dõi tiến độ khóa học |
+| **Ghi Danh & Thanh Toán** | Ghi danh với xử lý thanh toán và theo dõi tiến độ khóa học |
 | **Trình Phát Bài Học** | Trình phát video (YouTube) và trình xem nội dung văn bản |
 | **Bài Kiểm Tra** | Bài kiểm tra chấm điểm tự động với lịch sử làm bài và theo dõi điểm |
 | **Theo Dõi Tiến Độ** | Theo dõi hoàn thành từng bài học với thanh tiến trình khóa học |
 | **Chứng Chỉ** | Tự động tạo chứng chỉ PDF khi hoàn thành khóa học |
 | **Đánh Giá** | Đánh giá và nhận xét khóa học đã hoàn thành (1-5 sao) |
 | **Thông Báo** | Thông báo thời gian thực cho ghi danh, kết quả kiểm tra, chứng chỉ |
-| **Bảng Điều Khiển** | Thống kê cá nhân - khóa học đã ghi danh, đang học, đã hoàn thành |
+| **Lịch Sử Thanh Toán** | Xem các giao dịch và chi tiết thanh toán đã thực hiện |
+| **Bảng Điều Khiển** | Thống kê cá nhân — khóa học đã ghi danh, đang học, đã hoàn thành |
 
 ### Dành Cho Giảng Viên
 
@@ -58,9 +60,9 @@ EAce Learning là nền tảng học trực tuyến toàn diện, cho phép gi�
 | **Tạo Khóa Học** | Tạo khóa học với chương, bài học và bài kiểm tra |
 | **Loại Nội Dung** | Bài học video (URL YouTube) và bài học văn bản |
 | **Tạo Bài Kiểm Tra** | Tạo bài kiểm tra với câu hỏi một/nhiều lựa chọn |
-| **Sắp Xếp Lại** | Sắp xếp lại chương và bài học trong khóa học |
-| **Quy Trình Trạng Thái** | Nháp -> Xuất Bản -> Lưu Trữ |
-| **Bảng Điều Khiển** | Thống kê - tổng khóa học, học viên, lượt ghi danh |
+| **Sắp Xếp Lại** | Kéo thả sắp xếp lại chương và bài học |
+| **Quy Trình Trạng Thái** | Nháp → Xuất Bản → Lưu Trữ |
+| **Bảng Điều Khiển** | Thống kê — tổng khóa học, học viên, lượt ghi danh |
 
 ### Dành Cho Quản Trị Viên
 
@@ -68,7 +70,7 @@ EAce Learning là nền tảng học trực tuyến toàn diện, cho phép gi�
 |-----------|-------|
 | **Quản Lý Người Dùng** | Xem tất cả người dùng, thay đổi vai trò, cấm/kích hoạt tài khoản |
 | **Quản Lý Danh Mục** | CRUD danh mục với phân cấp cha-con |
-| **Bảng Điều Khiển** | Thống kê toàn nền tảng - người dùng, khóa học, lượt ghi danh |
+| **Bảng Điều Khiển** | Thống kê toàn nền tảng — người dùng, khóa học, lượt ghi danh |
 
 ---
 
@@ -142,7 +144,7 @@ eace-learning/
 └── turbo.json                        # Cấu hình pipeline Turborepo
 ```
 
-### API - Kiến Trúc Clean / Hexagonal
+### API — Kiến Trúc Clean / Hexagonal
 
 Backend tuân thủ phân tách tầng nghiêm ngặt với đảo ngược phụ thuộc:
 
@@ -153,7 +155,7 @@ Backend tuân thủ phân tách tầng nghiêm ngặt với đảo ngược ph�
 │  Config (Joi), Dịch vụ ngoài (Email, Upload, WebSocket)      │
 ├─────────────────────────────────────────────────────────────┤
 │  Application (Ứng Dụng)                                      │
-│  Use Case (55+), Contract DI dựa trên Symbol                 │
+│  Use Case, Contract DI dựa trên Symbol                       │
 ├─────────────────────────────────────────────────────────────┤
 │  Domain (Miền)                                               │
 │  Quy tắc nghiệp vụ, Giao diện Port, Ngoại lệ Domain        │
@@ -163,9 +165,9 @@ Backend tuân thủ phân tách tầng nghiêm ngặt với đảo ngược ph�
 
 **Các pattern chính:**
 
-- **Dependency Injection dựa trên Symbol** - Giao diện use case định nghĩa dạng `Symbol('IFooUseCase')` trong `application/contracts/`, ràng buộc qua provider của NestJS module
-- **Entity Mixin Pattern** - Entity kết hợp các hành vi cơ bản bằng `ts-mixer` (`PostgresBaseEntity`, `PostgresDistributedEntity`, `PostgresAuditableEntity`)
-- **Port/Adapter Pattern** - Domain định nghĩa giao diện port (`IEmailService`, `IUploadService`, `INotificationService`), infrastructure cung cấp các implementation
+- **Dependency Injection dựa trên Symbol** — Giao diện use case định nghĩa dạng `Symbol('IFooUseCase')` trong `application/contracts/`, ràng buộc qua provider của NestJS module
+- **Entity Mixin Pattern** — Entity kết hợp các hành vi cơ bản bằng `ts-mixer` (`PostgresBaseEntity`, `PostgresDistributedEntity`, `PostgresAuditableEntity`)
+- **Port/Adapter Pattern** — Domain định nghĩa giao diện port (`IEmailService`, `IUploadService`, `INotificationService`), infrastructure cung cấp các implementation
 
 ### Kiến Trúc Frontend
 
@@ -181,6 +183,7 @@ apps/web/src/
 │   │   ├── dashboard/                #     Bảng điều khiển theo vai trò
 │   │   ├── admin/                    #     Trang quản trị & quản lý người dùng
 │   │   ├── certificates/             #     Danh sách, Tải xuống, Xác minh công khai
+│   │   ├── payments/                 #     Lịch sử thanh toán & giao dịch
 │   │   ├── notifications/            #     Thông báo thời gian thực
 │   │   ├── profile/                  #     Hồ sơ người dùng & avatar
 │   │   └── settings/                 #     Cài đặt giao diện & ngôn ngữ
@@ -189,77 +192,10 @@ apps/web/src/
 ├── lib/
 │   ├── hooks/                        #   Custom hook (useSocket, v.v.)
 │   ├── services/                     #   API client có kiểu dữ liệu
-│   ├── i18n/locales/                 #   File ngôn ngữ (en, vi)
-│   └── stores/                       #   Zustand store
+│   └── i18n/locales/                 #   File ngôn ngữ (en, vi)
+├── stores/                           # Zustand store
 └── types/                            # Kiểu dữ liệu riêng frontend
 ```
-
----
-
-## Trang & Đường Dẫn
-
-### Trang Công Khai
-
-| Đường Dẫn | Mô Tả |
-|-----------|-------|
-| `/` | Trang chủ - Hero, Tại sao chọn chúng tôi, Ngành nghề, Tính năng, FAQ, Nhận xét |
-| `/login` | Đăng nhập bằng email/mật khẩu |
-| `/register` | Đăng ký với lựa chọn vai trò (Học viên/Giảng viên) |
-| `/forgot-password` | Đặt lại mật khẩu qua email |
-| `/certificates/verify` | Xác minh chứng chỉ công khai bằng mã |
-
-### Trang Học Viên
-
-| Đường Dẫn | Mô Tả |
-|-----------|-------|
-| `/courses` | Duyệt khóa học với tìm kiếm, bộ lọc (danh mục, trình độ, giá), phân trang |
-| `/courses/:slug` | Chi tiết khóa học - chương, bài học, đánh giá, nút ghi danh |
-| `/courses/:slug/learn/:lessonId` | Trình phát bài học - nội dung video/văn bản, kiểm tra, theo dõi tiến độ |
-| `/my-courses` | Danh sách khóa học đã ghi danh với thanh tiến trình |
-| `/dashboard` | Thống kê học tập cá nhân |
-| `/certificates` | Chứng chỉ đã nhận với tải xuống PDF |
-| `/notifications` | Nguồn cấp thông báo thời gian thực |
-| `/profile` | Chỉnh sửa hồ sơ, tải lên avatar |
-| `/settings` | Cài đặt giao diện và ngôn ngữ |
-
-### Trang Giảng Viên
-
-| Đường Dẫn | Mô Tả |
-|-----------|-------|
-| `/my-courses` | Danh sách khóa học đã tạo |
-| `/my-courses/:slug/manage` | Quản lý chương, bài học, bài kiểm tra - thêm, sửa, sắp xếp |
-| `/dashboard` | Thống kê giảng dạy - khóa học, học viên, lượt ghi danh |
-
-### Trang Quản Trị Viên
-
-| Đường Dẫn | Mô Tả |
-|-----------|-------|
-| `/admin` | Tổng quan quản trị với hành động nhanh |
-| `/admin/users` | Bảng quản lý người dùng - vai trò, trạng thái, bộ lọc |
-| `/dashboard` | Thống kê toàn nền tảng |
-
----
-
-## API Endpoint
-
-Tất cả endpoint có tiền tố `/api/eace-learning/`.
-
-| Module | Endpoint | Phương Thức | Xác Thực |
-|--------|----------|-------------|----------|
-| **Xác Thực** | `/auths` | `POST register` `POST login` `PATCH change-password` `POST forgot-password` `POST reset-password` `GET profile` | Hỗn hợp |
-| **Khóa Học** | `/courses` | `GET danh sách` `GET /:slug` `POST tạo` `PATCH /:slug` `PATCH /:slug/status` `DELETE /:slug` | Hỗn hợp |
-| **Danh Mục** | `/categories` | `GET tất cả` `POST tạo` `PATCH /:id` `DELETE /:id` | Admin |
-| **Chương** | `/sections` | `POST tạo` `PATCH /:id` `DELETE /:id` `PUT sắp xếp` | Giảng viên |
-| **Bài Học** | `/lessons` | `GET nội dung` `GET /:id` `POST tạo` `PATCH /:id` `DELETE /:id` `PUT sắp xếp` | Hỗn hợp |
-| **Ghi Danh** | `/enrollments` | `POST ghi danh` `GET my-courses` `PATCH /:id/status` | Học viên |
-| **Tiến Độ** | `/progress` | `POST hoàn thành` `GET /courses/:id` `DELETE /courses/:id/reset` | Học viên |
-| **Kiểm Tra** | `/quizzes` | `POST tạo` `GET /:id` `POST /:id/attempts` `GET /:id/attempts` `DELETE /:id` | Hỗn hợp |
-| **Đánh Giá** | `/reviews` | `POST tạo` `GET /courses/:id` | Học viên |
-| **Chứng Chỉ** | `/certificates` | `GET me` `GET verify/:code` `GET /:code/pdf` | Hỗn hợp |
-| **Bảng Điều Khiển** | `/dashboard` | `GET admin` `GET instructor` `GET student` | Theo vai trò |
-| **Người Dùng** | `/users` | `GET danh sách` `GET /me` `PATCH /me` `POST /me/avatar` `PATCH /:id/role` `PATCH /:id/status` | Hỗn hợp |
-| **Thông Báo** | `/notifications` | `GET danh sách` `GET unread-count` `PATCH /:id/read` `PATCH read-all` | Xác thực |
-| **Tải Lên** | `/upload` | `POST` | Xác thực |
 
 ---
 
@@ -277,12 +213,12 @@ Tất cả endpoint có tiền tố `/api/eace-learning/`.
 │ Enrollment │   │   Review   │     │    Quiz    │   │ LessonProgress │
 │  Ghi danh  │   │  Đánh giá  │     │  Kiểm tra  │   │ Tiến độ học tập│
 └────────────┘   └────────────┘     └────────────┘   └────────────────┘
-                                          │
-                                          v
-                                    ┌────────────┐     ┌────────────┐
-                                    │  Question  │────<│   Answer   │
-                                    │  Câu hỏi   │     │ Câu trả lời│
-                                    └────────────┘     └────────────┘
+      │                                   │
+      v                                   v
+┌────────────┐                     ┌────────────┐     ┌────────────┐
+│  Payment   │                     │  Question  │────<│   Answer   │
+│ Thanh toán │                     │  Câu hỏi   │     │ Câu trả lời│
+└────────────┘                     └────────────┘     └────────────┘
                                           │
                                           v
 ┌────────────────┐                 ┌─────────────┐
@@ -296,7 +232,31 @@ Tất cả endpoint có tiền tố `/api/eace-learning/`.
 └────────────┘     └────────────────┘
 ```
 
-**14 entity** sử dụng UUID làm định danh toàn cục (`PostgresDistributedEntity` mixin) cho tham chiếu bên ngoài và ID tự tăng cho quan hệ nội bộ.
+**15 entity** sử dụng UUID làm định danh toàn cục (`PostgresDistributedEntity` mixin) cho tham chiếu bên ngoài và ID tự tăng cho quan hệ nội bộ.
+
+---
+
+## API Endpoint
+
+Tất cả endpoint có tiền tố `/api/eace-learning/`.
+
+| Module | Endpoint | Phương Thức | Xác Thực |
+|--------|----------|-------------|----------|
+| **Xác Thực** | `/auths` | `POST register` `POST login` `PATCH change-password` `POST forgot-password` `POST reset-password` `GET profile` | Hỗn hợp |
+| **Khóa Học** | `/courses` | `GET danh sách` `GET /:slug` `POST tạo` `PATCH /:slug` `PATCH /:slug/status` `DELETE /:slug` | Hỗn hợp |
+| **Danh Mục** | `/categories` | `GET tất cả` `POST tạo` `PATCH /:id` `DELETE /:id` | Admin |
+| **Chương** | `/sections` | `POST tạo` `PATCH /:id` `DELETE /:id` `PUT sắp xếp` | Giảng viên |
+| **Bài Học** | `/lessons` | `GET nội dung` `GET /:id` `POST tạo` `PATCH /:id` `DELETE /:id` `PUT sắp xếp` | Hỗn hợp |
+| **Ghi Danh** | `/enrollments` | `POST ghi danh` `GET my-courses` `PATCH /:id/status` | Học viên |
+| **Thanh Toán** | `/payments` | `POST tạo` `GET lịch sử` | Xác thực |
+| **Tiến Độ** | `/progress` | `POST hoàn thành` `GET /courses/:id` `DELETE /courses/:id/reset` | Học viên |
+| **Kiểm Tra** | `/quizzes` | `POST tạo` `GET /:id` `POST /:id/attempts` `GET /:id/attempts` `DELETE /:id` | Hỗn hợp |
+| **Đánh Giá** | `/reviews` | `POST tạo` `GET /courses/:id` | Học viên |
+| **Chứng Chỉ** | `/certificates` | `GET me` `GET verify/:code` `GET /:code/pdf` | Hỗn hợp |
+| **Bảng Điều Khiển** | `/dashboard` | `GET admin` `GET instructor` `GET student` | Theo vai trò |
+| **Người Dùng** | `/users` | `GET danh sách` `GET /me` `PATCH /me` `POST /me/avatar` `PATCH /:id/role` `PATCH /:id/status` | Hỗn hợp |
+| **Thông Báo** | `/notifications` | `GET danh sách` `GET unread-count` `PATCH /:id/read` `PATCH read-all` | Xác thực |
+| **Tải Lên** | `/upload` | `POST` | Xác thực |
 
 ---
 
@@ -427,9 +387,9 @@ pnpm --filter web dev     # Web tại http://localhost:3000
 | `kernel/fastify` | `@eace-learning/lib.fastify` | Cấu hình Fastify adapter và plugin |
 | `kernel/logger` | `@eace-learning/lib.logger` | Dịch vụ ghi log có cấu trúc |
 | `kernel/health` | `@eace-learning/lib.health` | Module kiểm tra sức khỏe |
-| `kernel/@template` | - | Template để tạo package kernel mới |
+| `kernel/@template` | — | Template để tạo package kernel mới |
 | `types` | `@eace-learning/lib.types` | TypeScript type, entity, DTO, enum dùng chung |
-| `ui` | `@workspace/ui` | 23 Shadcn/Radix UI component |
+| `ui` | `@workspace/ui` | 24 Shadcn/Radix UI component |
 | `eslint-config` | `@workspace/eslint-config` | Cấu hình ESLint flat dùng chung |
 | `typescript-config` | `@workspace/typescript-config` | Cấu hình tsconfig dùng chung |
 
