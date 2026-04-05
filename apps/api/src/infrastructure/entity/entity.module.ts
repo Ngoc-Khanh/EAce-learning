@@ -7,6 +7,7 @@ import {
   ILessonEntity,
   ILessonProgressEntity,
   INotificationEntity,
+  IPaymentEntity,
   IQuestionEntity,
   IQuizAttemptEntity,
   IQuizEntity,
@@ -24,6 +25,7 @@ import { EnrollmentEntity } from './enrollment.entity'
 import { LessonProgressEntity } from './lesson-progress.entity'
 import { LessonEntity } from './lesson.entity'
 import { NotificationEntity } from './notification.entity'
+import { PaymentEntity } from './payment.entity'
 import { QuestionEntity } from './question.entity'
 import { QuizAttemptEntity } from './quiz-attempt.entity'
 import { QuizEntity } from './quiz.entity'
@@ -45,6 +47,7 @@ import { UserEntity } from './user.entity'
     { provide: ILessonProgressEntity, useValue: LessonProgressEntity },
     { provide: IReviewEntity, useValue: ReviewEntity },
     { provide: INotificationEntity, useValue: NotificationEntity },
+    { provide: IPaymentEntity, useValue: PaymentEntity },
     { provide: ICertificateEntity, useValue: CertificateEntity },
     { provide: IQuizEntity, useValue: QuizEntity },
     { provide: IQuestionEntity, useValue: QuestionEntity },
@@ -62,6 +65,7 @@ import { UserEntity } from './user.entity'
     ILessonProgressEntity,
     IReviewEntity,
     INotificationEntity,
+    IPaymentEntity,
     ICertificateEntity,
     IQuizEntity,
     IQuestionEntity,

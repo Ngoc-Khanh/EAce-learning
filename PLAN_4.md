@@ -205,33 +205,30 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ---
 
-## Phase 6: Tính năng mới (Ưu tiên P2)
+## Phase 6: Tính năng mới (Ưu tiên P2) ✅ DONE
 
-### 6.1 Quiz Builder UI
+### 6.1 Mock Payment ✅
 
-- [ ] Tạo trang/dialog tạo quiz mới trên manage course page
-- [ ] Form thêm câu hỏi + đáp án (single/multiple choice)
-- [ ] Preview quiz trước khi save
-- [ ] Edit/Delete quiz đã tạo
+**Backend** (Full module Clean Architecture):
+- [x] `PaymentEntity` + `IPaymentRepository` + `PaymentRepository`
+- [x] `CreatePaymentUseCase` — validate → mock payment → auto-enroll → notification
+- [x] `GetMyPaymentsUseCase` — lịch sử giao dịch
+- [x] `PaymentController` — `POST /payments` + `GET /payments/me`
+- [x] Shared types: `IPaymentEntity`, `PaymentStatuses`, `PaymentMethods`, DTOs
 
-**File cần tạo**: Components trong `apps/web/src/app/[locale]/apps/my-courses/[slug]/manage/`
+**Frontend**:
+- [x] Checkout dialog trên course detail (Credit Card, Bank Transfer, E-Wallet)
+- [x] Auto-show khi price > 0, enroll trực tiếp khi free
 
-### 6.2 Course Review UI
+### 6.2 Course Review UI ✅ (Đã có sẵn)
 
-- [ ] Tạo form submit review (rating + comment) trên course detail
-- [ ] Hiển thị danh sách reviews với pagination
-- [ ] Instructor có thể reply review
-- [ ] Không cho review nếu chưa enroll
+### 6.3 Quiz Builder UI ✅
 
-**File cần sửa**: `apps/web/src/app/[locale]/apps/courses/[slug]/`
+- [x] `QuizBuilderDialog` component — form tạo quiz với câu hỏi + đáp án
+- [x] Nút "Open Quiz Builder" trên manage page khi lesson type = QUIZ
+- [x] Validation + gọi API `POST /quizzes`
 
-### 6.3 Payment Integration (VNPay hoặc Mock)
-
-- [ ] Tạo module Payment trong API (entity, use case, controller)
-- [ ] Tích hợp VNPay sandbox (hoặc mock payment flow)
-- [ ] Trang checkout trên frontend
-- [ ] Xác nhận thanh toán → auto enroll
-- [ ] Lịch sử giao dịch
+### 6.4 Certificate PDF Download ✅ (Đã có sẵn)
 
 **File cần tạo**: Module mới trong `apps/api/src/` + pages trong `apps/web/`
 

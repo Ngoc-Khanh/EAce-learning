@@ -1,6 +1,7 @@
 'use client'
 
 import { useAppContext } from '@/src/components/layouts/apps/providers/app-context'
+import { QuizBuilderDialog } from './_components/quiz-builder-dialog'
 import { ThumbnailUpload } from '@/src/components/shared/thumbnail-upload'
 import { MY_COURSES_ROUTE } from '@/src/lib/consts/routes'
 import { Link, useRouter } from '@/src/lib/i18n'
@@ -396,6 +397,7 @@ function SortableSection({
   onEditLessonDataChange,
   onDeleteLesson,
   onReorderLessons,
+  onOpenQuizBuilder,
   formatDuration,
 }: {
   section: Section
@@ -426,6 +428,7 @@ function SortableSection({
   onEditLessonDataChange: (d: any) => void
   onDeleteLesson: (lesson: Lesson) => void
   onReorderLessons: (e: DragEndEvent) => void
+  onOpenQuizBuilder: (sectionGlobalId: string) => void
   formatDuration: (s: number) => string
 }) {
   const {
@@ -665,8 +668,19 @@ function SortableSection({
                   </div>
                 )}
                 {addLessonType === LessonTypes.QUIZ && (
-                  <div className="rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-500">
-                    {t('quizTypeHint')}
+                  <div className="space-y-2">
+                    <div className="rounded-md border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-500">
+                      {t('quizTypeHint')}
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => onOpenQuizBuilder(section.globalId)}
+                    >
+                      <HelpCircle className="mr-1.5 size-3.5" />
+                      {t('openQuizBuilder', { defaultValue: 'Open Quiz Builder' })}
+                    </Button>
                   </div>
                 )}
                 <div className="flex items-end gap-3">
@@ -756,6 +770,9 @@ export default function ManageCoursePage() {
 
   // Publishing
   const [publishing, setPublishing] = useState(false)
+
+  // Quiz builder
+  const [quizBuilderSection, setQuizBuilderSection] = useState<string | null>(null)
 
   // Edit course info
   const [showEditCourse, setShowEditCourse] = useState(false)
@@ -1593,6 +1610,7 @@ export default function ManageCoursePage() {
                   onReorderLessons={(e) =>
                     handleReorderLessons(e, section.globalId)
                   }
+                  onOpenQuizBuilder={setQuizBuilderSection}
                   formatDuration={formatDuration}
                 />
               ))}
@@ -1687,6 +1705,15 @@ export default function ManageCoursePage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Quiz Builder Dialog */}
+      <QuizBuilderDialog
+        open={!!quizBuilderSection}
+        onOpenChange={(open) => !open && setQuizBuilderSection(null)}
+        sectionGlobalId={quizBuilderSection ?? ''}
+        token={token}
+        onCreated={() => fetchContent()}
+      />
     </div>
   )
 }

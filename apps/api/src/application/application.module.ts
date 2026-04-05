@@ -8,6 +8,7 @@ import { EnrollmentModule } from './implementations/enrollment/enrollment.module
 import { LessonProgressModule } from './implementations/lesson-progress/lesson-progress.module'
 import { LessonModule } from './implementations/lesson/lesson.module'
 import { NotificationModule } from './implementations/notification/notification.module'
+import { PaymentModule } from './implementations/payment/payment.module'
 import { QuizModule } from './implementations/quiz/quiz.module'
 import { ReviewModule } from './implementations/review/review.module'
 import { SampleModule } from './implementations/sample/sample.module'
@@ -29,6 +30,7 @@ import { UserModule } from './implementations/user/user.module'
     ReviewModule,
     DashboardModule,
     NotificationModule,
+    PaymentModule,
     CertificateModule,
   ],
 })

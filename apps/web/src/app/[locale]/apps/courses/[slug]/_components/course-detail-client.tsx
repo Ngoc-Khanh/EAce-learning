@@ -15,6 +15,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@workspace/ui/components/accordion'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@workspace/ui/components/dialog'
 import { Separator } from '@workspace/ui/components/separator'
 import { Textarea } from '@workspace/ui/components/textarea'
 import { cn } from '@workspace/ui/lib/utils'
@@ -120,6 +128,8 @@ export function CourseDetailClient({
   const [enrolling, setEnrolling] = useState(false)
   const [enrolled, setEnrolled] = useState(false)
   const [message, setMessage] = useState('')
+  const [showCheckout, setShowCheckout] = useState(false)
+  const [paymentMethod, setPaymentMethod] = useState('CREDIT_CARD')
   const [rating, setRating] = useState(5)
   const [comment, setComment] = useState('')
   const [submittingReview, setSubmittingReview] = useState(false)
@@ -155,6 +165,13 @@ export function CourseDetailClient({
 
   const handleEnroll = async () => {
     if (!token || !course) return
+
+    // If course has a price, show checkout dialog instead of direct enroll
+    if (course.price > 0) {
+      setShowCheckout(true)
+      return
+    }
+
     setEnrolling(true)
     try {
       const body: IEnrollCourseBodyDto = { courseGlobalId: course.globalId }
@@ -171,6 +188,35 @@ export function CourseDetailClient({
     } catch {
       setEnrolled(true)
       setMessage(t('alreadyEnrolled'))
+    } finally {
+      setEnrolling(false)
+    }
+  }
+
+  const handlePayment = async () => {
+    if (!token || !course) return
+    setEnrolling(true)
+    try {
+      const res = await api.post(
+        '/eace-learning/payments',
+        { courseGlobalId: course.globalId, method: paymentMethod },
+        { token }
+      )
+      if (res.success) {
+        setEnrolled(true)
+        setShowCheckout(false)
+        setMessage(t('paymentSuccess', { defaultValue: 'Payment successful! You are now enrolled.' }))
+      } else {
+        if (res.message?.some((m) => m.includes('already'))) {
+          setEnrolled(true)
+          setShowCheckout(false)
+          setMessage(t('alreadyEnrolled'))
+        } else {
+          toast.error(res.message?.[0] || 'Payment failed')
+        }
+      }
+    } catch {
+      toast.error('Payment failed')
     } finally {
       setEnrolling(false)
     }
@@ -640,6 +686,74 @@ export function CourseDetailClient({
           </div>
         </div>
       </div>
+      {/* Checkout Dialog */}
+      <Dialog open={showCheckout} onOpenChange={setShowCheckout}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('checkout', { defaultValue: 'Checkout' })}</DialogTitle>
+            <DialogDescription>
+              {t('checkoutDesc', { defaultValue: 'Complete payment to enroll in this course.' })}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="flex items-center justify-between rounded-lg border p-3">
+              <span className="text-sm font-medium">{course?.title}</span>
+              <span className="text-lg font-bold text-primary">
+                {formatPrice(course?.price ?? 0)}
+              </span>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">
+                {t('paymentMethod', { defaultValue: 'Payment Method' })}
+              </label>
+              <div className="grid grid-cols-1 gap-2">
+                {[
+                  { value: 'CREDIT_CARD', label: t('creditCard', { defaultValue: 'Credit Card' }), icon: '💳' },
+                  { value: 'BANK_TRANSFER', label: t('bankTransfer', { defaultValue: 'Bank Transfer' }), icon: '🏦' },
+                  { value: 'E_WALLET', label: t('eWallet', { defaultValue: 'E-Wallet (MoMo, ZaloPay)' }), icon: '📱' },
+                ].map((m) => (
+                  <button
+                    key={m.value}
+                    type="button"
+                    onClick={() => setPaymentMethod(m.value)}
+                    className={cn(
+                      'flex items-center gap-3 rounded-lg border p-3 text-sm transition-colors',
+                      paymentMethod === m.value
+                        ? 'border-primary bg-primary/5 text-primary'
+                        : 'hover:bg-muted'
+                    )}
+                  >
+                    <span className="text-lg">{m.icon}</span>
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {t('mockPaymentNote', { defaultValue: '* This is a simulated payment for demonstration purposes.' })}
+            </p>
+          </div>
+          <DialogFooter>
+            <button
+              type="button"
+              onClick={() => setShowCheckout(false)}
+              className="h-9 rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              {t('cancel', { defaultValue: 'Cancel' })}
+            </button>
+            <button
+              type="button"
+              onClick={handlePayment}
+              disabled={enrolling}
+              className="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
+            >
+              {enrolling
+                ? t('processing', { defaultValue: 'Processing...' })
+                : t('payNow', { defaultValue: 'Pay Now' })}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
