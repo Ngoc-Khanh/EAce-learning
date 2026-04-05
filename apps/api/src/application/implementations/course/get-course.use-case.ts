@@ -21,8 +21,14 @@ export class GetCourseUseCase implements IGetCourseUseCase {
     })
     if (!course) throw new CourseNotFoundException(command.slug)
 
-    const { id, instructorId, categoryId, category, instructor, ...courseData } =
-      course
+    const {
+      id,
+      instructorId,
+      categoryId,
+      category,
+      instructor,
+      ...courseData
+    } = course
     const { id: _cId, parentId, ...categoryData } = category!
     const { id: _iId, password, ...instructorData } = instructor!
 

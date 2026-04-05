@@ -37,10 +37,7 @@ import {
   IUpdateUserRoleUseCase,
   IUpdateUserStatusUseCase,
 } from 'src/application/contracts/user'
-import {
-  IUploadService,
-  UploadResourceTypes,
-} from 'src/domain/ports/upload'
+import { IUploadService, UploadResourceTypes } from 'src/domain/ports/upload'
 import {
   CurrentUser,
   JwtAuthGuard,
@@ -76,7 +73,7 @@ export class UserController {
     @Inject(IUpdateUserStatusUseCase)
     private readonly updateUserStatusUseCase: IUpdateUserStatusUseCase,
     @Inject(IUploadService)
-    private readonly uploadService: IUploadService,
+    private readonly uploadService: IUploadService
   ) {}
 
   @Get()
@@ -85,7 +82,7 @@ export class UserController {
   @ApiOperation({ summary: 'Get all users (admin only)' })
   @ApiOkResponse({ type: GetUsersResponseDto })
   async getUsers(
-    @Query() query: GetUsersQueryDto,
+    @Query() query: GetUsersQueryDto
   ): Promise<ResponseDto<IGetUsersResponseDto>> {
     const result = await this.getUsersUseCase.handle(query)
 
@@ -99,7 +96,7 @@ export class UserController {
   @ApiOperation({ summary: 'Get current user profile' })
   @ApiOkResponse({ type: GetProfileResponseDto })
   async getProfile(
-    @CurrentUser('globalId') globalId: string,
+    @CurrentUser('globalId') globalId: string
   ): Promise<ResponseDto<IGetProfileResponseDto>> {
     const result = await this.getProfileUseCase.handle({ globalId })
 
@@ -114,7 +111,7 @@ export class UserController {
   @ApiOkResponse({ type: UpdateProfileResponseDto })
   async updateProfile(
     @CurrentUser('globalId') globalId: string,
-    @Body() dto: UpdateProfileParamsDto,
+    @Body() dto: UpdateProfileParamsDto
   ): Promise<ResponseDto<IUpdateProfileResponseDto>> {
     const result = await this.updateProfileUseCase.handle({
       globalId,
@@ -138,20 +135,15 @@ export class UserController {
   })
   async uploadAvatar(
     @CurrentUser('globalId') globalId: string,
-    @Req() req: FastifyRequest,
+    @Req() req: FastifyRequest
   ): Promise<ResponseDto<IUploadResponseDto>> {
     const data = await req.file()
     if (!data) throw new BadRequestException('No file uploaded')
 
-    const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp',
-      'image/gif',
-    ]
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
     if (!allowedTypes.includes(data.mimetype)) {
       throw new BadRequestException(
-        `File type "${data.mimetype}" is not allowed. Allowed: ${allowedTypes.join(', ')}`,
+        `File type "${data.mimetype}" is not allowed. Allowed: ${allowedTypes.join(', ')}`
       )
     }
 
@@ -179,7 +171,7 @@ export class UserController {
   @ApiOkResponse({ type: UpdateUserRoleResponseDto })
   async updateUserRole(
     @Param('globalId') globalId: string,
-    @Body() dto: UpdateUserRoleBodyDto,
+    @Body() dto: UpdateUserRoleBodyDto
   ): Promise<ResponseDto<IUpdateUserRoleResponseDto>> {
     const result = await this.updateUserRoleUseCase.handle({
       globalId,
@@ -199,7 +191,7 @@ export class UserController {
   @ApiOkResponse({ type: UpdateUserStatusResponseDto })
   async updateUserStatus(
     @Param('globalId') globalId: string,
-    @Body() dto: UpdateUserStatusBodyDto,
+    @Body() dto: UpdateUserStatusBodyDto
   ): Promise<ResponseDto<IUpdateUserStatusResponseDto>> {
     const result = await this.updateUserStatusUseCase.handle({
       globalId,

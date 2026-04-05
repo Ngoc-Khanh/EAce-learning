@@ -41,7 +41,10 @@ const C = {
 
 export { C as EMAIL_COLORS }
 
-export function baseEmailLayout({ preheader, body }: EmailLayoutOptions): string {
+export function baseEmailLayout({
+  preheader,
+  body,
+}: EmailLayoutOptions): string {
   const year = new Date().getFullYear()
 
   return /* html */ `

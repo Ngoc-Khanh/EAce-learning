@@ -1,4 +1,8 @@
-import { CourseStatuses, NotificationTypes, UserRole } from '@eace-learning/lib.types'
+import {
+  CourseStatuses,
+  NotificationTypes,
+  UserRole,
+} from '@eace-learning/lib.types'
 import { Inject, Injectable } from '@nestjs/common'
 import { randomUUID } from 'crypto'
 import {

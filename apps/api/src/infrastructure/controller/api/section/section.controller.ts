@@ -100,7 +100,9 @@ export class SectionController {
   }
 
   @Delete(':globalId')
-  @ApiOperation({ summary: 'Delete a section and its lessons (Instructor/Admin)' })
+  @ApiOperation({
+    summary: 'Delete a section and its lessons (Instructor/Admin)',
+  })
   public async deleteSection(
     @Param('globalId') sectionGlobalId: string,
     @CurrentUser('globalId') userGlobalId: string
@@ -117,7 +119,9 @@ export class SectionController {
   }
 
   @Put('reorder')
-  @ApiOperation({ summary: 'Reorder sections within a course (Instructor/Admin)' })
+  @ApiOperation({
+    summary: 'Reorder sections within a course (Instructor/Admin)',
+  })
   @ApiOkResponse({ type: ReorderSectionsResponseDto })
   public async reorderSections(
     @CurrentUser('globalId') userGlobalId: string,

@@ -166,7 +166,9 @@ export class CourseController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
-  @ApiOperation({ summary: 'Delete a course and all related data (Instructor/Admin)' })
+  @ApiOperation({
+    summary: 'Delete a course and all related data (Instructor/Admin)',
+  })
   public async deleteCourse(
     @Param('slug') slug: string,
     @CurrentUser('globalId') userGlobalId: string

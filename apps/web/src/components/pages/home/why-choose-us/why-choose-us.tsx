@@ -1,3 +1,5 @@
+'use client'
+
 import { LogoCloud } from '@/src/components/shared/logo-cloud'
 import { Button } from '@workspace/ui/components/button'
 import {
@@ -6,43 +8,41 @@ import {
   GraduationCapIcon,
   TrendingUpIcon,
 } from 'lucide-react'
-
-const plusPoints = [
-  {
-    icon: BookOpenIcon,
-    title: 'Nội Dung Chất Lượng',
-    description:
-      'Khóa học được thiết kế bài bản với video, tài liệu và bài kiểm tra đánh giá.',
-  },
-  {
-    icon: TrendingUpIcon,
-    title: 'Theo Dõi Tiến Độ',
-    description:
-      'Nắm bắt tiến trình học tập chi tiết với bảng điều khiển trực quan.',
-  },
-  {
-    icon: GraduationCapIcon,
-    title: 'Chứng Chỉ Hoàn Thành',
-    description:
-      'Nhận chứng chỉ có mã xác thực khi hoàn thành khóa học.',
-  },
-]
+import { useTranslations } from 'next-intl'
 
 export function WhyChooseUs() {
+  const t = useTranslations('home.whyChooseUs')
+
+  const plusPoints = [
+    {
+      icon: BookOpenIcon,
+      title: t('qualityContent'),
+      description: t('qualityContentDesc'),
+    },
+    {
+      icon: TrendingUpIcon,
+      title: t('trackProgress'),
+      description: t('trackProgressDesc'),
+    },
+    {
+      icon: GraduationCapIcon,
+      title: t('certificate'),
+      description: t('certificateDesc'),
+    },
+  ]
+
   return (
     <div
       id="why-choose-us"
       className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center"
     >
       <strong className="font-semibold text-muted-foreground">
-        Tại Sao Chọn Chúng Tôi
+        {t('sectionLabel')}
       </strong>
       <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-        Trải Nghiệm Học Tập Toàn Diện và Hiệu Quả
+        {t('title')}
       </h2>
-      <p className="mt-5 text-lg text-muted-foreground">
-        Nền tảng được xây dựng với công nghệ hiện đại, tối ưu cho người học.
-      </p>
+      <p className="mt-5 text-lg text-muted-foreground">{t('description')}</p>
 
       <div className="mt-12 flex flex-wrap justify-center gap-4">
         {plusPoints.map((plusPoint) => (
@@ -58,16 +58,14 @@ export function WhyChooseUs() {
               {plusPoint.description}
             </p>
             <Button size="lg" className="mt-6 rounded-full px-8">
-              Tìm Hiểu Thêm <ArrowUpRightIcon className="size-4" />
+              {t('learnMore')} <ArrowUpRightIcon className="size-4" />
             </Button>
           </div>
         ))}
       </div>
 
       <div className="mt-32 space-y-12">
-        <p className="text-3xl font-medium tracking-tight">
-          Được tin tưởng bởi hàng nghìn học viên và giảng viên
-        </p>
+        <p className="text-3xl font-medium tracking-tight">{t('trustedBy')}</p>
         <LogoCloud />
       </div>
     </div>
@@ -86,38 +84,14 @@ function BackgroundPattern() {
         backgroundSize: '20px 20px',
         backgroundPosition: '0 0, 0 0',
         maskImage: `
-        repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
+        repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px),
+        repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px),
+        radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
       `,
         WebkitMaskImage: `
- repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
+        repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px),
+        repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px),
+        radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
       `,
         maskComposite: 'intersect',
         WebkitMaskComposite: 'source-in',

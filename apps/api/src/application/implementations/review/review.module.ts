@@ -15,6 +15,10 @@ import { ReplyReviewUseCase } from './reply-review.use-case'
     { provide: IGetCourseReviewsUseCase, useClass: GetCourseReviewsUseCase },
     { provide: IReplyReviewUseCase, useClass: ReplyReviewUseCase },
   ],
-  exports: [ICreateReviewUseCase, IGetCourseReviewsUseCase, IReplyReviewUseCase],
+  exports: [
+    ICreateReviewUseCase,
+    IGetCourseReviewsUseCase,
+    IReplyReviewUseCase,
+  ],
 })
 export class ReviewModule {}

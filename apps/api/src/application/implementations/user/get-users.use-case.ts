@@ -10,7 +10,7 @@ import { IUserRepository } from 'src/domain/ports/repositories'
 export class GetUsersUseCase implements IGetUsersUseCase {
   public constructor(
     @Inject(IUserRepository)
-    private readonly userRepository: IUserRepository,
+    private readonly userRepository: IUserRepository
   ) {}
 
   public async handle(command: IGetUsersCommand): Promise<IGetUsersResult> {
@@ -35,7 +35,7 @@ export class GetUsersUseCase implements IGetUsersUseCase {
     if (command.search) {
       qb.andWhere(
         '(user.username ILIKE :search OR user.email ILIKE :search OR user.firstName ILIKE :search OR user.lastName ILIKE :search)',
-        { search: `%${command.search}%` },
+        { search: `%${command.search}%` }
       )
     }
 

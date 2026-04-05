@@ -42,7 +42,7 @@ export class ResponseDto<DataType = any> implements IResponseDto<DataType> {
   }
 
   public static Builder: typeof Builder
-  public static forApi<DataType = any>(dataType: Function | Function) {
+  public static forApi<DataType = any>(dataType: Function) {
     @ApiSchema({ name: `ResponseDto‹${dataType.name}›` })
     class ResponseDtoForApi extends ResponseDto<DataType> {
       @ApiProperty({ type: dataType, required: false })

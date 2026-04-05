@@ -3,7 +3,13 @@ import {
   IUpdateSectionResponseDto,
 } from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
-import { IsNumber, IsOptional, IsString, MaxLength, MinLength } from 'class-validator'
+import {
+  IsNumber,
+  IsOptional,
+  IsString,
+  MaxLength,
+  MinLength,
+} from 'class-validator'
 
 export class UpdateSectionBodyDto implements IUpdateSectionBodyDto {
   @ApiProperty({ required: false, example: 'Updated section title' })

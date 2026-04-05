@@ -8,6 +8,9 @@ export interface IUpdateUserRoleCommand {
 
 export interface IUpdateUserRoleResult extends IUpdateUserRoleResponseDto {}
 
-export interface IUpdateUserRoleUseCase extends IUseCase<IUpdateUserRoleCommand, IUpdateUserRoleResult> {}
+export interface IUpdateUserRoleUseCase extends IUseCase<
+  IUpdateUserRoleCommand,
+  IUpdateUserRoleResult
+> {}
 
 export const IUpdateUserRoleUseCase = Symbol('IUpdateUserRoleUseCase')

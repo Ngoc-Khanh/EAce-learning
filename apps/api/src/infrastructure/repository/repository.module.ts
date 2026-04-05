@@ -8,6 +8,7 @@ import {
   ILessonProgressRepository,
   ILessonRepository,
   INotificationRepository,
+  IPaymentRepository,
   IQuestionRepository,
   IQuizAttemptRepository,
   IQuizRepository,
@@ -24,6 +25,7 @@ import { EnrollmentRepository } from './enrollment.repository'
 import { LessonProgressRepository } from './lesson-progress.repository'
 import { LessonRepository } from './lesson.repository'
 import { NotificationRepository } from './notification.repository'
+import { PaymentRepository } from './payment.repository'
 import { QuestionRepository } from './question.repository'
 import { QuizAttemptRepository } from './quiz-attempt.repository'
 import { QuizRepository } from './quiz.repository'
@@ -45,6 +47,7 @@ import { UserRepository } from './user.repository'
     { provide: ILessonProgressRepository, useClass: LessonProgressRepository },
     { provide: IReviewRepository, useClass: ReviewRepository },
     { provide: INotificationRepository, useClass: NotificationRepository },
+    { provide: IPaymentRepository, useClass: PaymentRepository },
     { provide: ICertificateRepository, useClass: CertificateRepository },
     { provide: IQuizRepository, useClass: QuizRepository },
     { provide: IQuestionRepository, useClass: QuestionRepository },
@@ -62,6 +65,7 @@ import { UserRepository } from './user.repository'
     ILessonProgressRepository,
     IReviewRepository,
     INotificationRepository,
+    IPaymentRepository,
     ICertificateRepository,
     IQuizRepository,
     IQuestionRepository,

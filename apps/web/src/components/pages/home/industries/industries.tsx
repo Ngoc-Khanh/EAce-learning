@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from '@workspace/ui/components/button'
 import {
   ArrowUpRightIcon,
@@ -6,47 +8,30 @@ import {
   LanguagesIcon,
   PaletteIcon,
 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { CtaBanner } from './cta-banner'
 
-const industries = [
-  {
-    icon: CodeIcon,
-    title: 'Công Nghệ Thông Tin',
-    description:
-      'Lập trình web, mobile, AI/ML và các công nghệ mới nhất trong ngành CNTT.',
-  },
-  {
-    icon: BriefcaseIcon,
-    title: 'Kinh Doanh & Quản Lý',
-    description:
-      'Marketing, quản trị doanh nghiệp, tài chính và kỹ năng lãnh đạo.',
-  },
-  {
-    icon: PaletteIcon,
-    title: 'Thiết Kế & Sáng Tạo',
-    description:
-      'UI/UX Design, đồ họa, video editing và các kỹ năng sáng tạo.',
-  },
-  {
-    icon: LanguagesIcon,
-    title: 'Ngoại Ngữ',
-    description:
-      'Tiếng Anh, tiếng Nhật, tiếng Hàn và nhiều ngôn ngữ khác với giảng viên bản ngữ.',
-  },
-]
-
 export function Industries() {
+  const t = useTranslations('home.categories')
+
+  const industries = [
+    { icon: CodeIcon, title: t('it'), description: t('itDesc') },
+    { icon: BriefcaseIcon, title: t('business'), description: t('businessDesc') },
+    { icon: PaletteIcon, title: t('design'), description: t('designDesc') },
+    { icon: LanguagesIcon, title: t('languages'), description: t('languagesDesc') },
+  ]
+
   return (
     <div id="industries" className="bg-primary/4">
       <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-24 text-center">
         <strong className="font-semibold text-muted-foreground">
-          Danh Mục Khóa Học
+          {t('sectionLabel')}
         </strong>
         <h2 className="mx-auto mt-5 max-w-4xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
-          Đa Dạng Lĩnh Vực Để Bạn Khám Phá
+          {t('title')}
         </h2>
         <p className="mt-5 text-lg text-muted-foreground">
-          Chọn lĩnh vực bạn quan tâm và bắt đầu hành trình học tập ngay hôm nay.
+          {t('description')}
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -82,6 +67,7 @@ export function Industries() {
     </div>
   )
 }
+
 const PatternDashedTop = () => {
   return (
     <div
@@ -94,38 +80,14 @@ const PatternDashedTop = () => {
         backgroundSize: '20px 20px',
         backgroundPosition: '0 0, 0 0',
         maskImage: `
-        repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
+        repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px),
+        repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px),
+        radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%)
       `,
         WebkitMaskImage: `
- repeating-linear-gradient(
-              to right,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            repeating-linear-gradient(
-              to bottom,
-              black 0px,
-              black 3px,
-              transparent 3px,
-              transparent 8px
-            ),
-            radial-gradient(ellipse 70% 50% at 50% 0%, #000 60%, transparent 100%)
+        repeating-linear-gradient(to right, black 0px, black 3px, transparent 3px, transparent 8px),
+        repeating-linear-gradient(to bottom, black 0px, black 3px, transparent 3px, transparent 8px),
+        radial-gradient(ellipse 70% 50% at 50% 0%, #000 60%, transparent 100%)
       `,
         maskComposite: 'intersect',
         WebkitMaskComposite: 'source-in',

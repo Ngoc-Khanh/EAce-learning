@@ -17,7 +17,7 @@ export class GetCoursesUseCase implements IGetCoursesUseCase {
     @Inject(ICourseRepository)
     private readonly courseRepository: ICourseRepository,
     @Inject(IReviewRepository)
-    private readonly reviewRepository: IReviewRepository,
+    private readonly reviewRepository: IReviewRepository
   ) {}
 
   public async handle(command: IGetCoursesCommand): Promise<IGetCoursesResult> {
@@ -93,7 +93,7 @@ export class GetCoursesUseCase implements IGetCoursesUseCase {
             avg: Math.round(parseFloat(r.avg ?? '0') * 10) / 10,
             count: parseInt(r.count ?? '0', 10),
           },
-        ]),
+        ])
       )
     }
 
@@ -103,6 +103,9 @@ export class GetCoursesUseCase implements IGetCoursesUseCase {
       totalReviews: reviewMap.get(course.id)?.count ?? 0,
     }))
 
-    return { courses: coursesWithRating, meta: new PaginationMetaDto(page, limit, total) }
+    return {
+      courses: coursesWithRating,
+      meta: new PaginationMetaDto(page, limit, total),
+    }
   }
 }

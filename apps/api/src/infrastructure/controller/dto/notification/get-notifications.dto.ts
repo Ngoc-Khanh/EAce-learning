@@ -50,9 +50,7 @@ class NotificationItemDto {
   createdAt: Date
 }
 
-export class GetNotificationsResponseDto
-  implements IGetNotificationsResponseDto
-{
+export class GetNotificationsResponseDto implements IGetNotificationsResponseDto {
   @ApiProperty({ type: [NotificationItemDto] })
   notifications: NotificationItemDto[]
 

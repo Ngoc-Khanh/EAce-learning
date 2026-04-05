@@ -20,7 +20,10 @@ import { UpdateCourseUseCase } from './update-course.use-case'
     { provide: ICreateCourseUseCase, useClass: CreateCourseUseCase },
     { provide: IGetCoursesUseCase, useClass: GetCoursesUseCase },
     { provide: IGetCourseUseCase, useClass: GetCourseUseCase },
-    { provide: IUpdateCourseStatusUseCase, useClass: UpdateCourseStatusUseCase },
+    {
+      provide: IUpdateCourseStatusUseCase,
+      useClass: UpdateCourseStatusUseCase,
+    },
     { provide: IUpdateCourseUseCase, useClass: UpdateCourseUseCase },
     { provide: IDeleteCourseUseCase, useClass: DeleteCourseUseCase },
   ],

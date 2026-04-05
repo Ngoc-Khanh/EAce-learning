@@ -9,7 +9,9 @@ export interface IRefreshTokenResult {
   refreshToken: string
 }
 
-export interface IRefreshTokenUseCase
-  extends IUseCase<IRefreshTokenCommand, IRefreshTokenResult> {}
+export interface IRefreshTokenUseCase extends IUseCase<
+  IRefreshTokenCommand,
+  IRefreshTokenResult
+> {}
 
 export const IRefreshTokenUseCase = Symbol('IRefreshTokenUseCase')

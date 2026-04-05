@@ -1,3 +1,7 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+
 const testimonials = [
   {
     name: 'Nguyễn Minh Anh',
@@ -44,13 +48,15 @@ const testimonials = [
 ]
 
 export function Testimonials() {
+  const t = useTranslations('home.testimonials')
+
   return (
     <div className="mx-auto max-w-(--breakpoint-xl) px-6 py-12 sm:py-24">
       <h2 className="text-center text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-        Học Viên Nói Gì Về Chúng Tôi
+        {t('sectionLabel')}
       </h2>
       <p className="mt-2 text-center text-lg tracking-normal text-balance text-muted-foreground sm:mt-4 sm:text-2xl">
-        Trải nghiệm thực tế từ cộng đồng học viên
+        {t('description')}
       </p>
 
       <div className="mx-auto mt-16 max-w-5xl columns-1 gap-6 sm:columns-2 lg:columns-3">

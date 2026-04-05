@@ -55,9 +55,7 @@ class QuizAttemptDto {
   submittedAt: Date
 }
 
-export class StudentDashboardResponseDto
-  implements IStudentDashboardResponseDto
-{
+export class StudentDashboardResponseDto implements IStudentDashboardResponseDto {
   @ApiProperty({ example: 5 })
   totalEnrolled: number
 

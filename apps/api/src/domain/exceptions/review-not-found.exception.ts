@@ -8,9 +8,6 @@ export class ReviewNotFoundException extends Exception {
   public static readonly description = 'Review not found'
 
   public constructor(identifier: string) {
-    super(
-      ReviewNotFoundException.errorCode,
-      `Review ${identifier} not found`
-    )
+    super(ReviewNotFoundException.errorCode, `Review ${identifier} not found`)
   }
 }

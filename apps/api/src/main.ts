@@ -10,6 +10,8 @@ import { AppModule } from './app.module'
 import { IConfig } from './domain/ports/config'
 import { SocketIoAdapter } from './infrastructure/adapter'
 
+const MAX_FILE_SIZE = 500 * 1024 * 1024 // 500MB
+
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
@@ -21,7 +23,7 @@ async function bootstrap() {
   const fastifyInstance = app.getHttpAdapter().getInstance()
   await fastifyInstance.register(multipart as any, {
     limits: {
-      fileSize: 500 * 1024 * 1024, // 500MB cho video
+      fileSize: MAX_FILE_SIZE,
     },
   })
 

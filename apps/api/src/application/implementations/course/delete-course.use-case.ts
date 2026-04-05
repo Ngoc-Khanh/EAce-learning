@@ -52,10 +52,7 @@ export class DeleteCourseUseCase implements IDeleteCourseUseCase {
     })
     if (!course) throw new CourseNotFoundException(command.slug)
 
-    if (
-      user.role !== UserRole.ADMIN &&
-      course.instructorId !== user.id
-    ) {
+    if (user.role !== UserRole.ADMIN && course.instructorId !== user.id) {
       throw new ForbiddenOwnershipException('course')
     }
 

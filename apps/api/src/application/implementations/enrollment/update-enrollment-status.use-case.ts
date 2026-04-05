@@ -16,9 +16,7 @@ import {
 } from 'src/domain/ports/repositories'
 
 @Injectable()
-export class UpdateEnrollmentStatusUseCase
-  implements IUpdateEnrollmentStatusUseCase
-{
+export class UpdateEnrollmentStatusUseCase implements IUpdateEnrollmentStatusUseCase {
   public constructor(
     @Inject(IEnrollmentRepository)
     private readonly enrollmentRepository: IEnrollmentRepository,

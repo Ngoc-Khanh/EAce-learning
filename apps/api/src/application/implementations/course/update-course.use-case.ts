@@ -42,10 +42,7 @@ export class UpdateCourseUseCase implements IUpdateCourseUseCase {
     })
     if (!course) throw new CourseNotFoundException(command.slug)
 
-    if (
-      user.role !== UserRole.ADMIN &&
-      course.instructorId !== user.id
-    ) {
+    if (user.role !== UserRole.ADMIN && course.instructorId !== user.id) {
       throw new ForbiddenOwnershipException('course')
     }
 
@@ -53,8 +50,10 @@ export class UpdateCourseUseCase implements IUpdateCourseUseCase {
       course.title = command.title
       course.slug = generateSlug(command.title)
     }
-    if (command.description !== undefined) course.description = command.description ?? null
-    if (command.thumbnail !== undefined) course.thumbnail = command.thumbnail ?? null
+    if (command.description !== undefined)
+      course.description = command.description ?? null
+    if (command.thumbnail !== undefined)
+      course.thumbnail = command.thumbnail ?? null
     if (command.price !== undefined) course.price = command.price
     if (command.level !== undefined) course.level = command.level
 
@@ -62,7 +61,8 @@ export class UpdateCourseUseCase implements IUpdateCourseUseCase {
       const category = await this.categoryRepository.findOneBy({
         globalId: command.categoryGlobalId,
       })
-      if (!category) throw new CategoryNotFoundException(command.categoryGlobalId)
+      if (!category)
+        throw new CategoryNotFoundException(command.categoryGlobalId)
       course.categoryId = category.id
     }
 

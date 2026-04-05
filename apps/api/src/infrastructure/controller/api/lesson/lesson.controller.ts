@@ -172,7 +172,9 @@ export class LessonController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.INSTRUCTOR, UserRole.ADMIN)
-  @ApiOperation({ summary: 'Reorder lessons within a section (Instructor/Admin)' })
+  @ApiOperation({
+    summary: 'Reorder lessons within a section (Instructor/Admin)',
+  })
   @ApiOkResponse({ type: ReorderLessonsResponseDto })
   public async reorderLessons(
     @CurrentUser('globalId') userGlobalId: string,

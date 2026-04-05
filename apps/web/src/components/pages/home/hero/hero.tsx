@@ -1,30 +1,32 @@
+'use client'
+
 import { Button } from '@workspace/ui/components/button'
+import { useTranslations } from 'next-intl'
 
 export function Hero() {
+  const t = useTranslations('home.hero')
+
   return (
     <div className="mx-auto min-h-[calc(100svh-4rem)] max-w-(--breakpoint-xl) px-6 py-16 text-center">
       <strong className="font-semibold text-muted-foreground/90">
-        Nền tảng học trực tuyến hàng đầu
+        {t('badge')}
       </strong>
       <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl md:text-6xl">
-        Nâng Tầm Kiến Thức Với Trải Nghiệm Học Tập Thông Minh
+        {t('title')}
       </h1>
       <div className="mx-auto mt-8 max-w-3xl text-lg text-balance text-muted-foreground">
-        <p>
-          Khám phá hàng trăm khóa học chất lượng cao, theo dõi tiến độ học tập
-          và nhận chứng chỉ hoàn thành. Học mọi lúc, mọi nơi.
-        </p>
+        <p>{t('description')}</p>
       </div>
       <div className="mt-12 flex justify-center gap-4">
         <Button size="lg" className="h-14 rounded-full px-10 text-lg">
-          Khám Phá Khóa Học
+          {t('exploreCourses')}
         </Button>
         <Button
           variant="outline"
           size="lg"
           className="h-14 rounded-full px-10 text-lg"
         >
-          Tìm Hiểu Thêm
+          {t('learnMore')}
         </Button>
       </div>
 

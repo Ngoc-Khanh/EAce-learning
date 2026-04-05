@@ -58,6 +58,9 @@ export class QuestionEntity
   quiz: IQuizEntity
 
   @ApiProperty({ type: () => [AnswerEntity] })
-  @OneToMany(() => AnswerEntity, (a) => a.question, { cascade: true, eager: false })
+  @OneToMany(() => AnswerEntity, (a) => a.question, {
+    cascade: true,
+    eager: false,
+  })
   answers: IAnswerEntity[]
 }

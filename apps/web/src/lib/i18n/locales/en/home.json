@@ -1,0 +1,110 @@
+{
+  "hero": {
+    "badge": "Leading Online Learning Platform",
+    "title": "Elevate Your Knowledge With Smart Learning Experience",
+    "description": "Discover hundreds of high-quality courses, track your learning progress and earn completion certificates. Learn anytime, anywhere.",
+    "exploreCourses": "Explore Courses",
+    "learnMore": "Learn More"
+  },
+  "nav": {
+    "whyUs": "Why Choose Us",
+    "categories": "Categories",
+    "features": "Features",
+    "testimonials": "Testimonials"
+  },
+  "whyChooseUs": {
+    "sectionLabel": "Why Choose Us",
+    "title": "Comprehensive and Effective Learning Experience",
+    "description": "Platform built with modern technology, optimized for learners.",
+    "qualityContent": "Quality Content",
+    "qualityContentDesc": "Courses designed with structured videos, materials and assessments.",
+    "trackProgress": "Track Progress",
+    "trackProgressDesc": "Monitor your learning progress in detail with intuitive dashboards.",
+    "certificate": "Completion Certificates",
+    "certificateDesc": "Receive verified certificates upon course completion.",
+    "learnMore": "Learn More",
+    "trustedBy": "Trusted by thousands of students and instructors"
+  },
+  "categories": {
+    "sectionLabel": "Course Categories",
+    "title": "Diverse Fields For You To Explore",
+    "description": "Choose your area of interest and start your learning journey today.",
+    "it": "Information Technology",
+    "itDesc": "Web development, mobile, AI/ML and the latest technologies in IT.",
+    "business": "Business & Management",
+    "businessDesc": "Marketing, business administration, finance and leadership skills.",
+    "design": "Design & Creative",
+    "designDesc": "UI/UX Design, graphics, video editing and creative skills.",
+    "languages": "Foreign Languages",
+    "languagesDesc": "English, Japanese, Korean and many more languages with native instructors."
+  },
+  "features": {
+    "sectionLabel": "Key Features",
+    "title": "Compare EAce Learning With Other Platforms",
+    "description": "We provide a comprehensive learning experience with many superior features.",
+    "eace": "EAce Learning",
+    "basic": "Basic platforms",
+    "other": "Other platforms",
+    "videoLessons": "High-quality video lessons",
+    "progressTracking": "Learning progress tracking",
+    "autoGrading": "Quizzes & auto-grading",
+    "certificates": "Verified completion certificates",
+    "realtimeNotif": "Realtime notifications",
+    "dashboard": "Detailed analytics dashboard",
+    "multilingual": "Multilingual support (Vietnamese/English)",
+    "courseManagement": "Course management for instructors",
+    "advancedSearch": "Advanced search & filters",
+    "reviews": "Course ratings & reviews"
+  },
+  "testimonials": {
+    "sectionLabel": "What Students Say About Us",
+    "description": "Real experiences from our learning community"
+  },
+  "faq": {
+    "sectionLabel": "Frequently Asked Questions",
+    "description": "Find answers to common questions about our learning platform.",
+    "q1": "How do I enroll in a course?",
+    "a1": "Simply create an account, browse the course catalog and click \"Enroll\" on the course you want to join.",
+    "q2": "How long can I access a course?",
+    "a2": "After enrolling, you can access the course with no time limit and learn at your own pace.",
+    "q3": "Do I need prior experience?",
+    "a3": "Each course is categorized by level (beginner, intermediate, advanced). You can choose courses that match your current skill level.",
+    "q4": "How do I get a certificate?",
+    "a4": "Complete all lessons and pass the required quizzes, and the system will automatically issue a verified certificate.",
+    "q5": "What payment methods are supported?",
+    "a5": "We support credit card, bank transfer, e-wallets (MoMo, ZaloPay) and PayPal.",
+    "q6": "What devices can I learn on?",
+    "a6": "EAce Learning works on any device with a web browser — desktop, tablet and mobile.",
+    "q7": "Is my personal data secure?",
+    "a7": "Absolutely. We use industry-standard encryption to protect your personal information and payment data.",
+    "q8": "Can I become an instructor?",
+    "a8": "Yes! You can register as an instructor, create courses and share knowledge with the learning community."
+  },
+  "cta": {
+    "title": "Ready To Start Your Learning Journey?",
+    "description": "Sign up now to access hundreds of high-quality courses from top instructors.",
+    "button": "Sign Up Free"
+  },
+  "footer": {
+    "courses": "Courses",
+    "it": "Information Technology",
+    "business": "Business",
+    "design": "Design",
+    "languages": "Languages",
+    "allCategories": "All categories",
+    "platform": "Platform",
+    "features": "Features",
+    "becomeInstructor": "Become an instructor",
+    "faq": "FAQ",
+    "reviews": "Reviews",
+    "support": "Support",
+    "helpCenter": "Help center",
+    "contact": "Contact",
+    "community": "Community",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookie policy",
+    "tagline": "Leading online learning platform — learn anytime, anywhere."
+  }
+}
