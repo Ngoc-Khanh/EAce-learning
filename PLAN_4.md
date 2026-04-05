@@ -183,11 +183,12 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ### 5.1 GitHub Actions ✅
 
-- [x] Tạo workflow `ci.yml` với 4 jobs: lint → typecheck → test → build
+- [x] Tạo workflow `ci.yml` — 1 job: install → build → lint web → test
 - [x] Chạy trên push/PR vào `main` và `dev`
 - [x] Concurrency group để cancel runs cũ
-- [x] pnpm cache via `actions/setup-node` cache option
-- [x] Build job depends on lint + typecheck + test (chỉ build khi tất cả pass)
+- [x] pnpm version tự đọc từ `packageManager` trong package.json
+- [x] `pnpm build` (turbo) tự build packages trước apps
+- [x] Fix lint error `require-await` trong `packages/kernel/health`
 
 **File đã tạo**: `.github/workflows/ci.yml`
 
@@ -230,20 +231,9 @@ Audit toàn diện cả API và Web cho thấy dự án đã hoàn thiện ~95% 
 
 ### 6.4 Certificate PDF Download ✅ (Đã có sẵn)
 
-**File cần tạo**: Module mới trong `apps/api/src/` + pages trong `apps/web/`
+### 6.5 Student Analytics Dashboard — Bỏ qua
 
-### 6.4 Student Analytics Dashboard
-
-- [ ] API endpoint thống kê: thời gian học, số bài hoàn thành theo tuần/tháng
-- [ ] Biểu đồ tiến độ học tập (chart.js hoặc recharts)
-- [ ] So sánh tiến độ giữa các khóa học
-
-### 6.5 Certificate PDF Download
-
-- [ ] Tạo PDF template cho certificate
-- [ ] API endpoint generate PDF
-- [ ] Nút download trên trang certificates
-- [ ] QR code verify trên certificate
+- [ ] ~~Biểu đồ tiến độ học tập~~ — không đủ thời gian, dashboard cơ bản đã có
 
 ---
 

@@ -1,23 +1,38 @@
 'use client'
 
 import { ExploreSidebar } from '@/src/components/layouts/apps/courses/explore-sidebar'
-import { CourseGridSkeleton } from '@/src/components/shared/skeletons/course-card-skeleton'
+import { CourseCardSkeleton } from '@/src/components/shared/skeletons/course-card-skeleton'
 import { COURSE_DETAIL_ROUTE } from '@/src/lib/consts/routes'
 import { Link } from '@/src/lib/i18n'
+import { api } from '@/src/lib/services/api'
 import { useExploreCoursesStore } from '@/src/stores/explore-courses'
+import type { ExploreCourse } from '@/src/types/models'
 import { CourseLevels } from '@/src/types/models'
 import { cn } from '@workspace/ui/lib/utils'
-import { BookOpen, CheckCircle2, Search, Star, User } from 'lucide-react'
+import { useInfiniteQuery } from '@tanstack/react-query'
+import { BookOpen, CheckCircle2, Loader2, Search, Star, User } from 'lucide-react'
 import Image from 'next/image'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
-import { api } from '@/src/lib/services/api'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-const levelConfig: Record<string, { bg: string; text: string; border: string; dot: string }> = {
-  [CourseLevels.BEGINNER]: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20', dot: 'bg-emerald-400' },
-  [CourseLevels.INTERMEDIATE]: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20', dot: 'bg-amber-400' },
-  [CourseLevels.ADVANCED]: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/20', dot: 'bg-rose-400' },
+const PAGE_SIZE = 12
+
+const levelConfig: Record<string, { bg: string; text: string; dot: string }> = {
+  [CourseLevels.BEGINNER]: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', dot: 'bg-emerald-400' },
+  [CourseLevels.INTERMEDIATE]: { bg: 'bg-amber-500/10', text: 'text-amber-400', dot: 'bg-amber-400' },
+  [CourseLevels.ADVANCED]: { bg: 'bg-rose-500/10', text: 'text-rose-400', dot: 'bg-rose-400' },
+}
+
+interface CoursesResponse {
+  courses: ExploreCourse[]
+  meta: {
+    page: number
+    limit: number
+    total: number
+    totalPages: number
+    hasNextPage: boolean
+  }
 }
 
 export default function CoursesPage() {
@@ -26,10 +41,6 @@ export default function CoursesPage() {
   const token = session?.user?.accessToken
 
   const {
-    courses,
-    isLoading,
-    page,
-    totalPages,
     search,
     categorySlugs,
     levels,
@@ -37,24 +48,24 @@ export default function CoursesPage() {
     priceMax,
     minRating,
     setSearch,
-    setPage,
-    fetchCourses,
     fetchCategories,
   } = useExploreCoursesStore()
 
   const [enrolledSlugs, setEnrolledSlugs] = useState<Set<string>>(new Set())
+  const [debouncedSearch, setDebouncedSearch] = useState(search)
+  const loadMoreRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     fetchCategories()
   }, [fetchCategories])
 
-  // Fetch enrolled courses to mark them
+  // Fetch enrolled courses
   useEffect(() => {
     if (!token) return
     api
       .get<{ courses: { slug: string }[] }>(
         '/eace-learning/enrollments/my-courses',
-        { token },
+        { token }
       )
       .then((res) => {
         if (res.success && res.data) {
@@ -65,20 +76,67 @@ export default function CoursesPage() {
 
   // Debounce search
   useEffect(() => {
-    const timer = setTimeout(() => fetchCourses(), 500)
+    const timer = setTimeout(() => setDebouncedSearch(search), 400)
     return () => clearTimeout(timer)
   }, [search])
 
-  // Fetch on filter/page change
+  // Build query params for API
+  const buildParams = useCallback(
+    (pageParam: number) => {
+      const params = new URLSearchParams()
+      params.set('page', pageParam.toString())
+      params.set('limit', PAGE_SIZE.toString())
+      if (debouncedSearch) params.set('search', debouncedSearch)
+      if (categorySlugs.length === 1) params.set('categorySlug', categorySlugs[0]!)
+      if (levels.length === 1) params.set('level', levels[0]!)
+      return params.toString()
+    },
+    [debouncedSearch, categorySlugs, levels]
+  )
+
+  const {
+    data,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading,
+  } = useInfiniteQuery({
+    queryKey: ['explore-courses', debouncedSearch, categorySlugs, levels],
+    queryFn: async ({ pageParam }) => {
+      const res = await api.get<CoursesResponse>(
+        `/eace-learning/courses?${buildParams(pageParam)}`
+      )
+      if (!res.success || !res.data) throw new Error('Failed to fetch')
+      return res.data
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      return lastPage.meta.hasNextPage ? lastPage.meta.page + 1 : undefined
+    },
+  })
+
+  // Intersection Observer for infinite scroll
   useEffect(() => {
-    fetchCourses()
-  }, [page, categorySlugs, levels])
+    const el = loadMoreRef.current
+    if (!el) return
 
-  const formatPrice = (price: number) =>
-    price > 0 ? `${Math.round(price).toLocaleString('vi-VN')}đ` : t('free')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage()
+        }
+      },
+      { threshold: 0.1 }
+    )
 
-  // Client-side filters (price, rating, multi-category, multi-level)
-  const filteredCourses = courses.filter((course) => {
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
+  const allCourses = data?.pages.flatMap((p) => p.courses) ?? []
+
+  // Client-side filters
+  const filteredCourses = allCourses.filter((course) => {
     if (course.price < priceMin || course.price > priceMax) return false
     if (minRating !== null && course.averageRating < minRating) return false
     if (categorySlugs.length > 1 && !categorySlugs.includes(course.category.slug)) return false
@@ -86,14 +144,24 @@ export default function CoursesPage() {
     return true
   })
 
+  const totalCourses = data?.pages[0]?.meta.total ?? 0
+
+  const formatPrice = (price: number) =>
+    price > 0 ? `${Math.round(price).toLocaleString('vi-VN')}đ` : t('free')
+
   return (
     <>
       <ExploreSidebar />
       <div className="relative flex min-w-0 grow flex-col overflow-y-auto bg-background">
-        {/* Header: search only (categories moved to sidebar) */}
+        {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between bg-background px-8 pt-4 pb-2">
           <h2 className="text-lg font-semibold text-foreground">
             {t('title')}
+            {totalCourses > 0 && (
+              <span className="ml-2 text-sm font-normal text-muted-foreground">
+                ({totalCourses})
+              </span>
+            )}
           </h2>
           <div className="relative w-50 shrink-0">
             <Search className="absolute top-1/2 left-2 size-4 -translate-y-1/2 text-text-tertiary" />
@@ -109,7 +177,11 @@ export default function CoursesPage() {
         {/* Content */}
         <div className="grow px-8 pt-2 pb-8">
           {isLoading ? (
-            <CourseGridSkeleton />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <CourseCardSkeleton key={i} />
+              ))}
+            </div>
           ) : filteredCourses.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16">
               <BookOpen className="size-8 text-text-quaternary" />
@@ -151,23 +223,18 @@ export default function CoursesPage() {
 
                     {/* Description */}
                     <div className="min-h-12 px-3.5 text-xs leading-relaxed text-text-tertiary">
-                      <p className="line-clamp-3">
-                        {course.description}
-                      </p>
+                      <p className="line-clamp-3">{course.description}</p>
                     </div>
 
-                    {/* Footer: level + instructor + price/enrolled */}
+                    {/* Footer */}
                     <div className="mt-auto flex items-center gap-2 border-t border-border px-3.5 py-2.5">
-                      {/* Level badge */}
                       {(() => {
                         const lc = levelConfig[course.level]
                         return (
                           <span
                             className={cn(
                               'flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] leading-none font-semibold',
-                              lc
-                                ? `${lc.bg} ${lc.text}`
-                                : 'bg-secondary text-text-tertiary',
+                              lc ? `${lc.bg} ${lc.text}` : 'bg-secondary text-text-tertiary'
                             )}
                           >
                             <span className={cn('size-1.5 rounded-full', lc?.dot || 'bg-text-tertiary')} />
@@ -205,29 +272,17 @@ export default function CoursesPage() {
                 ))}
               </nav>
 
-              {totalPages > 1 && (
-                <div className="mt-8 flex items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    disabled={page <= 1}
-                    onClick={() => setPage(page - 1)}
-                    className="h-8 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {t('prev')}
-                  </button>
-                  <span className="text-sm text-text-tertiary tabular-nums">
-                    {t('page', { page, total: totalPages })}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={page >= totalPages}
-                    onClick={() => setPage(page + 1)}
-                    className="h-8 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {t('next')}
-                  </button>
-                </div>
-              )}
+              {/* Infinite scroll trigger */}
+              <div ref={loadMoreRef} className="flex justify-center py-8">
+                {isFetchingNextPage && (
+                  <Loader2 className="size-5 animate-spin text-muted-foreground" />
+                )}
+                {!hasNextPage && allCourses.length > PAGE_SIZE && (
+                  <p className="text-xs text-muted-foreground">
+                    {t('allLoaded', { defaultValue: 'All courses loaded' })}
+                  </p>
+                )}
+              </div>
             </>
           )}
         </div>

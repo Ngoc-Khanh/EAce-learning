@@ -17,6 +17,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
 import CategoryFilter from './category-filter'
+import { CourseCardSkeleton } from '@/src/components/shared/skeletons/course-card-skeleton'
 import CourseCard from './course-card'
 import Empty from './empty'
 import Footer from './footer'
@@ -193,7 +194,9 @@ const MyCoursesList = () => {
       {isLoading ? (
         <div className={cn(GRID_CLASS, 'overflow-hidden')}>
           {canCreate && <NewCourseCard onSuccess={handleRefresh} />}
-          <Empty />
+          {Array.from({ length: 6 }).map((_, i) => (
+            <CourseCardSkeleton key={i} />
+          ))}
         </div>
       ) : hasData ? (
         <div className={GRID_CLASS}>

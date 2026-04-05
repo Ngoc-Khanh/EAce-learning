@@ -9,7 +9,8 @@ async function loadMessages(locale: string, prefix: string) {
 }
 
 async function getMessages(locale: string) {
-  if (messages.has(locale)) return messages.get(locale)
+  const isDev = process.env.NODE_ENV === 'development'
+  if (!isDev && messages.has(locale)) return messages.get(locale)
 
   const aggregated = merge.all(
     await Promise.all([
