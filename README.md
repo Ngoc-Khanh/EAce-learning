@@ -21,17 +21,18 @@
 
 ## Overview
 
-EAce Learning is a comprehensive e-learning platform that enables instructors to create and manage courses, and students to enroll, learn, take quizzes, and earn certificates. Built as a monorepo with clean architecture principles, it features real-time notifications, multi-language support, and role-based access control.
+EAce Learning is a comprehensive e-learning platform that enables instructors to create and manage courses, and students to enroll, learn, take quizzes, and earn certificates. Built as a monorepo with clean architecture principles, it features real-time notifications, payments, multi-language support, and role-based access control.
 
 ### Key Highlights
 
-- **3 User Roles** - Student, Instructor, Admin with dedicated dashboards
-- **Course Management** - Create courses with sections, lessons (video/text), and quizzes
-- **Learning Experience** - Lesson player with progress tracking, auto-graded quizzes
-- **Certificates** - Auto-generated PDF certificates with public verification
-- **Real-time** - WebSocket notifications via Socket.io
-- **Internationalization** - Vietnamese and English support
-- **Dark/Light Theme** - Full theme support with one-click toggle
+- **3 User Roles** — Student, Instructor, Admin with dedicated dashboards
+- **Course Management** — Sections, lessons (video/text), quizzes, and reordering
+- **Learning Experience** — Lesson player with progress tracking and auto-graded quizzes
+- **Payments** — Integrated payment processing with transaction history
+- **Certificates** — Auto-generated PDF certificates with public verification
+- **Real-time** — WebSocket notifications via Socket.io
+- **Internationalization** — Vietnamese and English support
+- **Dark/Light Theme** — Full theme support with one-click toggle
 
 ---
 
@@ -42,14 +43,15 @@ EAce Learning is a comprehensive e-learning platform that enables instructors to
 | Feature | Description |
 |---------|-------------|
 | **Browse Courses** | Search, filter by category/level/price, sort by rating |
-| **Enroll** | One-click enrollment with course progress tracking |
+| **Enroll & Pay** | Enrollment with payment processing and course progress tracking |
 | **Lesson Player** | Video player (YouTube) and rich text content viewer |
 | **Quizzes** | Auto-graded quizzes with attempt history and score tracking |
 | **Progress Tracking** | Per-lesson completion tracking with course progress bar |
 | **Certificates** | Auto-generated PDF certificates upon course completion |
 | **Reviews** | Rate and review completed courses (1-5 stars) |
 | **Notifications** | Real-time notifications for enrollment, quiz results, certificates |
-| **Dashboard** | Personal stats - enrolled, in-progress, completed courses |
+| **Payment History** | View past transactions and payment details |
+| **Dashboard** | Personal stats — enrolled, in-progress, completed courses |
 
 ### For Instructors
 
@@ -58,9 +60,9 @@ EAce Learning is a comprehensive e-learning platform that enables instructors to
 | **Course Builder** | Create courses with sections, lessons, and quizzes |
 | **Content Types** | Video lessons (YouTube URL) and rich text lessons |
 | **Quiz Builder** | Create quizzes with single/multiple choice questions |
-| **Reordering** | Reorder sections and lessons within a course |
-| **Status Workflow** | Draft -> Published -> Archived lifecycle |
-| **Dashboard** | Stats - total courses, students, enrollments |
+| **Reordering** | Drag-and-drop reorder sections and lessons |
+| **Status Workflow** | Draft → Published → Archived lifecycle |
+| **Dashboard** | Stats — total courses, students, enrollments |
 
 ### For Admins
 
@@ -68,7 +70,7 @@ EAce Learning is a comprehensive e-learning platform that enables instructors to
 |---------|-------------|
 | **User Management** | View all users, change roles, ban/activate accounts |
 | **Category Management** | CRUD categories with parent-child hierarchy |
-| **Dashboard** | Platform-wide stats - users, courses, enrollments |
+| **Dashboard** | Platform-wide stats — users, courses, enrollments |
 
 ---
 
@@ -142,7 +144,7 @@ eace-learning/
 └── turbo.json                        # Turborepo pipeline config
 ```
 
-### API - Clean / Hexagonal Architecture
+### API — Clean / Hexagonal Architecture
 
 The backend follows strict layer separation with dependency inversion:
 
@@ -153,7 +155,7 @@ The backend follows strict layer separation with dependency inversion:
 │  Config (Joi), External Services (Email, Upload, WebSocket)  │
 ├─────────────────────────────────────────────────────────────┤
 │  Application                                                 │
-│  Use Cases (55+), Symbol-based DI Contracts                  │
+│  Use Cases, Symbol-based DI Contracts                        │
 ├─────────────────────────────────────────────────────────────┤
 │  Domain                                                      │
 │  Business Rules, Port Interfaces, Domain Exceptions          │
@@ -163,9 +165,9 @@ The backend follows strict layer separation with dependency inversion:
 
 **Key patterns:**
 
-- **Symbol-based Dependency Injection** - Use case interfaces defined as `Symbol('IFooUseCase')` in `application/contracts/`, bound via NestJS module providers
-- **Entity Mixin Pattern** - Entities compose base behaviors using `ts-mixer` (`PostgresBaseEntity`, `PostgresDistributedEntity`, `PostgresAuditableEntity`)
-- **Port/Adapter Pattern** - Domain defines port interfaces (`IEmailService`, `IUploadService`, `INotificationService`), infrastructure provides implementations
+- **Symbol-based Dependency Injection** — Use case interfaces defined as `Symbol('IFooUseCase')` in `application/contracts/`, bound via NestJS module providers
+- **Entity Mixin Pattern** — Entities compose base behaviors using `ts-mixer` (`PostgresBaseEntity`, `PostgresDistributedEntity`, `PostgresAuditableEntity`)
+- **Port/Adapter Pattern** — Domain defines port interfaces (`IEmailService`, `IUploadService`, `INotificationService`), infrastructure provides implementations
 
 ### Frontend Architecture
 
@@ -181,6 +183,7 @@ apps/web/src/
 │   │   ├── dashboard/                #     Role-based dashboards
 │   │   ├── admin/                    #     Admin panel & user management
 │   │   ├── certificates/             #     List, Download, Public Verify
+│   │   ├── payments/                 #     Payment history & transactions
 │   │   ├── notifications/            #     Real-time notifications
 │   │   ├── profile/                  #     User profile & avatar
 │   │   └── settings/                 #     Theme & language preferences
@@ -189,77 +192,10 @@ apps/web/src/
 ├── lib/
 │   ├── hooks/                        #   Custom hooks (useSocket, etc.)
 │   ├── services/                     #   Typed API client
-│   ├── i18n/locales/                 #   Locale files (en, vi)
-│   └── stores/                       #   Zustand stores
+│   └── i18n/locales/                 #   Locale files (en, vi)
+├── stores/                           # Zustand stores
 └── types/                            # Frontend-specific types
 ```
-
----
-
-## Pages & Routes
-
-### Public Pages
-
-| Route | Description |
-|-------|-------------|
-| `/` | Landing page - Hero, Why Choose Us, Industries, Features, FAQ, Testimonials |
-| `/login` | Email/password login |
-| `/register` | Registration with role selection (Student/Instructor) |
-| `/forgot-password` | Password reset via email |
-| `/certificates/verify` | Public certificate verification by code |
-
-### Student Pages
-
-| Route | Description |
-|-------|-------------|
-| `/courses` | Browse courses with search, filters (category, level, price), pagination |
-| `/courses/:slug` | Course detail - sections, lessons, reviews, enrollment button |
-| `/courses/:slug/learn/:lessonId` | Lesson player - video/text content, quiz, progress tracking |
-| `/my-courses` | List of enrolled courses with progress bars |
-| `/dashboard` | Personal learning stats |
-| `/certificates` | Earned certificates with PDF download |
-| `/notifications` | Real-time notification feed |
-| `/profile` | Edit profile, upload avatar |
-| `/settings` | Theme and language preferences |
-
-### Instructor Pages
-
-| Route | Description |
-|-------|-------------|
-| `/my-courses` | List of created courses |
-| `/my-courses/:slug/manage` | Manage sections, lessons, quizzes - add, edit, reorder |
-| `/dashboard` | Teaching stats - courses, students, enrollments |
-
-### Admin Pages
-
-| Route | Description |
-|-------|-------------|
-| `/admin` | Admin overview with quick actions |
-| `/admin/users` | User management table - roles, status, filtering |
-| `/dashboard` | Platform-wide stats |
-
----
-
-## API Endpoints
-
-All endpoints are prefixed with `/api/eace-learning/`.
-
-| Module | Endpoint | Methods | Auth |
-|--------|----------|---------|------|
-| **Auth** | `/auths` | `POST register` `POST login` `PATCH change-password` `POST forgot-password` `POST reset-password` `GET profile` | Mixed |
-| **Courses** | `/courses` | `GET list` `GET /:slug` `POST create` `PATCH /:slug` `PATCH /:slug/status` `DELETE /:slug` | Mixed |
-| **Categories** | `/categories` | `GET all` `POST create` `PATCH /:id` `DELETE /:id` | Admin |
-| **Sections** | `/sections` | `POST create` `PATCH /:id` `DELETE /:id` `PUT reorder` | Instructor |
-| **Lessons** | `/lessons` | `GET content` `GET /:id` `POST create` `PATCH /:id` `DELETE /:id` `PUT reorder` | Mixed |
-| **Enrollments** | `/enrollments` | `POST enroll` `GET my-courses` `PATCH /:id/status` | Student |
-| **Progress** | `/progress` | `POST complete` `GET /courses/:id` `DELETE /courses/:id/reset` | Student |
-| **Quizzes** | `/quizzes` | `POST create` `GET /:id` `POST /:id/attempts` `GET /:id/attempts` `DELETE /:id` | Mixed |
-| **Reviews** | `/reviews` | `POST create` `GET /courses/:id` | Student |
-| **Certificates** | `/certificates` | `GET me` `GET verify/:code` `GET /:code/pdf` | Mixed |
-| **Dashboard** | `/dashboard` | `GET admin` `GET instructor` `GET student` | Role-based |
-| **Users** | `/users` | `GET list` `GET /me` `PATCH /me` `POST /me/avatar` `PATCH /:id/role` `PATCH /:id/status` | Mixed |
-| **Notifications** | `/notifications` | `GET list` `GET unread-count` `PATCH /:id/read` `PATCH read-all` | Auth |
-| **Upload** | `/upload` | `POST` | Auth |
 
 ---
 
@@ -275,11 +211,11 @@ All endpoints are prefixed with `/api/eace-learning/`.
 ┌──────────┐   ┌──────────┐     ┌──────────┐   ┌────────────────┐
 │Enrollment│   │  Review  │     │   Quiz   │   │ LessonProgress │
 └──────────┘   └──────────┘     └──────────┘   └────────────────┘
-                                     │
-                                     v
-                               ┌──────────┐     ┌──────────┐
-                               │ Question │────<│  Answer  │
-                               └──────────┘     └──────────┘
+     │                                │
+     v                                v
+┌──────────┐                   ┌──────────┐     ┌──────────┐
+│ Payment  │                   │ Question │────<│  Answer  │
+└──────────┘                   └──────────┘     └──────────┘
                                      │
                                      v
 ┌──────────────┐              ┌─────────────┐
@@ -291,7 +227,31 @@ All endpoints are prefixed with `/api/eace-learning/`.
 └──────────┘     └──────────────┘
 ```
 
-**14 entities** using UUID global identifiers (`PostgresDistributedEntity` mixin) for external references and auto-increment IDs for internal relations.
+**15 entities** using UUID global identifiers (`PostgresDistributedEntity` mixin) for external references and auto-increment IDs for internal relations.
+
+---
+
+## API Endpoints
+
+All endpoints are prefixed with `/api/eace-learning/`.
+
+| Module | Endpoint | Methods | Auth |
+|--------|----------|---------|------|
+| **Auth** | `/auths` | `POST register` `POST login` `PATCH change-password` `POST forgot-password` `POST reset-password` `GET profile` | Mixed |
+| **Courses** | `/courses` | `GET list` `GET /:slug` `POST create` `PATCH /:slug` `PATCH /:slug/status` `DELETE /:slug` | Mixed |
+| **Categories** | `/categories` | `GET all` `POST create` `PATCH /:id` `DELETE /:id` | Admin |
+| **Sections** | `/sections` | `POST create` `PATCH /:id` `DELETE /:id` `PUT reorder` | Instructor |
+| **Lessons** | `/lessons` | `GET content` `GET /:id` `POST create` `PATCH /:id` `DELETE /:id` `PUT reorder` | Mixed |
+| **Enrollments** | `/enrollments` | `POST enroll` `GET my-courses` `PATCH /:id/status` | Student |
+| **Payments** | `/payments` | `POST create` `GET history` | Auth |
+| **Progress** | `/progress` | `POST complete` `GET /courses/:id` `DELETE /courses/:id/reset` | Student |
+| **Quizzes** | `/quizzes` | `POST create` `GET /:id` `POST /:id/attempts` `GET /:id/attempts` `DELETE /:id` | Mixed |
+| **Reviews** | `/reviews` | `POST create` `GET /courses/:id` | Student |
+| **Certificates** | `/certificates` | `GET me` `GET verify/:code` `GET /:code/pdf` | Mixed |
+| **Dashboard** | `/dashboard` | `GET admin` `GET instructor` `GET student` | Role-based |
+| **Users** | `/users` | `GET list` `GET /me` `PATCH /me` `POST /me/avatar` `PATCH /:id/role` `PATCH /:id/status` | Mixed |
+| **Notifications** | `/notifications` | `GET list` `GET unread-count` `PATCH /:id/read` `PATCH read-all` | Auth |
+| **Upload** | `/upload` | `POST` | Auth |
 
 ---
 
@@ -422,9 +382,9 @@ pnpm --filter web dev     # Web on http://localhost:3000
 | `kernel/fastify` | `@eace-learning/lib.fastify` | Fastify adapter configuration and plugins |
 | `kernel/logger` | `@eace-learning/lib.logger` | Structured logging service |
 | `kernel/health` | `@eace-learning/lib.health` | Health check module |
-| `kernel/@template` | - | Template for creating new kernel packages |
+| `kernel/@template` | — | Template for creating new kernel packages |
 | `types` | `@eace-learning/lib.types` | Shared TypeScript types, entities, DTOs, enums |
-| `ui` | `@workspace/ui` | 23 Shadcn/Radix UI components |
+| `ui` | `@workspace/ui` | 24 Shadcn/Radix UI components |
 | `eslint-config` | `@workspace/eslint-config` | Shared ESLint flat config |
 | `typescript-config` | `@workspace/typescript-config` | Shared tsconfig bases |
 
