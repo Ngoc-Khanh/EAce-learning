@@ -4,12 +4,13 @@ import {
   CERTIFICATES_ROUTE,
   COURSES_ROUTE,
   MY_COURSES_ROUTE,
+  PAYMENTS_ROUTE,
 } from '@/src/lib/consts/routes'
 import { Link, usePathname } from '@/src/lib/i18n/routing'
 import { api } from '@/src/lib/services/api'
 import { useMyCoursesStore } from '@/src/stores/my-courses'
 import { cn } from '@workspace/ui/lib/utils'
-import { ArrowLeft, Award, Compass, GraduationCap } from 'lucide-react'
+import { ArrowLeft, Award, Compass, CreditCard, GraduationCap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
@@ -17,6 +18,7 @@ const navItems = [
   { href: COURSES_ROUTE, icon: Compass, key: 'explore' },
   { href: MY_COURSES_ROUTE, icon: GraduationCap, key: 'myCourses' },
   { href: CERTIFICATES_ROUTE, icon: Award, key: 'certificates' },
+  { href: PAYMENTS_ROUTE, icon: CreditCard, key: 'payments' },
 ] as const
 
 interface BreadcrumbInfo {

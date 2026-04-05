@@ -37,6 +37,9 @@ export const COURSE_DETAIL_ROUTE = (slug: string) => `/apps/courses/${slug}`
 export const LESSON_ROUTE = (slug: string, lessonId: string) =>
   `/apps/courses/${slug}/learn/${lessonId}`
 
+// Payment routes
+export const PAYMENTS_ROUTE = '/apps/payments'
+
 // Notification & Certificate routes
 export const NOTIFICATIONS_ROUTE = '/apps/notifications'
 export const CERTIFICATES_ROUTE = '/apps/certificates'

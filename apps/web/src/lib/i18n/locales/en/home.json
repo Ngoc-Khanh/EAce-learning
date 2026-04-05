@@ -1,6 +1,7 @@
 {
-  "hero": {
-    "badge": "Leading Online Learning Platform",
+  "home": {
+    "hero": {
+      "badge": "Leading Online Learning Platform",
     "title": "Elevate Your Knowledge With Smart Learning Experience",
     "description": "Discover hundreds of high-quality courses, track your learning progress and earn completion certificates. Learn anytime, anywhere.",
     "exploreCourses": "Explore Courses",
@@ -106,5 +107,6 @@
     "terms": "Terms of service",
     "cookies": "Cookie policy",
     "tagline": "Leading online learning platform — learn anytime, anywhere."
+    }
   }
 }
