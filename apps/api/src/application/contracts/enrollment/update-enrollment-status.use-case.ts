@@ -4,14 +4,12 @@ import {
   IUpdateEnrollmentStatusResponseDto,
 } from '@eace-learning/lib.types'
 
-export interface IUpdateEnrollmentStatusCommand
-  extends IUpdateEnrollmentStatusBodyDto {
+export interface IUpdateEnrollmentStatusCommand extends IUpdateEnrollmentStatusBodyDto {
   courseGlobalId: string
   userGlobalId: string
 }
 
-export interface IUpdateEnrollmentStatusResult
-  extends IUpdateEnrollmentStatusResponseDto {}
+export interface IUpdateEnrollmentStatusResult extends IUpdateEnrollmentStatusResponseDto {}
 
 export interface IUpdateEnrollmentStatusUseCase extends IUseCase<
   IUpdateEnrollmentStatusCommand,

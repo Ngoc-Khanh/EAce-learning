@@ -71,7 +71,10 @@ describe('RegisterUseCase', () => {
   })
 
   it('should throw UserAlreadyExistsException when email exists', async () => {
-    userRepository.findOneBy.mockResolvedValue({ id: 1, email: 'john@test.com' })
+    userRepository.findOneBy.mockResolvedValue({
+      id: 1,
+      email: 'john@test.com',
+    })
 
     await expect(
       useCase.handle({

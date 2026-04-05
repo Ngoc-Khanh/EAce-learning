@@ -11,11 +11,11 @@ import { IUserRepository } from 'src/domain/ports/repositories'
 export class UpdateUserStatusUseCase implements IUpdateUserStatusUseCase {
   public constructor(
     @Inject(IUserRepository)
-    private readonly userRepository: IUserRepository,
+    private readonly userRepository: IUserRepository
   ) {}
 
   public async handle(
-    command: IUpdateUserStatusCommand,
+    command: IUpdateUserStatusCommand
   ): Promise<IUpdateUserStatusResult> {
     const user = await this.userRepository.findOneBy({
       globalId: command.globalId,

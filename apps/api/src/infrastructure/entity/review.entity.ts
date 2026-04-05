@@ -70,7 +70,11 @@ export class ReviewEntity
   course: ICourseEntity
 
   @ApiProperty({ type: () => UserEntity, nullable: true })
-  @ManyToOne(() => UserEntity, { eager: false, nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => UserEntity, {
+    eager: false,
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
   @JoinColumn({ name: 'replied_by_id', referencedColumnName: 'id' })
   repliedBy: IUserEntity | null
 }

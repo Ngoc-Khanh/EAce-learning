@@ -227,12 +227,10 @@ export class DownloadCertificateUseCase implements IDownloadCertificateUseCase {
         .fontSize(9)
         .fillColor('#9ca3af')
         .font('Roboto')
-        .text(
-          `Verify this certificate at: ${verifyUrl}`,
-          0,
-          footerY + 70,
-          { align: 'center', width }
-        )
+        .text(`Verify this certificate at: ${verifyUrl}`, 0, footerY + 70, {
+          align: 'center',
+          width,
+        })
 
       doc.end()
     })

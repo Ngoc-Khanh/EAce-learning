@@ -11,7 +11,9 @@ export interface IUpdateCourseStatusResult {
   message: string
 }
 
-export interface IUpdateCourseStatusUseCase
-  extends IUseCase<IUpdateCourseStatusCommand, IUpdateCourseStatusResult> {}
+export interface IUpdateCourseStatusUseCase extends IUseCase<
+  IUpdateCourseStatusCommand,
+  IUpdateCourseStatusResult
+> {}
 
 export const IUpdateCourseStatusUseCase = Symbol('IUpdateCourseStatusUseCase')

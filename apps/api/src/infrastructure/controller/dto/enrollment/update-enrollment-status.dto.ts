@@ -6,10 +6,11 @@ import {
 import { ApiProperty } from '@nestjs/swagger'
 import { IsEnum, IsUUID } from 'class-validator'
 
-export class UpdateEnrollmentStatusBodyDto
-  implements IUpdateEnrollmentStatusBodyDto
-{
-  @ApiProperty({ enum: EnrollmentStatuses, example: EnrollmentStatuses.CANCELED })
+export class UpdateEnrollmentStatusBodyDto implements IUpdateEnrollmentStatusBodyDto {
+  @ApiProperty({
+    enum: EnrollmentStatuses,
+    example: EnrollmentStatuses.CANCELED,
+  })
   @IsEnum(EnrollmentStatuses)
   status: EnrollmentStatuses
 }
@@ -20,9 +21,7 @@ export class UpdateEnrollmentStatusParamDto {
   courseGlobalId: string
 }
 
-export class UpdateEnrollmentStatusResponseDto
-  implements IUpdateEnrollmentStatusResponseDto
-{
+export class UpdateEnrollmentStatusResponseDto implements IUpdateEnrollmentStatusResponseDto {
   @ApiProperty()
   message: string
 }

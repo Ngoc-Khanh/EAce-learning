@@ -80,9 +80,10 @@ export class CertificateController {
     @Res() reply: FastifyReply
   ): Promise<void> {
     const result = await this.downloadCertificateUseCase.handle({ code })
-    const disposition = inline === 'true'
-      ? `inline; filename="${result.fileName}"`
-      : `attachment; filename="${result.fileName}"`
+    const disposition =
+      inline === 'true'
+        ? `inline; filename="${result.fileName}"`
+        : `attachment; filename="${result.fileName}"`
 
     reply
       .header('Content-Type', 'application/pdf')

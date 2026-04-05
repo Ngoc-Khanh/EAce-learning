@@ -26,9 +26,7 @@ class CertificateItemDto {
   course: CertificateCourseDto
 }
 
-export class GetMyCertificatesResponseDto
-  implements IGetMyCertificatesResponseDto
-{
+export class GetMyCertificatesResponseDto implements IGetMyCertificatesResponseDto {
   @ApiProperty({ type: [CertificateItemDto] })
   certificates: CertificateItemDto[]
 }

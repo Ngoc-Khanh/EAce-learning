@@ -48,7 +48,7 @@ export class HealthService implements OnApplicationBootstrap {
     return `${usagePercentage.toFixed(2)}% (${usageFreq.toFixed(2)} MHz)`
   }
 
-  public async getHealthStatus(): Promise<IHealthStatus> {
+  public getHealthStatus(): IHealthStatus {
     const uptime = process.uptime()
     const memoryUsage = process.memoryUsage()
 

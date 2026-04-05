@@ -40,10 +40,7 @@ export class ReorderSectionsUseCase implements IReorderSectionsUseCase {
     })
     if (!course) throw new CourseNotFoundException(command.courseGlobalId)
 
-    if (
-      user.role !== UserRole.ADMIN &&
-      course.instructorId !== user.id
-    ) {
+    if (user.role !== UserRole.ADMIN && course.instructorId !== user.id) {
       throw new ForbiddenOwnershipException('course')
     }
 

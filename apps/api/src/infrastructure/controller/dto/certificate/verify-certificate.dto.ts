@@ -38,9 +38,7 @@ class CertificateDetailDto {
   course: CertificateCourseDto
 }
 
-export class VerifyCertificateResponseDto
-  implements IVerifyCertificateResponseDto
-{
+export class VerifyCertificateResponseDto implements IVerifyCertificateResponseDto {
   @ApiProperty()
   valid: boolean
 

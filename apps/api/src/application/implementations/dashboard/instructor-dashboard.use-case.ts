@@ -132,7 +132,11 @@ export class InstructorDashboardUseCase implements IInstructorDashboardUseCase {
     // Fill in missing days with 0
     const enrollmentTrend: { date: string; count: number }[] = []
     const now = new Date()
-    for (let d = new Date(thirtyDaysAgo); d <= now; d.setDate(d.getDate() + 1)) {
+    for (
+      let d = new Date(thirtyDaysAgo);
+      d <= now;
+      d.setDate(d.getDate() + 1)
+    ) {
       const dateStr = d.toISOString().split('T')[0]
       const found = enrollmentTrendRaw.find((r: any) => r.date === dateStr)
       enrollmentTrend.push({

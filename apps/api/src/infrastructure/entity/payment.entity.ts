@@ -53,7 +53,12 @@ export class PaymentEntity
   status: PaymentStatuses
 
   @ApiProperty()
-  @Column({ type: 'varchar', length: 100, unique: true, name: 'transaction_id' })
+  @Column({
+    type: 'varchar',
+    length: 100,
+    unique: true,
+    name: 'transaction_id',
+  })
   transactionId: string
 
   @ApiProperty()

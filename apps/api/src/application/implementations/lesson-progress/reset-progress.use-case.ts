@@ -56,9 +56,7 @@ export class ResetProgressUseCase implements IResetProgressUseCase {
       where: { courseId: course.id },
       relations: ['lessons'],
     })
-    const lessonIds = sections.flatMap(
-      (s) => s.lessons?.map((l) => l.id) ?? []
-    )
+    const lessonIds = sections.flatMap((s) => s.lessons?.map((l) => l.id) ?? [])
 
     // Delete all progress records for these lessons
     if (lessonIds.length > 0) {

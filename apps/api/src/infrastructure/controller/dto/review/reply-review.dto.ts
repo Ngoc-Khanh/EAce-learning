@@ -1,4 +1,7 @@
-import { IReplyReviewBodyDto, IReplyReviewResponseDto } from '@eace-learning/lib.types'
+import {
+  IReplyReviewBodyDto,
+  IReplyReviewResponseDto,
+} from '@eace-learning/lib.types'
 import { ApiProperty } from '@nestjs/swagger'
 import { IsString, MaxLength, MinLength } from 'class-validator'
 
