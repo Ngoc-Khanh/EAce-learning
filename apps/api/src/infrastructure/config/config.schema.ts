@@ -18,7 +18,7 @@ interface IConfigSchema {
 export const ConfigSchema = Joi.object<IConfigSchema>({
   PORT: Joi.number().port().default(8000),
   DATABASE_URI: Joi.string()
-    .uri({ scheme: ['postgres', 'postgress'] })
+    .uri({ scheme: ['postgres', 'postgresql'] })
     .required(),
   REDIS_URI: Joi.string()
     .uri({ scheme: ['redis'] })
